@@ -1,359 +1,283 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const TEMA = document.documentElement.dataset.tema || '1';
-const KEY = `ipo-tema${TEMA}-v1`;
 const escapeHTML = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuffle = values => { const a = [...values]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
-
-let state = null;
-let saved = null;
-let history = [];
-
-try {
-  const data = JSON.parse(localStorage.getItem(KEY) || '{}');
-  history = Array.isArray(data.history) ? data.history.slice(0,10) : [];
-  const s = data.active;
-  if(s && Array.isArray(s.items) && s.items.length && s.items.every(i => BANCO.some(q=>q.id===i.id) && Array.isArray(i.order) && i.order.length===4 && new Set(i.order).size===4 && i.order.every(n=>Number.isInteger(n)&&n>=0&&n<4) && (i.answer===null || i.order.includes(i.answer)) && ['alta','media','azar',null].includes(i.confidence)) && Number.isInteger(s.position) && s.position>=0 && s.position<s.items.length) saved = s;
-} catch {
-  $('storage-note').textContent = 'No se ha podido recuperar el guardado local. Puedes realizar la prueba normalmente.';
-}
-$('resume').hidden = !saved;
-
-function persist(){
-  try {
-    localStorage.setItem(KEY, JSON.stringify({history, active: state && !state.finished ? state : null}));
-  } catch {
-    $('storage-note').textContent = 'El navegador no permite guardar el progreso. Mantén esta pestaña abierta hasta terminar.';
-    $('storage-note').hidden = false;
-    if($('setup').hidden) $('exam').prepend($('storage-note'));
+const shuffle = values => {
+  const a = [...values];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-}
-
-function question(item){ return BANCO.find(q=>q.id===item.id); }
-function correct(item){ return item.answer !== null && question(item).opciones[item.answer].correcta; }
-function pending(item){ return !correct(item) || item.confidence!=='alta'; }
-function stats(items){
-  const a = items.filter(correct).length;
-  const b = items.filter(i=>i.answer===null).length;
-  return {a, b, e: items.length - a - b, n: items.length};
-}
-function score(s){ return (Math.max(0, (s.a - s.e/3)/s.n) * 10).toFixed(2); }
-
-function start(ids, label){
-  state = {
-    items: shuffle(ids).map(id => ({id, order: shuffle([0,1,2,3]), answer: null, confidence: null, note: ''})),
-    position: 0,
-    label,
-    started: Date.now(),
-    finished: false
-  };
-  saved = null;
-  $('resume').hidden = true;
-  $('setup').hidden = true;
-  $('results').hidden = true;
-  $('history').hidden = true;
-  $('exam').hidden = false;
-  $('finish-check').hidden = true;
-  persist();
-  render();
-}
-
-$('start').onclick = () => {
-  const scope = $('scope').value;
-  let pool = BANCO.filter(q => scope === 'all' || q.bloque === Number(scope)).map(q => q.id);
-  pool = shuffle(pool);
-  const countEl = $('question-count');
-  if (countEl && countEl.value !== 'all') {
-    const limit = Math.min(Number(countEl.value) || 10, pool.length);
-    pool = pool.slice(0, limit);
-  }
-  const label = scope === 'all' ? 'Examen global' : BLOQUES[Number(scope)];
-  start(pool, label);
+  return a;
 };
 
-$('resume').onclick = () => {
-  state = saved;
-  $('setup').hidden = true;
-  $('results').hidden = true;
-  $('history').hidden = true;
-  $('exam').hidden = false;
-  render();
-};
+let activeScope = 'all';
+let onlyFailed = false;
+let currentQuestion = null;
+let currentOrder = [];
+let currentAnswer = null;
+let unseenIds = [];
+let streak = 0;
+let maxStreak = 0;
+let countCorrect = 0;
+let countWrong = 0;
+let failedIds = new Set();
+let sessionHistory = [];
 
-function render(focus = true){
-  const item = state.items[state.position], q = question(item);
-  const isAnswered = item.answer !== null;
-  const isCorrect = isAnswered && q.opciones[item.answer].correcta;
+function getMatchingPool() {
+  let pool = BANCO;
+  if (activeScope !== 'all') {
+    const scopeNum = Number(activeScope);
+    pool = pool.filter(q => q.bloque === scopeNum);
+  }
+  if (onlyFailed) {
+    const subset = pool.filter(q => failedIds.has(q.id));
+    if (subset.length) return subset;
+    onlyFailed = false;
+    if ($('filter-failed')) $('filter-failed').checked = false;
+  }
+  return pool;
+}
 
-  // Título sin números intimidantes
-  $('counter').textContent = state.label;
-  updateProgress();
+function nextRandomQuestion() {
+  const pool = getMatchingPool();
+  if (!pool || !pool.length) return;
 
-  // Navegador de puntos/píldoras sin números visibles (reduce pereza cognitiva)
-  $('navigator').innerHTML = state.items.map((x, i) => {
-    let cls = '';
-    if (x.answer !== null) {
-      cls = question(x).opciones[x.answer].correcta ? 'correct-step' : 'wrong-step';
-    }
-    const current = i === state.position ? 'aria-current="step"' : '';
-    return `<button type="button" data-index="${i}" class="${cls}" ${current} aria-label="Pregunta ${i+1}${x.answer!==null?(question(x).opciones[x.answer].correcta?', correcta':', incorrecta'):', sin responder'}"></button>`;
-  }).join('');
-
-  // Banner interactivo inmediato
-  let bannerHTML = '';
-  if (isAnswered) {
-    bannerHTML = isCorrect
-      ? `<div class="instant-banner is-correct">✓ ¡Correcto! ${escapeHTML(q.opciones[item.answer].explicacion)}</div>`
-      : `<div class="instant-banner is-wrong">✗ Incorrecto. La opción correcta está señalada en verde.</div>`;
+  let available = pool.filter(q => unseenIds.includes(q.id));
+  if (!available.length) {
+    unseenIds = pool.map(q => q.id);
+    available = pool;
   }
 
-  // Opciones con feedback inmediato
-  const optionsHTML = item.order.map((oi, i) => {
-    const o = q.opciones[oi];
-    let optionClass = 'option';
-    let badgeHTML = '';
-    let explanationHTML = '';
+  const selected = available[Math.floor(Math.random() * available.length)];
+  unseenIds = unseenIds.filter(id => id !== selected.id);
 
+  currentQuestion = selected;
+  currentOrder = shuffle([0, 1, 2, 3]);
+  currentAnswer = null;
+
+  renderCurrent();
+}
+
+function renderCurrent() {
+  if (!currentQuestion) return;
+  const q = currentQuestion;
+  const isAnswered = currentAnswer !== null;
+
+  if ($('gen-block-badge')) $('gen-block-badge').textContent = BLOQUES[q.bloque] || 'General';
+  if ($('gen-ref-badge')) {
+    $('gen-ref-badge').textContent = q.pagina ? `pág. ${q.pagina}` : 'Caso real';
+  }
+
+  if ($('gen-prompt')) $('gen-prompt').textContent = q.enunciado;
+
+  const banner = $('gen-banner');
+  if (banner) {
     if (isAnswered) {
-      optionClass += ' is-disabled';
-      if (item.answer === oi) {
-        if (o.correcta) {
-          optionClass += ' correct-choice';
-          badgeHTML = ' <span class="badge ok">✓ Tu respuesta</span>';
-        } else {
-          optionClass += ' wrong-choice';
-          badgeHTML = ' <span class="badge wrong">✗ Tu respuesta</span>';
+      const isCorrect = q.opciones[currentAnswer].correcta;
+      banner.hidden = false;
+      banner.className = `instant-banner ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+      banner.innerHTML = isCorrect
+        ? `✓ ¡Correcto! ${escapeHTML(q.opciones[currentAnswer].explicacion)}`
+        : `✗ Incorrecto. La opción correcta está señalada en verde abajo.`;
+    } else {
+      banner.hidden = true;
+      banner.innerHTML = '';
+    }
+  }
+
+  const optionsContainer = $('gen-options');
+  if (optionsContainer) {
+    optionsContainer.innerHTML = currentOrder.map((oi, idx) => {
+      const o = q.opciones[oi];
+      let optionClass = 'option';
+      let badgeHTML = '';
+      let explanationHTML = '';
+
+      if (isAnswered) {
+        optionClass += ' is-disabled';
+        if (currentAnswer === oi) {
+          if (o.correcta) {
+            optionClass += ' correct-choice';
+            badgeHTML = ' <span class="badge ok">✓ Tu respuesta</span>';
+          } else {
+            optionClass += ' wrong-choice';
+            badgeHTML = ' <span class="badge wrong">✗ Tu respuesta</span>';
+          }
+        } else if (o.correcta) {
+          optionClass += ' revealed-correct';
+          badgeHTML = ' <span class="badge ok">✓ Respuesta correcta</span>';
         }
-      } else if (o.correcta) {
-        optionClass += ' revealed-correct';
-        badgeHTML = ' <span class="badge ok">✓ Respuesta correcta</span>';
+        explanationHTML = `<div class="option-feedback">${escapeHTML(o.explicacion)}</div>`;
       }
-      explanationHTML = `<div class="option-feedback">${escapeHTML(o.explicacion)}</div>`;
-    }
 
-    return `<label class="${optionClass}">
-      <input type="radio" name="answer" value="${oi}" ${item.answer===oi?'checked':''} ${isAnswered?'disabled':''}>
-      <div style="flex:1;">
-        <span><strong>${'ABCD'[i]}.</strong> ${escapeHTML(o.texto)}${badgeHTML}</span>
-        ${explanationHTML}
+      return `<label class="${optionClass}">
+        <input type="radio" name="gen-opt" value="${oi}" ${currentAnswer === oi ? 'checked' : ''} ${isAnswered ? 'disabled' : ''}>
+        <div style="flex:1;">
+          <span><strong>${'ABCD'[idx]}.</strong> ${escapeHTML(o.texto)}${badgeHTML}</span>
+          ${explanationHTML}
+        </div>
+      </label>`;
+    }).join('');
+  }
+
+  const nextBtn = $('btn-next');
+  if (nextBtn) {
+    if (isAnswered) {
+      nextBtn.classList.add('btn-next-random');
+      nextBtn.focus();
+    } else {
+      nextBtn.classList.remove('btn-next-random');
+    }
+  }
+
+  updateStatsDisplay();
+}
+
+function handleAnswer(choiceIdx) {
+  if (currentAnswer !== null || !currentQuestion) return;
+  currentAnswer = choiceIdx;
+  const isCorrect = currentQuestion.opciones[choiceIdx].correcta;
+
+  if (isCorrect) {
+    streak++;
+    maxStreak = Math.max(maxStreak, streak);
+    countCorrect++;
+    failedIds.delete(currentQuestion.id);
+    triggerStreakBump();
+  } else {
+    streak = 0;
+    countWrong++;
+    failedIds.add(currentQuestion.id);
+  }
+
+  sessionHistory.unshift({
+    question: currentQuestion,
+    order: currentOrder,
+    answer: choiceIdx,
+    isCorrect,
+    time: Date.now()
+  });
+
+  renderCurrent();
+  renderHistory();
+}
+
+function triggerStreakBump() {
+  const el = $('streak-val');
+  if (el && el.parentElement) {
+    el.parentElement.classList.remove('bump');
+    void el.parentElement.offsetWidth;
+    el.parentElement.classList.add('bump');
+  }
+}
+
+function updateStatsDisplay() {
+  if ($('streak-val')) $('streak-val').textContent = streak;
+  if ($('correct-val')) $('correct-val').textContent = countCorrect;
+  if ($('wrong-val')) $('wrong-val').textContent = countWrong;
+  if ($('failed-count')) $('failed-count').textContent = failedIds.size;
+  if ($('failed-box')) $('failed-box').hidden = failedIds.size === 0;
+}
+
+function renderHistory() {
+  const countEl = $('history-count');
+  if (countEl) countEl.textContent = sessionHistory.length;
+  const listEl = $('history-list');
+  if (!listEl) return;
+
+  if (!sessionHistory.length) {
+    listEl.innerHTML = '<p class="muted">Aún no has respondido ninguna pregunta en esta sesión.</p>';
+    return;
+  }
+
+  listEl.innerHTML = sessionHistory.map(entry => {
+    const q = entry.question;
+    const isCor = entry.isCorrect;
+    const chosen = q.opciones[entry.answer];
+    return `<div class="history-item">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span class="badge ${isCor ? 'ok' : 'wrong'}">${isCor ? '✓ Acierto' : '✗ Fallo'}</span>
+        <small class="muted">${BLOQUES[q.bloque]} · ${q.pagina ? `pág. ${q.pagina}` : 'Caso real'}</small>
       </div>
-    </label>`;
+      <h4>${escapeHTML(q.enunciado)}</h4>
+      <p style="font-size:0.9rem; margin:4px 0;"><strong>Tu elección:</strong> ${escapeHTML(chosen.texto)}</p>
+      <p style="font-size:0.85rem; color:var(--muted); margin:0;">${escapeHTML(chosen.explicacion)}</p>
+    </div>`;
   }).join('');
+}
 
-  $('question').innerHTML = `
-    <fieldset>
-      <legend tabindex="-1" id="prompt">${escapeHTML(q.enunciado)}</legend>
-      ${bannerHTML}
-      ${optionsHTML}
-    </fieldset>
-    ${!isAnswered ? '<button type="button" id="clear" class="secondary" style="margin-top:6px;">Saltar pregunta</button>' : ''}
-    <details class="confidence-drawer" ${item.note || item.confidence ? 'open' : ''}>
-      <summary>¿Dudas o notas personales? <small>(opcional)</small></summary>
-      <fieldset class="confidence" style="margin-top:10px;">
-        ${[['alta','Estoy seguro'],['media','Tengo dudas'],['azar','Al azar']].map(([v,t])=>`<label><input type="radio" name="confidence" value="${v}" ${item.confidence===v?'checked':''}>${t}</label>`).join('')}
-      </fieldset>
-      <label for="reason" style="margin-top:8px; display:block;">Tu razonamiento:</label>
-      <textarea id="reason" placeholder="¿Por qué elegiste esta opción o qué matiz descarta la más parecida?">${escapeHTML(item.note||'')}</textarea>
-    </details>
-  `;
-
-  $('question').onchange = e => {
-    if (e.target.name === 'answer' && item.answer === null) {
-      item.answer = Number(e.target.value);
-      persist();
-      updateProgress();
-      updateNav();
-      render(false);
-    }
-    if (e.target.name === 'confidence') {
-      item.confidence = e.target.value;
-      persist();
+// Event Listeners
+if ($('gen-options')) {
+  $('gen-options').onchange = e => {
+    if (e.target.name === 'gen-opt') {
+      handleAnswer(Number(e.target.value));
     }
   };
-
-  const reasonEl = $('reason');
-  if (reasonEl) {
-    reasonEl.oninput = e => { item.note = e.target.value; persist(); };
-  }
-
-  const clearBtn = $('clear');
-  if (clearBtn) {
-    clearBtn.onclick = () => {
-      item.answer = null;
-      item.confidence = null;
-      persist();
-      if (state.position < state.items.length - 1) {
-        go(state.position + 1);
-      } else {
-        render(false);
-      }
-    };
-  }
-
-  $('prev').disabled = state.position === 0;
-
-  if (state.position === state.items.length - 1) {
-    $('next').textContent = 'Finalizar sesión →';
-    $('next').onclick = finishExam;
-  } else {
-    $('next').textContent = 'Siguiente →';
-    $('next').onclick = () => go(state.position + 1);
-  }
-
-  if (focus) $('prompt').focus();
 }
 
-function updateNav(){
-  [...$('navigator').children].forEach((b, i) => {
-    const it = state.items[i];
-    const answered = it.answer !== null;
-    b.classList.remove('correct-step', 'wrong-step');
-    if (answered) {
-      b.classList.add(question(it).opciones[it.answer].correcta ? 'correct-step' : 'wrong-step');
+if ($('btn-next')) $('btn-next').onclick = nextRandomQuestion;
+if ($('btn-skip')) $('btn-skip').onclick = nextRandomQuestion;
+
+if ($('btn-reset')) {
+  $('btn-reset').onclick = () => {
+    streak = 0;
+    countCorrect = 0;
+    countWrong = 0;
+    failedIds.clear();
+    unseenIds = [];
+    sessionHistory = [];
+    updateStatsDisplay();
+    renderHistory();
+    nextRandomQuestion();
+  };
+}
+
+if ($('filter-failed')) {
+  $('filter-failed').onchange = e => {
+    onlyFailed = e.target.checked;
+    nextRandomQuestion();
+  };
+}
+
+if ($('scope-selector')) {
+  $('scope-selector').onchange = e => {
+    activeScope = e.target.value;
+    unseenIds = [];
+    if (currentAnswer === null) {
+      nextRandomQuestion();
     }
-  });
+  };
 }
 
-function updateProgress(){
-  const s = stats(state.items);
-  $('answered').innerHTML = `<span class="badge ok">✓ ${s.a}</span> <span class="badge wrong" style="margin-left:6px">✗ ${s.e}</span>`;
-  $('progress').max = state.items.length;
-  $('progress').value = s.a + s.e;
-}
+window.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  const key = e.key.toLowerCase();
 
-function go(position){
-  state.position = position;
-  $('finish-check').hidden = true;
-  persist();
-  render();
-}
+  if (currentAnswer === null) {
+    let optIdx = -1;
+    if (['1', 'a'].includes(key)) optIdx = 0;
+    else if (['2', 'b'].includes(key)) optIdx = 1;
+    else if (['3', 'c'].includes(key)) optIdx = 2;
+    else if (['4', 'd'].includes(key)) optIdx = 3;
 
-$('navigator').onclick = e => {
-  const b = e.target.closest('button');
-  if (b) go(Number(b.dataset.index));
-};
-$('prev').onclick = () => go(state.position - 1);
-
-function finishExam(){
-  const s = stats(state.items);
-  if (s.b > 0) {
-    $('finish-message').textContent = `Vas a cerrar la sesión con ${s.b} pregunta${s.b===1?'':'s'} sin responder. ¿Quieres finalizar y ver el diagnóstico global?`;
-    $('finish-check').hidden = false;
-    $('confirm-finish').focus();
-  } else {
-    doFinish();
+    if (optIdx !== -1 && currentOrder[optIdx] !== undefined) {
+      e.preventDefault();
+      handleAnswer(currentOrder[optIdx]);
+      return;
+    }
   }
-}
 
-function doFinish(){
-  state.finished = true;
-  state.ended = Date.now();
-  const s = stats(state.items);
-  history.unshift({date: new Date().toISOString(), label: state.label, ...s, score: score(s)});
-  history = history.slice(0, 10);
-  persist();
-  showResults();
-}
+  if (key === ' ' || key === 'enter') {
+    if (currentAnswer !== null) {
+      e.preventDefault();
+      nextRandomQuestion();
+    }
+  } else if (key === 's' || key === 'r') {
+    e.preventDefault();
+    nextRandomQuestion();
+  }
+});
 
-$('finish').onclick = finishExam;
-$('keep-working').onclick = () => { $('finish-check').hidden = true; $('finish').focus(); };
-$('confirm-finish').onclick = doFinish;
-
-function showResults(){
-  $('exam').hidden = true;
-  $('setup').hidden = true;
-  $('results').hidden = false;
-  $('history').hidden = false;
-  $('only-review').checked = false;
-  const s = stats(state.items);
-  $('summary').innerHTML = [
-    [`${s.a}/${s.n}`, 'Aciertos'],
-    [s.e, 'Errores'],
-    [s.b, 'En blanco'],
-    [score(s), 'Nota / 10']
-  ].map(([v, l]) => `<div class="stat"><strong>${v}</strong><span>${l}</span></div>`).join('');
-  
-  $('diagnosis').textContent = `Acierto bruto: ${(100*s.a/s.n).toFixed(1)} %. Nota con penalización = máx(0, aciertos − errores/3) ÷ preguntas × 10.`;
-  $('breakdown').innerHTML = BLOQUES.map((b, index) => {
-    const items = state.items.filter(i => question(i).bloque === index);
-    if (!items.length) return '';
-    const t = stats(items);
-    return `<tr><th scope="row">${b}</th><td>${t.a}/${t.n}</td><td>${t.e}</td><td>${t.b}</td></tr>`;
-  }).join('');
-
-  const seguroError = state.items.filter(i => i.answer !== null && !correct(i) && i.confidence === 'alta').length;
-  const dudoso = state.items.filter(i => correct(i) && i.confidence !== 'alta').length;
-  $('confidence-summary').textContent = `Prioridad de repaso: ${seguroError} errores con confianza alta. Además, ${dudoso} aciertos con dudas o al azar.`;
-  $('retry').disabled = !state.items.some(pending);
-  renderReview();
-  renderHistory();
-  $('result-title').focus();
-}
-
-function confidenceLabel(i){
-  return {alta: 'seguro', media: 'con dudas', azar: 'al azar'}[i.confidence] || 'sin indicar';
-}
-
-function renderReview(){
-  $('review').innerHTML = state.items.map((item, index) => {
-    if ($('only-review').checked && !pending(item)) return '';
-    const q = question(item), result = item.answer === null ? 'En blanco' : correct(item) ? 'Correcta' : 'Incorrecta';
-    return `<article class="card">
-      <span class="badge ${correct(item)?'ok':'wrong'}">${result}</span> 
-      <small>${BLOQUES[q.bloque]} · Confianza: ${confidenceLabel(item)}</small>
-      <h3>${escapeHTML(q.enunciado)}</h3>
-      ${item.note ? `<p><strong>Tu razonamiento:</strong> ${escapeHTML(item.note)}</p>` : ''}
-      ${item.order.map((oi, j) => {
-        const o = q.opciones[oi];
-        return `<div class="solution ${o.correcta ? 'correct' : item.answer === oi ? 'chosen-wrong' : ''}">
-          <strong>${'ABCD'[j]}. ${escapeHTML(o.texto)}</strong>
-          <p><span class="badge">${o.correcta ? 'Respuesta correcta' : 'Distractor'}${item.answer === oi ? ' · Tu elección' : ''}</span></p>
-          <p>${escapeHTML(o.explicacion)}</p>
-        </div>`;
-      }).join('')}
-      <a href="../IPO2627.pdf#page=${q.pagina}" target="_blank" rel="noopener">Consultar PDF · página ${q.pagina}</a>
-    </article>`;
-  }).join('') || '<p class="card empty">No quedan preguntas pendientes de consolidar en este intento.</p>';
-}
-
-$('only-review').onchange = renderReview;
-$('retry').onclick = () => {
-  const ids = state.items.filter(pending).map(i => i.id);
-  if (ids.length) start(ids, 'Repaso dirigido');
-};
-$('new').onclick = () => {
-  state = null;
-  $('results').hidden = true;
-  $('exam').hidden = true;
-  $('setup').hidden = false;
-  $('history').hidden = false;
-  $('resume').hidden = true;
-  $('start').focus();
-};
-
-function renderHistory(){
-  $('history-list').innerHTML = history.length
-    ? history.map(h => `<div class="history-entry"><strong>${escapeHTML(h.label)}</strong> · ${escapeHTML(new Date(h.date).toLocaleString('es-ES'))}<br>${escapeHTML(h.a)}/${escapeHTML(h.n)} aciertos · ${escapeHTML(h.e)} errores · ${escapeHTML(h.b)} blancos · Nota ${escapeHTML(h.score)}/10</div>`).join('')
-    : '<p class="muted">Tus intentos terminados aparecerán aquí. Se guardan los diez últimos resultados.</p>';
-}
-
-$('download').onclick = () => {
-  const s = stats(state.items);
-  const text = [
-    `IPO · Tema ${TEMA} · ${state.label}`,
-    new Date(state.ended).toLocaleString('es-ES'),
-    `Aciertos ${s.a}/${s.n}; errores ${s.e}; blancos ${s.b}; nota ${score(s)}/10.`,
-    ...state.items.map((item, i) => {
-      const q = question(item);
-      return `\n[${BLOQUES[q.bloque]}] ${q.enunciado}\nTu respuesta: ${item.answer === null ? 'En blanco' : q.opciones[item.answer].texto}\nConfianza: ${confidenceLabel(item)}\nTu razonamiento: ${item.note || '—'}\n${item.order.map((oi, j) => `${'ABCD'[j]}. ${q.opciones[oi].texto} ${q.opciones[oi].correcta ? '[CORRECTA]' : ''}\n${q.opciones[oi].explicacion}`).join('\n')}\nFuente: IPO2627.pdf, p. ${q.pagina}.`;
-    })
-  ].join('\n');
-  const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `IPO-tema-${TEMA}-informe.txt`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
-
-renderHistory();
+// Start
+nextRandomQuestion();
