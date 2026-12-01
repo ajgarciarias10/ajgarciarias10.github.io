@@ -9,7 +9,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Blog · Field Notes — Antonio José García Arias" />
-  <meta property="og:description" content="Field notes from building products end to end: F1-BUGAMBRA real-time auctions, GmailKeeper local-first privacy, and CleverTracker vision models." />
+  <meta property="og:description" content="Field notes from building products end to end: F1-BUGAMBRA real-time auctions, SmartFruitClassifier transfer learning, and DIVINANDO core foundations." />
   <meta property="og:url" content="https://ajgarciarias10.github.io/blog/" />
   <meta property="og:type" content="website" />
 
@@ -107,7 +107,7 @@
     </h1>
 
     <p style="font-size: 16.5px; line-height: 1.65; color: var(--text); max-width: 58ch; margin-bottom: 36px;" data-i18n="blog.pageSubtitle">
-      Technical case studies and architecture notes across my projects — real-time concurrency, local-first daemons, custom computer vision models, bio-inspired AI optimization, and core engineering foundations.
+      Technical case studies and architecture notes across my projects — real-time concurrency, transfer learning for computer vision, and core engineering foundations.
     </p>
 
     <!-- Search & Filter Bar -->
@@ -151,104 +151,48 @@
             <span>·</span>
             <span data-article-readtime>6 min read</span>
             <span>·</span>
-            <span>#Realtime #Firestore #WebSockets</span>
+            <span>#Realtime #Firestore #Concurrency</span>
           </div>
           <span class="blog-read-cta" data-i18n="blog.readPost">read case study →</span>
         </div>
       </article>
 
       <!-- Article 2 -->
-      <article class="blog-featured-card" data-article-id="local-first-gmailkeeper" data-tags="Local-First,Python,GmailAPI,OAuth2">
+      <article class="blog-featured-card" data-article-id="smartfruit-bio-inspired-ai" data-tags="ComputerVision,EfficientNet,TransferLearning,HuggingFace">
         <div class="blog-card-preview">
           <div class="blog-code-box">
-            <span class="cmd">$ cat notes/local-first-gmailkeep.md</span>
+            <span class="cmd">$ cat notes/smartfruit-transfer-learning.md</span>
             <div class="meta-line">──────────────────────────────────────</div>
-            <div class="meta-line"># local-first-privacy-gmailkeep</div>
-            <div class="meta-line">tags: [<span class="tags-val">Local-First, Python, GmailAPI, OAuth2</span>]</div>
-            <div class="meta-line">read: ~5min · Aug 2026</div>
-          </div>
-        </div>
-        <div class="blog-card-info">
-          <span class="blog-badge-kicker" data-i18n="blog.kickerLocal">#LOCAL-FIRST · DATA PRIVACY</span>
-          <h2 class="blog-card-title" data-article-title>Local-First Privacy: Building GmailKeep Personal Without Cloud Middlemen or AI Costs</h2>
-          <p class="blog-card-excerpt" data-article-excerpt>
-            Why users do not need another $15/month SaaS reading their personal emails. Architecture of a zero-cost local systemd daemon with hierarchical label dispatch.
-          </p>
-          <div class="blog-card-meta">
-            <span data-article-date>AUG 14, 2026</span>
-            <span>·</span>
-            <span data-article-readtime>5 min read</span>
-            <span>·</span>
-            <span>#Python #OAuth2 #Systemd</span>
-          </div>
-          <span class="blog-read-cta" data-i18n="blog.readPost">read case study →</span>
-        </div>
-      </article>
-
-      <!-- Article 3 -->
-      <article class="blog-featured-card" data-article-id="clevertracker-custom-vision-models" data-tags="ComputerVision,Flutter,PostgREST,ML">
-        <div class="blog-card-preview">
-          <div class="blog-code-box">
-            <span class="cmd">$ cat notes/clevertracker-vision-models.md</span>
-            <div class="meta-line">──────────────────────────────────────</div>
-            <div class="meta-line"># custom-models-vs-third-party-apis</div>
-            <div class="meta-line">tags: [<span class="tags-val">ComputerVision, Flutter, PostgREST, ML</span>]</div>
-            <div class="meta-line">read: ~7min · Jul 2026</div>
-          </div>
-        </div>
-        <div class="blog-card-info">
-          <span class="blog-badge-kicker" data-i18n="blog.kickerVision">#COMPUTER-VISION · FLUTTER ARCHITECTURE</span>
-          <h2 class="blog-card-title" data-article-title>Custom Models vs. Third-Party APIs: Why CleverTracker Trains Its Own Vision Models</h2>
-          <p class="blog-card-excerpt" data-article-excerpt>
-            The architectural tradeoffs between calling external LLM vision endpoints and training custom lightweight models for a 681,000 product food catalog.
-          </p>
-          <div class="blog-card-meta">
-            <span data-article-date>JUL 02, 2026</span>
-            <span>·</span>
-            <span data-article-readtime>7 min read</span>
-            <span>·</span>
-            <span>#Flutter #PostgreSQL #OnDeviceML</span>
-          </div>
-          <span class="blog-read-cta" data-i18n="blog.readPost">read case study →</span>
-        </div>
-      </article>
-
-      <!-- Article 4 -->
-      <article class="blog-featured-card" data-article-id="smartfruit-bio-inspired-ai" data-tags="ComputerVision,EfficientNet,BioInspired,HuggingFace">
-        <div class="blog-card-preview">
-          <div class="blog-code-box">
-            <span class="cmd">$ cat notes/smartfruit-bio-optimization.md</span>
-            <div class="meta-line">──────────────────────────────────────</div>
-            <div class="meta-line"># bio-inspired-transfer-learning</div>
-            <div class="meta-line">tags: [<span class="tags-val">EfficientNet-B0, ABC, PSO, ComputerVision</span>]</div>
+            <div class="meta-line"># transfer-learning-efficientnet</div>
+            <div class="meta-line">tags: [<span class="tags-val">EfficientNet-B0, TransferLearning, ComputerVision</span>]</div>
             <div class="meta-line">read: ~5min · Jan 2026</div>
           </div>
         </div>
         <div class="blog-card-info">
-          <span class="blog-badge-kicker" data-i18n="blog.kickerBio">#TRANSFER-LEARNING · BIO-INSPIRED AI</span>
-          <h2 class="blog-card-title" data-article-title>Bio-Inspired Optimization: Outperforming Heavy CNNs with EfficientNet-B0 in SmartFruitClassifier</h2>
+          <span class="blog-badge-kicker" data-i18n="blog.kickerBio">#TRANSFER-LEARNING · COMPUTER VISION</span>
+          <h2 class="blog-card-title" data-article-title>Transfer Learning in Practice: From a 63% CNN to 93% with EfficientNet-B0 in SmartFruitClassifier</h2>
           <p class="blog-card-excerpt" data-article-excerpt>
-            How Artificial Bee Colony (ABC) and Particle Swarm Optimization (PSO) tuned EfficientNet-B0 to surpass >95% accuracy while cutting parameter count by 87%.
+            How a frozen EfficientNet-B0 backbone, a small trainable head and random-search tuning lifted test accuracy from 63.2% to 92.9% on five fruit classes.
           </p>
           <div class="blog-card-meta">
             <span data-article-date>JAN 18, 2026</span>
             <span>·</span>
             <span data-article-readtime>5 min read</span>
             <span>·</span>
-            <span>#EfficientNet #HuggingFace #PSO</span>
+            <span>#EfficientNet #HuggingFace #TransferLearning</span>
           </div>
           <span class="blog-read-cta" data-i18n="blog.readPost">read case study →</span>
         </div>
       </article>
 
-      <!-- Article 5 -->
-      <article class="blog-featured-card" data-article-id="divinando-core-foundations-to-ai" data-tags="CoreLogic,Java,CPP,SQL,DIVINANDO,AIOrchestration">
+      <!-- Article 3 -->
+      <article class="blog-featured-card" data-article-id="divinando-core-foundations-to-ai" data-tags="CoreLogic,Kotlin,Android,Firebase,DIVINANDO,AIOrchestration">
         <div class="blog-card-preview">
           <div class="blog-code-box">
             <span class="cmd">$ cat notes/divinando-to-ai-orchestration.md</span>
             <div class="meta-line">──────────────────────────────────────</div>
             <div class="meta-line"># from-scratch-foundations-to-ai-workflows</div>
-            <div class="meta-line">tags: [<span class="tags-val">Java, C++, SQL, AI Orchestration</span>]</div>
+            <div class="meta-line">tags: [<span class="tags-val">Kotlin, Android, Firebase, AI Orchestration</span>]</div>
             <div class="meta-line">read: ~5min · May 2026</div>
           </div>
         </div>
@@ -256,14 +200,14 @@
           <span class="blog-badge-kicker" data-i18n="blog.kickerCore">#CORE-ENGINEERING · AI ORCHESTRATION</span>
           <h2 class="blog-card-title" data-article-title>From Scratch Core Logic in DIVINANDO to AI Orchestration: Why Foundations Matter</h2>
           <p class="blog-card-excerpt" data-article-excerpt>
-            Why coding DIVINANDO from scratch in Java, C++, and SQL shaped how I orchestrate AI-assisted workflows today to ship production software faster without losing control of the underlying architecture.
+            Why coding DIVINANDO from scratch in Kotlin with Firebase shaped how I orchestrate AI-assisted workflows today to ship production software faster without losing control of the underlying architecture.
           </p>
           <div class="blog-card-meta">
             <span data-article-date>MAY 10, 2026</span>
             <span>·</span>
             <span data-article-readtime>5 min read</span>
             <span>·</span>
-            <span>#Java #C++ #SQL #AIOrchestration</span>
+            <span>#Kotlin #Android #Firebase #AIOrchestration</span>
           </div>
           <span class="blog-read-cta" data-i18n="blog.readPost">read case study →</span>
         </div>
