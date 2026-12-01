@@ -5,4 +5,4 @@ Trabajo abierto ahora mismo. Un enlace por ticket; el detalle vive en
 
 | Ticket | Estado | Rama |
 |---|---|---|
-| _vacío_ | | |
+| [01. Retirar rama remota integrada](trabajo/limpieza-ramas/tickets/01-retirar-rama-integrada.md) | En curso | `docs/clean-obsolete-branches` |
