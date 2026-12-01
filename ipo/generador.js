@@ -10,7 +10,7 @@ const shuffle = values => {
   return a;
 };
 
-let activeTema = 'all'; // 'all', '1', '2', '3', 'clevertracker'
+let activeTema = 'all'; // 'all' o el número de tema
 let onlyFailed = false;
 let currentQuestion = null;
 let currentOrder = [];

@@ -12,7 +12,7 @@
     { href: 'index.html', label: 'Inicio' },
     { href: 'ponte-al-dia.html', label: 'Ponte al día' },
     { href: 'temas.html', label: 'Temas', match: ['temas.html', 'tema-1.html', 'tema-2.html', 'tema-3.html', 'tema-4.html', 'tema-5.html', 'tema-6.html', 'tema-7.html', 'tema-8.html', 'tema-9.html', 'tema-10.html'] },
-    { href: 'generador.html', label: 'Practicar', match: ['generador.html', 'test-clevertracker.html'] },
+    { href: 'generador.html', label: 'Practicar', match: ['generador.html'] },
     { href: 'cuenta.html', label: 'Mi cuenta' }
   ];
 
