@@ -28,11 +28,13 @@ AGENTS.md: una rama por trabajo, solo los ficheros en propiedad, sin firmas de a
 
 ## Comentarios
 
-Hecho en una sola tanda. El enlace "Usability Audit" de IPO Study Lab sigue apuntando a `ipo/usabilidad-clevertracker.html` (está fuera de los ficheros en propiedad); su clave de traducción pasa de `projects.clever` a `projects.ipo`.
+El primer cambio dejó pendiente el enlace "Usability Audit" de IPO Study Lab; el ticket 02 lo corrigió para apuntar a `ipo/usabilidad-f1.html`. La clave de traducción pasó de `projects.clever` a `projects.ipo`.
+
+Al poner la rama al día con `main`, se conservaron los tres proyectos añadidos recientemente. Se recalcularon los filtros para 8 proyectos y se normalizaron las categorías de progreso para que motor-agentico y Foodex aparezcan al filtrar.
 
 ## Informe
 
-- **Hecho:** retiradas las tarjetas, artículos, entradas RSS, sugerencias y respuestas del terminal de GmailKeeper y CleverTracker; corregidos F1 (Firestore en lugar de WebSocket, imágenes con Gemini en lugar de resúmenes, sin enlace al repo privado), SmartFruit (92,9 % medido, random search, sin ABC/PSO/87 %) y DIVINANDO (Kotlin, Android, Firebase, Chaquopy); stack y toolbox ajustados a lo que tiene evidencia (fuera Dart, Flutter, Riverpod, PostgREST, MCP, inferencia local y búsqueda vectorial); contadores 5/3/2/4/1.
-- **Comprobado:** `node --test tool/agent-guard.test.mjs` (12/12); `node --check app.js`; `feed.xml` es XML válido; Chromium headless a 1280 y 375 px en `/` y `/blog/`, sin errores de consola ni scroll horizontal, en EN y ES.
-- **No comprobado:** cada respuesta del terminal una por una; la vista del lector de artículos abierto.
+- **Hecho:** retiradas las tarjetas, artículos, entradas RSS, sugerencias y respuestas del terminal de GmailKeeper y CleverTracker; corregidos F1 (Firestore en lugar de WebSocket, imágenes con Gemini en lugar de resúmenes, sin enlace al repo privado), SmartFruit (92,9 % medido, random search, sin ABC/PSO/87 %) y DIVINANDO (Kotlin, Android, Firebase, Chaquopy); stack y toolbox ajustados a lo que tiene evidencia (fuera Dart, Flutter, Riverpod, PostgREST, MCP, inferencia local y búsqueda vectorial); contadores 8/5/3/5/3 tras conservar los tres proyectos nuevos añadidos a `main`.
+- **Comprobado:** `node --test tool/agent-guard.test.mjs` (12/12); `node --check app.js`; `feed.xml` es XML válido; 8 tarjetas, distribución 5/3 por origen y 5/3 por estado, contadores consistentes.
+- **No comprobado:** navegador a 1280 y 375 px tras incorporar los proyectos nuevos (no hay Chromium/Firefox disponible en este entorno); cada respuesta del terminal una por una; la vista del lector de artículos abierto.
 - **Pendiente para el dueño:** LangGraph, FastAPI y LiteLLM aparecen ahora en el stack; su evidencia es `motor-agentico`, que no es público.

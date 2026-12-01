@@ -47,7 +47,7 @@
         eyebrow: 'FEATURED WORK',
         title: 'Selected projects',
         path: '~/projects/all',
-        count: '5 projects configured',
+        count: '8 projects configured',
         filterAll: 'All',
         filterAi: '🤖 Full AI · AI-Orchestrated',
         filterHandmade: '🛠️ Hand-Coded · From Scratch',
@@ -115,6 +115,31 @@
           f1: 'Automated seat coordinate extraction from architectural blueprints using Python OpenCV blob detection streamed over WebSockets.',
           f2: 'Interactive multi-zone schematic SVG floor plans with real-time seat status (available, reserved, partial shift, user-owned, blocked) and time-slot conflict validation.',
           f3: 'Admin drag-box multi-selection mode to bulk-block/unblock workstations and inspect reservations via GraphQL & TypeORM.'
+        },
+        motor: {
+          badge: 'In Progress · Active',
+          title: 'motor-agentico',
+          meta: '2026 · Python, LangGraph, FastAPI & LiteLLM',
+          desc: 'Code agent with human-in-the-loop review: unified LiteLLM gateway, LangGraph state orchestrator (FastAPI), and multi-project CLI for safe automated development.',
+          f1: 'Human-in-the-loop code review workflow with LangGraph state orchestration.',
+          f2: 'Unified LiteLLM gateway supporting multiple LLM providers behind a FastAPI backend.',
+          f3: 'Multi-project CLI for automated coding tasks with explicit approval gates.'
+        },
+        foodex: {
+          title: 'Foodex · TFG',
+          meta: '2026 · Python & Software Engineering',
+          desc: 'Final Degree Project (Trabajo Fin de Grado) in Computer Engineering, Software Engineering specialty. Built with clean modular architecture and iterative milestones.',
+          f1: 'Modular Python architecture designed under Software Engineering best practices.',
+          f2: 'Active development with iterative milestones and automated testing.',
+          f3: 'Focused on clean domain modeling and maintainable service boundaries.'
+        },
+        i18nipo: {
+          title: 'InternacionalizacionIPO',
+          meta: '2026 · Java & Swing (i18n)',
+          desc: 'Permission registry desktop application with full internationalization (Spanish, English, Japanese, Arabic) built in Java/Swing.',
+          f1: 'Multi-language UI supporting ES, EN, JA, and AR (RTL-aware) with runtime locale switching.',
+          f2: 'Clean Swing architecture with structured resource bundle localization.',
+          f3: 'Interactive permission management workflow built for Human-Computer Interaction (IPO).'
         }
       },
       blog: {
@@ -216,7 +241,7 @@
         eyebrow: 'TRABAJO DESTACADO',
         title: 'Proyectos seleccionados',
         path: '~/proyectos/todos',
-        count: '5 proyectos configurados',
+        count: '8 proyectos configurados',
         filterAll: 'Todos',
         filterAi: '🤖 Full IA · Orquestación IA',
         filterHandmade: '🛠️ Hecho a Mano · Desde Cero',
@@ -285,6 +310,31 @@
           f1: 'Extracción automática de coordenadas de puestos desde planos mediante detección de blobs con Python OpenCV y sincronización por WebSockets.',
           f2: 'Planos esquemáticos SVG multi-zona con estado en tiempo real (libre, reservado, parcial, propio, bloqueado) y validación de solapamiento horario.',
           f3: 'Modo administrador con selección múltiple mediante recuadro de arrastre para bloqueo masivo de puestos y gestión de reservas.'
+        },
+        motor: {
+          badge: 'En desarrollo · Activo',
+          title: 'motor-agentico',
+          meta: '2026 · Python, LangGraph, FastAPI y LiteLLM',
+          desc: 'Agente de código con revisión humana: gateway unificado LiteLLM, orquestador de estados LangGraph (FastAPI) y CLI multi-proyecto para desarrollo automatizado seguro.',
+          f1: 'Flujo de revisión humana (human-in-the-loop) con orquestación de estados en LangGraph.',
+          f2: 'Gateway unificado LiteLLM compatible con múltiples proveedores de LLM sobre FastAPI.',
+          f3: 'CLI multi-proyecto para tareas de programación automatizadas con puertas de aprobación.'
+        },
+        foodex: {
+          title: 'Foodex · TFG',
+          meta: '2026 · Python e Ingeniería del Software',
+          desc: 'Trabajo Fin de Grado (TFG) de Ingeniería Informática, especialidad Ingeniería del Software. Diseñado con arquitectura modular limpia e hitos iterativos.',
+          f1: 'Arquitectura modular en Python diseñada bajo buenas prácticas de Ingeniería del Software.',
+          f2: 'Desarrollo activo con hitos iterativos y pruebas automatizadas.',
+          f3: 'Enfocado en modelado limpio de dominio y límites de servicio mantenibles.'
+        },
+        i18nipo: {
+          title: 'InternacionalizacionIPO',
+          meta: '2026 · Java y Swing (i18n)',
+          desc: 'Aplicación de escritorio para registro de permisos con internacionalización completa (español, inglés, japonés y árabe) en Java/Swing.',
+          f1: 'Interfaz multi-idioma (ES, EN, JA, AR con soporte RTL) y cambio de idioma en tiempo real.',
+          f2: 'Arquitectura limpia en Swing con localización mediante ResourceBundles.',
+          f3: 'Flujo interactivo de gestión de permisos para Interacción Persona-Ordenador (IPO).'
         }
       },
       blog: {
