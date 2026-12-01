@@ -5,4 +5,4 @@ Trabajo abierto ahora mismo. Un enlace por ticket; el detalle vive en
 
 | Ticket | Estado | Rama |
 |---|---|---|
-| _vacío_ | | |
+| [03. Presentar Foodex según el estado del repositorio](trabajo/portfolio-veracidad/tickets/03-presentar-foodex-como-investigacion.md) | En curso | `fix/portfolio-foodex-accuracy` |

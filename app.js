@@ -51,10 +51,12 @@
         filterAll: 'All',
         filterAi: '🤖 Full AI · AI-Orchestrated',
         filterHandmade: '🛠️ Hand-Coded · From Scratch',
+        filterResearch: '🔎 Research',
         filterDone: 'Production [Done]',
         filterProgress: 'In Progress',
         badgeAi: '🤖 Full AI',
         badgeHandmade: '🛠️ Hand-Coded · From Scratch',
+        badgeResearch: '🔎 Research',
         statusDone: 'Production · Done',
         statusSpace: 'Production · Live Space',
         statusTfg: 'In Progress · TFG',
@@ -127,11 +129,11 @@
         },
         foodex: {
           title: 'Foodex · TFG',
-          meta: '2026 · Python & Software Engineering',
-          desc: 'Final Degree Project (Trabajo Fin de Grado) in Computer Engineering, Software Engineering specialty. Built with clean modular architecture and iterative milestones.',
-          f1: 'Modular Python architecture designed under Software Engineering best practices.',
-          f2: 'Active development with iterative milestones and automated testing.',
-          f3: 'Focused on clean domain modeling and maintainable service boundaries.'
+          meta: '2026 · Computer Engineering TFG',
+          desc: 'Final Degree Project in Software Engineering, currently in research. The repository documents feasibility studies of food-composition data sources; product implementation is not present yet.',
+          f1: 'AESAN research spike evaluating its food and beverage dataset as a potential source.',
+          f2: 'TABULA 3.0 research spike evaluating Spanish food-composition tables.',
+          f3: 'Both studies assess feasibility only; neither source has been integrated into a product.'
         },
         i18nipo: {
           title: 'InternacionalizacionIPO',
@@ -245,10 +247,12 @@
         filterAll: 'Todos',
         filterAi: '🤖 Full IA · Orquestación IA',
         filterHandmade: '🛠️ Hecho a Mano · Desde Cero',
+        filterResearch: '🔎 Investigación',
         filterDone: 'Producción [Terminados]',
         filterProgress: 'En Desarrollo',
         badgeAi: '🤖 Full IA',
         badgeHandmade: '🛠️ Hecho a Mano · Desde Cero',
+        badgeResearch: '🔎 Investigación',
         statusDone: 'Producción · Terminado',
         statusSpace: 'Producción · Live Space',
         statusTfg: 'En Desarrollo · TFG',
@@ -322,11 +326,11 @@
         },
         foodex: {
           title: 'Foodex · TFG',
-          meta: '2026 · Python e Ingeniería del Software',
-          desc: 'Trabajo Fin de Grado (TFG) de Ingeniería Informática, especialidad Ingeniería del Software. Diseñado con arquitectura modular limpia e hitos iterativos.',
-          f1: 'Arquitectura modular en Python diseñada bajo buenas prácticas de Ingeniería del Software.',
-          f2: 'Desarrollo activo con hitos iterativos y pruebas automatizadas.',
-          f3: 'Enfocado en modelado limpio de dominio y límites de servicio mantenibles.'
+          meta: '2026 · TFG de Ingeniería Informática',
+          desc: 'Trabajo Fin de Grado de Ingeniería del Software, actualmente en fase de investigación. El repositorio documenta estudios de viabilidad sobre fuentes de datos de composición de alimentos; aún no contiene la implementación del producto.',
+          f1: 'Spike de investigación sobre AESAN como posible fuente de datos de alimentos y bebidas.',
+          f2: 'Spike de investigación sobre las tablas españolas de composición de alimentos TABULA 3.0.',
+          f3: 'Ambos estudios evalúan solo la viabilidad; ninguna fuente se ha integrado en un producto.'
         },
         i18nipo: {
           title: 'InternacionalizacionIPO',
