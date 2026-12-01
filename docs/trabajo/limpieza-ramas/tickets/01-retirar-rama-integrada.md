@@ -24,8 +24,15 @@ El inventario del 1 de diciembre de 2026 encontró cuatro ramas remotas. `origin
 
 ## Comentarios
 
-El dueño pidió registrar esta limpieza en un ticket y ejecutarla. Se confirmó que `origin/docs/metodologia-agentes` está integrada, no tiene commits únicos y no tiene PR abierto. El worktree `metodologia` y la rama local con ese nombre se preservarán.
+El dueño pidió registrar esta limpieza en un ticket y ejecutarla. Se retiró `origin/docs/metodologia-agentes`; se conservaron la referencia local `docs/metodologia-agentes`, su worktree y las demás ramas. GitHub muestra cuatro ramas remotas: `main`, `fix/portfolio-verified-claims`, `ajgarciarias10/exit-session-request` y `docs/clean-obsolete-branches`.
 
 ## Informe
 
-Pendiente de ejecutar la retirada remota y verificarla.
+TASK: Retirar la rama remota integrada `docs/metodologia-agentes`.
+BRANCH: `docs/clean-obsolete-branches`.
+COMMIT: `bd009fd` (registro del ticket y del alcance).
+FILES CHANGED: `docs/BACKLOG.md`, `docs/trabajo/limpieza-ramas/tickets/01-retirar-rama-integrada.md`.
+TESTS: `node --test tool/agent-guard.test.mjs` (12 pasaron); `git diff --check`; comprobación en GitHub de que la rama remota ya no existe y quedan cuatro ramas.
+BLOCKERS OR FINDINGS: El guard de propiedad indicó que no dictaminaba porque el ticket está en esta rama y aún no está en `origin/main`; se comprobó manualmente que solo se cambiaron los dos ficheros declarados.
+WHAT I DID NOT DO: No borré ramas locales ni worktrees; no toqué ramas con commits exclusivos, no integré en `main` ni publiqué el sitio.
+NOT VERIFIED: No se hizo verificación visual en navegador; no hubo cambios del sitio.
