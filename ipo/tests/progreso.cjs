@@ -73,7 +73,7 @@ test('small or exhausted banks do not pad tests; unavailable storage remains usa
 });
 test('topic and global question identities match for all existing banks', () => {
   const { app, pool } = load();
-  for (const [file, tema] of [['preguntas.js', '1'], ['preguntas-tema-2.js', '2'], ['preguntas-tema-3.js', '3'], ['preguntas-tema-4.js', '4'], ['preguntas-tema-5.js', '5'], ['preguntas-tema-6.js', '6'], ['preguntas-tema-7.js', '7'], ['preguntas-tema-8.js', '8'], ['preguntas-tema-9.js', '9'], ['preguntas-tema-10.js', '10'], ['preguntas-clevertracker.js', 'clevertracker']]) {
+  for (const [file, tema] of [['preguntas.js', '1'], ['preguntas-tema-2.js', '2'], ['preguntas-tema-3.js', '3'], ['preguntas-tema-4.js', '4'], ['preguntas-tema-5.js', '5'], ['preguntas-tema-6.js', '6'], ['preguntas-tema-7.js', '7'], ['preguntas-tema-8.js', '8'], ['preguntas-tema-9.js', '9'], ['preguntas-tema-10.js', '10']]) {
     const context = vm.createContext({});
     if (Number(tema) >= 8) vm.runInContext(fs.readFileSync(path.join(root, 'preguntas-temas-5-10.js'), 'utf8'), context);
     vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context);
@@ -83,7 +83,7 @@ test('topic and global question identities match for all existing banks', () => 
 });
 test('all ten topics offer full banks with valid answers and source pages', () => {
   const { pool } = load();
-  assert.equal(pool.length, 442);
+  assert.equal(pool.length, 432);
   assert.equal(new Set(pool.map(q => JSON.stringify([q.tema, q.enunciado]))).size, pool.length);
   for (let tema = 1; tema <= 10; tema++) {
     const questions = pool.filter(q => q.tema === String(tema));
@@ -100,7 +100,7 @@ test('all ten topics offer full banks with valid answers and source pages', () =
   }
 });
 test('all topic quiz pages render, reject skipping, finish and resume with saved answers', () => {
-  for (const page of ['tema-1.html','tema-2.html','tema-3.html','tema-4.html','tema-5.html','tema-6.html','tema-7.html','tema-8.html','tema-9.html','tema-10.html','test-clevertracker.html','generador.html']) {
+  for (const page of ['tema-1.html','tema-2.html','tema-3.html','tema-4.html','tema-5.html','tema-6.html','tema-7.html','tema-8.html','tema-9.html','tema-10.html','generador.html']) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
     const elements = new Map();
     const element = () => ({ classList: { add() {}, remove() {}, toggle() {} }, focus() {}, before() {},
