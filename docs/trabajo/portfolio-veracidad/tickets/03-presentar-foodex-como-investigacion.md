@@ -31,9 +31,9 @@ El dueño pidió continuar con la revisión de veracidad del portfolio. Se contr
 
 TASK: Corregir la descripción y clasificación de Foodex según el contenido del repositorio.
 BRANCH: `fix/portfolio-foodex-accuracy`.
-COMMIT: Pendiente.
+COMMIT: `7f63b0f`.
 FILES CHANGED: `index.html`, `app.js`, `styles.css`, `docs/BACKLOG.md`, `docs/trabajo/portfolio-veracidad/tickets/03-presentar-foodex-como-investigacion.md`.
 TESTS: `node --test tool/agent-guard.test.mjs` (12 pasaron); `node --check app.js`; comprobación estática de 8 tarjetas, orígenes 4/3/1 y estados 5/3; `git diff --check`.
-BLOCKERS OR FINDINGS: El guard local no dictamina el ticket nuevo porque aún no existe en `origin/main`; la propiedad se limitó manualmente a los ficheros declarados.
-WHAT I DID NOT DO: No cambié el repositorio Foodex ni integré o publiqué en `main`.
+BLOCKERS OR FINDINGS: El guard local no dictamina el ticket nuevo porque aún no existe en `origin/main`; la propiedad se limitó manualmente a los ficheros declarados. La rama de trabajo se empujó a `origin` para revisión.
+WHAT I DID NOT DO: No cambié el repositorio Foodex, no abrí un PR ni integré o publiqué en `main`.
 NOT VERIFIED: Navegación visual en navegador a 1280 y 375 px y errores de consola; no hay navegador disponible en este entorno.
