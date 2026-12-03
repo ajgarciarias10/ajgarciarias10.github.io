@@ -30,9 +30,9 @@ Se confirmó con GitHub Pages API que el repositorio F1-BUGAMBRA usa la rama `ma
 
 TASK: Enlazar el botón Ver App / Live Demo de F1-BUGAMBRA a su GitHub Pages.
 BRANCH: `fix/f1-github-pages-link`.
-COMMIT: Pendiente.
+COMMIT: `b50d7f7`.
 FILES CHANGED: `index.html`, `docs/BACKLOG.md`, `docs/trabajo/portfolio-veracidad/tickets/04-enlazar-f1-github-pages.md`.
-TESTS: Pendientes.
+TESTS: `node --test tool/agent-guard.test.mjs` (12 pasaron); `node --check app.js`; `git diff --check`; URL confirmada con HTTP 200.
 BLOCKERS OR FINDINGS: No hay cambios fuera de la tarjeta F1-BUGAMBRA.
 WHAT I DID NOT DO: No cambié el terminal ni otros proyectos.
 NOT VERIFIED: Navegador a 1280 y 375 px; no hay navegador disponible en este entorno.
