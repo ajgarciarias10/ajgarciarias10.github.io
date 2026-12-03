@@ -135,12 +135,12 @@
           f3: 'Focused on clean domain modeling and maintainable service boundaries.'
         },
         i18nipo: {
-          title: 'InternacionalizacionIPO',
-          meta: '2026 · Java & Swing (i18n)',
-          desc: 'Permission registry desktop application with full internationalization (Spanish, English, Japanese, Arabic) built in Java/Swing.',
-          f1: 'Multi-language UI supporting ES, EN, JA, and AR (RTL-aware) with runtime locale switching.',
-          f2: 'Clean Swing architecture with structured resource bundle localization.',
-          f3: 'Interactive permission management workflow built for Human-Computer Interaction (IPO).'
+          title: 'Permissions Registry',
+          meta: '2026 · JavaFX & Maven (i18n)',
+          desc: 'Desktop app to manage permission records with an ID, user, and access description, in Spanish, English, and Portuguese.',
+          f1: 'Create, search, update, and remove permission records.',
+          f2: 'JavaFX desktop interface with Spanish, English, and Portuguese language switching.',
+          f3: 'Records are persisted in a TSV file; language text and images are loaded from external files.'
         }
       },
       blog: {
@@ -331,12 +331,12 @@
           f3: 'Enfocado en modelado limpio de dominio y límites de servicio mantenibles.'
         },
         i18nipo: {
-          title: 'InternacionalizacionIPO',
-          meta: '2026 · Java y Swing (i18n)',
-          desc: 'Aplicación de escritorio para registro de permisos con internacionalización completa (español, inglés, japonés y árabe) en Java/Swing.',
-          f1: 'Interfaz multi-idioma (ES, EN, JA, AR con soporte RTL) y cambio de idioma en tiempo real.',
-          f2: 'Arquitectura limpia en Swing con localización mediante ResourceBundles.',
-          f3: 'Flujo interactivo de gestión de permisos para Interacción Persona-Ordenador (IPO).'
+          title: 'Registro de Permisos',
+          meta: '2026 · JavaFX y Maven (i18n)',
+          desc: 'Aplicación de escritorio para gestionar permisos con ID, usuario y descripción del acceso, en español, inglés y portugués.',
+          f1: 'Permite dar de alta, consultar, modificar y eliminar registros de permisos.',
+          f2: 'Interfaz JavaFX con selección de idioma en español, inglés y portugués.',
+          f3: 'Los registros se guardan en un fichero TSV; los textos y las imágenes de idioma se cargan desde archivos externos.'
         }
       },
       blog: {
