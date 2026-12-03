@@ -6,3 +6,4 @@ Trabajo abierto ahora mismo. Un enlace por ticket; el detalle vive en
 | Ticket | Estado | Rama |
 |---|---|---|
 | [04. Enlazar F1-BUGAMBRA a GitHub Pages](trabajo/portfolio-veracidad/tickets/04-enlazar-f1-github-pages.md) | En revisión | `fix/f1-github-pages-link` |
+| [05. Marcar InternacionalizacionIPO como cerrado](trabajo/portfolio-veracidad/tickets/05-marcar-i18nipo-cerrado.md) | En curso | `fix/i18nipo-closed` |
