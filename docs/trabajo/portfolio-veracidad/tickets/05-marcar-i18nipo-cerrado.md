@@ -30,7 +30,7 @@ Se añadió un estado bilingüe específico a InternacionalizacionIPO sin modifi
 
 TASK: Mostrar InternacionalizacionIPO como cerrada y completada.
 BRANCH: `fix/i18nipo-closed`.
-COMMIT: Pendiente.
+COMMIT: `af90a3f`.
 FILES CHANGED: `index.html`, `app.js`, `docs/BACKLOG.md`, `docs/trabajo/portfolio-veracidad/tickets/05-marcar-i18nipo-cerrado.md`.
 TESTS: `node --test tool/agent-guard.test.mjs` (12 pasaron); `node --check app.js`; comprobación estática EN/ES; `git diff --check`.
 BLOCKERS OR FINDINGS: Ninguno.
