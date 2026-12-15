@@ -129,7 +129,12 @@ test('all topic quiz pages render, reject skipping, finish and resume with saved
     assert.equal(vm.runInContext('session.completed', context), true, page);
     vm.runInContext('openSession()', context);
     assert.equal(vm.runInContext('countCorrect', context), length, page);
+    // Por defecto el test es repetible: vuelve a incluir las preguntas ya acertadas.
     vm.runInContext('openSession(true)', context);
+    assert.equal(vm.runInContext('session.repeat', context), true, page);
+    assert.equal(vm.runInContext('session.ids.length', context), length, page);
+    // Sin repetir, las acertadas se excluyen.
+    vm.runInContext('repeatMode = false; openSession(true)', context);
     const ids = vm.runInContext('session.ids', context);
     assert.ok(!ids.includes(initial), page);
   }
@@ -173,4 +178,40 @@ test('a correction round resumes after reload and can be repeated', () => {
   vm.runInContext('leaveCorrection()', context);
   assert.equal(vm.runInContext('onlyFailed', context), false);
   assert.equal(vm.runInContext('IPOStudy.data.activeCorrections[correctionKey]', context), undefined);
+});
+
+test('repeat mode: a test can be taken again, including already-correct questions', () => {
+  const { app, pool } = load();
+  const subset = pool.slice(0, 5);
+  const first = app.session('rep', subset, false, true, true);
+  assert.equal(first.ids.length, 5);
+  assert.equal(first.repeat, true);
+  first.ids.forEach((id, i) => {
+    const q = subset.find(x => app.identity(x) === id);
+    first.index = i;
+    app.answer(first, q, q.opciones.findIndex(o => o.correcta));
+  });
+  assert.equal(first.completed, true);
+  // Sin repetir: todo acertado, no queda nada.
+  assert.equal(app.session('sin', subset, false, true, false).ids.length, 0);
+  // Repitiendo: vuelven las 5 preguntas.
+  const second = app.session('rep', subset, false, true, true);
+  assert.equal(second.ids.length, 5);
+  assert.equal(second.completed, false);
+  // Mismo test otra vez: mismas preguntas, sin respuestas.
+  const again = app.replay('rep', subset);
+  assert.deepEqual([...again.ids].sort(), [...second.ids].sort());
+  assert.equal(again.responses.length, 0);
+});
+test('repeat mode keeps queued questions even if mastered elsewhere', () => {
+  const { app, pool } = load();
+  const subset = pool.slice(0, 3);
+  const s = app.session('r2', subset, false, true, true);
+  const q0 = subset.find(x => app.identity(x) === s.ids[0]);
+  app.answer(s, q0, q0.opciones.findIndex(o => o.correcta));
+  s.index = 1;
+  const q2 = subset.find(x => app.identity(x) === s.ids[2]);
+  const other = app.session('otro', [q2], false, true, true);
+  app.answer(other, q2, q2.opciones.findIndex(o => o.correcta));
+  assert.equal(app.session('r2', subset, false, false, true).ids.length, 3);
 });

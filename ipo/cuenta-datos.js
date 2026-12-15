@@ -4,7 +4,7 @@
 window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, schedule = setTimeout, cancel = clearTimeout }) => {
   const keys = ['ipo_tests_v1', 'ipo_competencias_v1', 'ipo_conceptos_v1',
     'ipo_uja_progress_v2', 'ipo_tema_profesor_override', 'ipo_calendario_v2',
-    'ipo_cal_sync_v1', 'ipo_plan_estudio_v1', 'ipo_recordatorios_v1'];
+    'ipo_cal_sync_v1', 'ipo_plan_estudio_v1', 'ipo_recordatorios_v1', 'ipo_cortas_v1'];
   let user = null, cache = { revision: '', values: {}, dirty: false }, ready = false;
   let timer, flushing = false, conflict = false, writes = 0;
   let status = 'Comprobando tu cuenta…';

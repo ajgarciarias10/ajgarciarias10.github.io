@@ -1034,3 +1034,12 @@ main details[open] > summary { margin-bottom: 14px; }
 .home-more { margin: 20px 0; }
 .home-more > summary { color: var(--text-muted); }
 .home-next-steps { margin-top: 22px; }
+
+/* ---------- Preguntas cortas ---------- */
+.ideas { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ideas li { font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); }
+.ideas .idea-ok { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.ideas .idea-falta { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+.nota-btn { cursor: pointer; }
+.nota-btn.sugerida { outline: 2px solid var(--brand); outline-offset: 2px; }
+#cortas-respuesta { width: 100%; box-sizing: border-box; }

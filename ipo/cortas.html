@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preguntas cortas · IPO</title>
+  <script src="nav.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore-compat.js"></script>
+<script src="cuenta-config.js"></script>
+<script src="cuenta-datos.js"></script>
+<script src="cuenta-firebase.js"></script>
+<script src="cuenta.js"></script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">IPO · UJA</span>
+    <h1>Preguntas cortas</h1>
+    <p class="lead">Responde con tus palabras, compara con la respuesta modelo y puntúate. Las rondas se pueden repetir las veces que quieras: las preguntas acertadas también pueden volver a salir.</p>
+  </header>
+
+  <nav class="pill-tabs" id="cortas-temas" aria-label="Seleccionar tema"></nav>
+
+  <section class="card" aria-label="Ronda">
+    <div class="gen-bar" style="border:0; padding:0; margin:0;">
+      <div class="gen-filters" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <label for="cortas-cantidad" class="muted" style="font-size:0.88rem;">Preguntas por ronda</label>
+        <select id="cortas-cantidad">
+          <option value="5">5</option><option value="10" selected>10</option>
+          <option value="20">20</option><option value="0">Todas</option>
+        </select>
+        <label class="inline" style="font-size:0.88rem; cursor:pointer;"><input type="checkbox" id="cortas-fallos"> Solo las que fallé o respondí a medias (<span id="cortas-fallos-n">0</span>)</label>
+      </div>
+      <div class="gen-stats">
+        <span class="badge ok">✓ <strong id="cortas-ok">0</strong></span>
+        <span class="badge warn">½ <strong id="cortas-med">0</strong></span>
+        <span class="badge wrong">✗ <strong id="cortas-ko">0</strong></span>
+        <button id="cortas-nueva" class="btn-reset" type="button">Nueva ronda</button>
+      </div>
+    </div>
+    <p id="cortas-estado" class="muted" role="status" aria-live="polite" style="margin:10px 0 0;"></p>
+  </section>
+
+  <section class="card question-card" id="cortas-tarjeta" aria-label="Pregunta actual">
+    <div class="question-meta">
+      <span class="badge" id="cortas-tema">Tema</span>
+      <span class="badge" id="cortas-ref" style="background:var(--soft); color:var(--accent);">Referencia</span>
+      <span class="muted" id="cortas-pos" style="margin-left:auto; font-size:0.88rem;"></span>
+    </div>
+    <h2 id="cortas-enunciado" style="font-size:1.22rem; margin:14px 0 14px; line-height:1.5;"></h2>
+    <label for="cortas-respuesta" class="muted" style="font-size:0.88rem;">Tu respuesta (opcional: también puedes responder mentalmente)</label>
+    <textarea id="cortas-respuesta" rows="4" placeholder="Escribe aquí tu respuesta…"></textarea>
+    <div class="gen-actions">
+      <button id="cortas-comprobar" type="button">Comprobar respuesta</button>
+    </div>
+    <div id="cortas-solucion" hidden></div>
+  </section>
+
+  <section class="card" id="cortas-final" hidden></section>
+
+  <details class="history-drawer">
+    <summary>Historial de rondas (<span id="cortas-hist-n">0</span>)</summary>
+    <div class="history-drawer-content" id="cortas-hist"><p class="muted">Aún no has terminado ninguna ronda.</p></div>
+  </details>
+
+  <div class="actions" style="margin-top:24px;">
+    <a href="temas.html" class="button secondary">Tests por tema</a>
+    <a href="generador.html" class="button">Test mezclado</a>
+  </div>
+
+  <footer>
+    Preguntas cortas basadas en IPO2627.pdf. La comparación con las ideas clave es una ayuda: tú decides tu nota.
+  </footer>
+  <noscript><p class="card">Activa JavaScript para realizar las preguntas.</p></noscript>
+</main>
+<script type="text/plain" data-ipo-script="preguntas-cortas.js"></script>
+<script type="text/plain" data-ipo-script="cortas-logica.js"></script>
+<script type="text/plain" data-ipo-script="cortas.js"></script>
+<script src="cuenta-arranque.js"></script>
+</body>
+</html>

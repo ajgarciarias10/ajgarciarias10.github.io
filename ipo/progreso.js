@@ -21,9 +21,11 @@ window.IPOStudy = (() => {
     try { (window.IPOStorage || localStorage).setItem(KEY, JSON.stringify(data)); storageOK = true; }
     catch (_) { storageOK = false; }
   };
-  const eligible = (pool, failed = false) => pool.filter(q => {
+  /* repeat = true: el test puede incluir preguntas ya acertadas, así que se puede repetir las veces que se quiera. */
+  const eligible = (pool, failed = false, repeat = false) => pool.filter(q => {
     const result = data.answers[identity(q)];
-    return failed ? result?.correct === false : !result || !result.correct;
+    if (failed) return result?.correct === false;
+    return repeat || !result || !result.correct;
   });
   const shuffle = list => {
     const a = [...list];
@@ -33,7 +35,7 @@ window.IPOStudy = (() => {
     }
     return a;
   };
-  function session(key, pool, failed = false, fresh = false) {
+  function session(key, pool, failed = false, fresh = false, repeat = false) {
     if (!fresh && data.sessions[key] && Array.isArray(data.sessions[key].ids) && Array.isArray(data.sessions[key].responses)) {
       const existing = data.sessions[key];
       if (!Array.isArray(existing.orders)) existing.orders = [];
@@ -56,7 +58,7 @@ window.IPOStudy = (() => {
         }
       });
       // Another topic/global test may have mastered a queued question since it was saved.
-      if (!existing.completed) {
+      if (!existing.completed && !existing.repeat) {
         for (let i = existing.ids.length - 1; i >= existing.responses.length; i--) {
           if (data.answers[existing.ids[i]]?.correct) {
             existing.ids.splice(i, 1);
@@ -69,8 +71,21 @@ window.IPOStudy = (() => {
       }
       return existing;
     }
-    const questions = shuffle(eligible(pool, failed)).slice(0, 40);
-    const s = { week: week(), ids: questions.map(identity), index: 0,
+    const questions = shuffle(eligible(pool, failed, repeat)).slice(0, 40);
+    const s = { repeat: Boolean(repeat && !failed), week: week(), ids: questions.map(identity), index: 0,
+      orders: questions.map(q => shuffle(q.opciones.map((_, i) => i))), responses: [], completed: false };
+    data.sessions[key] = s;
+    save();
+    return s;
+  }
+  /* Vuelve a plantear exactamente las mismas preguntas, en otro orden y con las opciones barajadas. */
+  function replay(key, pool) {
+    const old = data.sessions[key];
+    if (!old || !Array.isArray(old.ids) || !old.ids.length) return null;
+    const byId = new Map(pool.map(q => [identity(q), q]));
+    const questions = shuffle(old.ids.map(id => byId.get(id)).filter(Boolean));
+    if (!questions.length) return null;
+    const s = { repeat: true, week: week(), ids: questions.map(identity), index: 0,
       orders: questions.map(q => shuffle(q.opciones.map((_, i) => i))), responses: [], completed: false };
     data.sessions[key] = s;
     save();
@@ -149,5 +164,5 @@ window.IPOStudy = (() => {
     window.dispatchEvent(new Event('ipo-progress'));
     return item;
   }
-  return { data, identity, week, eligible, session, answer, save, saveCurrentTest, get storageOK() { return storageOK; } };
+  return { data, identity, week, eligible, session, replay, answer, save, saveCurrentTest, get storageOK() { return storageOK; } };
 })();

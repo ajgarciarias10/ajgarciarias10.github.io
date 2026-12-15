@@ -29,6 +29,9 @@ let countWrong = 0;
 let failedIds = new Set();
 let sessionHistory = [];
 let session;
+// Modo repetible (por defecto): los tests incluyen también las preguntas ya acertadas.
+IPOStudy.data.settings ||= {};
+let repeatMode = IPOStudy.data.settings.repeat !== false;
 const labelBlock = q => isGlobal ? q.bloqueNombre : BLOQUES[q.bloque];
 function getMatchingPool() {
   if (correctionIds) return QUESTIONS.filter(q => correctionIds.has(IPOStudy.identity(q)));
@@ -37,7 +40,7 @@ function getMatchingPool() {
 }
 function sessionKey() {
   const corr = correctionIds ? [...correctionIds].sort().join('|') : null;
-  return JSON.stringify([isGlobal ? 'global' : TEMA, activeTema, activeScope, onlyFailed, corr]);
+  return JSON.stringify([isGlobal ? 'global' : TEMA, activeTema, activeScope, onlyFailed, corr, repeatMode ? 'repetible' : 'sin-acertadas']);
 }
 function pendingFailures() {
   if (!session) return [];
@@ -76,8 +79,15 @@ function restoreCorrection() {
   if ($('filter-failed')) $('filter-failed').checked = true;
   if ($('scope-selector')) $('scope-selector').value = activeScope;
 }
+function replayTest() {
+  const again = IPOStudy.replay(sessionKey(), getMatchingPool());
+  if (!again) return openSession(true);
+  session = again;
+  syncSession();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 function openSession(fresh = false) {
-  session = IPOStudy.session(sessionKey(), getMatchingPool(), onlyFailed, fresh);
+  session = IPOStudy.session(sessionKey(), getMatchingPool(), onlyFailed, fresh, repeatMode);
   syncSession();
 }
 function syncSession() {
@@ -161,7 +171,9 @@ function renderProgress() {
   }
   if ($('test-status')) $('test-status').textContent = session.completed
     ? 'Test terminado (con o sin fallos). Puedes corregir los fallos las veces que quieras o iniciar otro test.'
-    : session.ids.length < 40 ? `Hay ${session.ids.length} preguntas disponibles de las 40 previstas, sin repetir aciertos.` : 'Responde las 40 preguntas. El repaso se registra al terminar.';
+    : repeatMode
+      ? `Test de ${session.ids.length} pregunta${session.ids.length === 1 ? '' : 's'} (máximo 40), incluidas las que ya acertaste: puedes repetirlo las veces que quieras. El repaso se registra al terminar.`
+      : session.ids.length < 40 ? `Hay ${session.ids.length} preguntas disponibles de las 40 previstas, sin repetir aciertos.` : 'Responde las 40 preguntas. El repaso se registra al terminar.';
   if ($('btn-reset')) {
     $('btn-reset').textContent = 'Nuevo test';
     $('btn-reset').disabled = session.ids.length > 0 && !session.completed;
@@ -182,11 +194,15 @@ function renderProgress() {
         fixMsg +
         `<p class="muted" style="margin:4px 0 12px; font-size:0.9rem;">✓ Test guardado en tu historial y almacenamiento.${window.IPOAccount?.user ? ' Sincronizado en la nube.' : ' Conecta Google para sincronizarlo entre tus dispositivos.'}</p>` +
         `<div class="actions" style="margin-top:10px;">` +
+        `<button type="button" id="btn-banner-replay">Repetir este test</button>` +
+        `<button type="button" class="secondary" id="btn-banner-new">Nuevo test</button>` +
         (pending ? `<button type="button" id="btn-banner-fix">Corregir ${pending} fallo${pending === 1 ? '' : 's'}</button>` : '') +
         `<button type="button" class="secondary" id="btn-banner-download">Descargar informe del test (JSON)</button>` +
         (window.IPOAccount?.user ? `<button type="button" class="secondary" id="btn-banner-sync">Sincronizar progreso</button>` : `<a href="cuenta.html" class="button secondary">Conectar con Google</a>`) +
         `</div>`;
       if ($('btn-banner-fix')) $('btn-banner-fix').onclick = startCorrection;
+      if ($('btn-banner-replay')) $('btn-banner-replay').onclick = replayTest;
+      if ($('btn-banner-new')) $('btn-banner-new').onclick = () => { leaveCorrection(); openSession(true); };
       if ($('btn-banner-download')) $('btn-banner-download').onclick = exportCurrentTestJSON;
       if ($('btn-banner-sync')) $('btn-banner-sync').onclick = () => { window.IPOAccount?.flush?.(); };
     }
@@ -385,6 +401,7 @@ progress.innerHTML = '<p id="test-progress" role="status" aria-live="polite"></p
   '<button type="button" id="btn-save-test" class="button secondary" style="font-size:0.85rem; padding:5px 12px;">💾 Guardar test</button>' +
   '<button type="button" id="btn-download-test" class="button secondary" style="font-size:0.85rem; padding:5px 12px;" hidden>📥 Descargar test realizado</button>' +
   '</div>' +
+  '<label class="inline" style="font-size:0.88rem; cursor:pointer; display:flex; gap:8px; align-items:center; margin:6px 0;"><input type="checkbox" id="opt-repeat"> Incluir preguntas ya acertadas (repetir el test las veces que quiera)</label>' +
   '<div id="test-completed-banner" style="margin-top:12px; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--soft);" hidden></div>' +
   '<small id="test-save" class="muted"></small>';
 document.querySelector('.gen-bar').before(progress);
@@ -399,6 +416,16 @@ if ($('btn-save-test')) {
   };
 }
 if ($('btn-download-test')) $('btn-download-test').onclick = exportCurrentTestJSON;
+if ($('opt-repeat')) {
+  $('opt-repeat').checked = repeatMode;
+  $('opt-repeat').onchange = e => {
+    leaveCorrection();
+    repeatMode = e.target.checked;
+    IPOStudy.data.settings.repeat = repeatMode;
+    IPOStudy.save();
+    openSession();
+  };
+}
 document.querySelectorAll('.kbd-hint').forEach(el => { el.textContent = 'Teclas: 1–4 responder · Espacio siguiente'; });
 restoreCorrection();
 openSession();

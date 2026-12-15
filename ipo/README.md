@@ -36,3 +36,11 @@ Los datos se guardan en `users/{uid}/study/progress`. La transacción compara la
 Los datos que estaban en Google Drive no se migran automáticamente. Descarga la copia JSON anterior y usa Restaurar copia JSON desde Mi cuenta; también puedes importar el progreso invitado del navegador si la cuenta Firestore está vacía.
 
 El SDK se carga desde Firebase CDN porque este sitio estático no usa un empaquetador.
+
+## Tests repetibles y preguntas cortas
+
+Los tests de tema y el generador mixto incluyen por defecto también las preguntas ya acertadas, así que se pueden repetir las veces que se quiera. La casilla «Incluir preguntas ya acertadas» vuelve al comportamiento anterior (solo las no acertadas). Al terminar un test, «Repetir este test» plantea las mismas preguntas con otro orden, y «Nuevo test» sortea otras.
+
+`cortas.html` ofrece 81 preguntas cortas (7–9 por tema, `preguntas-cortas.js`): se responde por escrito, se compara con la respuesta modelo y las ideas clave detectadas, y la persona se puntúa (sabida, a medias, no sabida). Las rondas (5, 10, 20 o todas) se repiten sin límite, con opción de repasar solo las falladas. El progreso se guarda en `ipo_cortas_v1` y se sincroniza con la cuenta.
+
+Validación: `node --test tests/*.cjs`.
