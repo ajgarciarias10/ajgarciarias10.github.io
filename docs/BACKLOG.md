@@ -9,3 +9,4 @@ Trabajo abierto ahora mismo. Un enlace por ticket; el detalle vive en
 | [05. Marcar InternacionalizacionIPO como cerrado](trabajo/portfolio-veracidad/tickets/05-marcar-i18nipo-cerrado.md) | En curso | `fix/i18nipo-closed` |
 | [06. Actualizar capturas F1 y presentar Registro de Permisos](trabajo/portfolio-veracidad/tickets/06-actualizar-capturas-y-registro-permisos.md) | En revisión | `feature/portfolio-permisos-f1-capturas` |
 | [07. Menú de desarrollos activos](trabajo/portfolio-veracidad/tickets/07-menu-desarrollos-activos.md) | Publicado | `feature/active-projects-menu` |
+| [08. Rehacer el asistente de terminal](trabajo/portfolio-veracidad/tickets/08-asistente-de-terminal.md) | Publicado | `feature/active-projects-menu` |

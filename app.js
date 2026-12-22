@@ -40,11 +40,11 @@
         placeholder: 'ask anything about Toni…',
         send: 'send ↵',
         chips: [
-          'what is your stack?',
+          'what are you working on?',
+          'tell me about CleverTracker',
           'tell me about F1-BUGAMBRA',
-          'tell me about SmartFruitClassifier',
-          'tell me about GRAPHQLDESK',
-          'tell me about DIVINANDO',
+          'what is your stack?',
+          'who is Toni?',
           'are you available for hire?'
         ]
       },
@@ -97,7 +97,7 @@
           title: 'IPO Study Lab',
           meta: '2026–27 · Educational Platform',
           desc: 'Interactive active-recall laboratory for Human-Computer Interaction (Interacción Persona-Ordenador). Features tiered practice tests, reasoned error feedback, metacognitive certainty ratings, and a real-world usability teardown of F1-BUGAMBRA.',
-          f1: 'Multi-chapter question banks (Topics 1, 2, 3) with conceptual contrast and cognitive error analysis.',
+          f1: 'Question banks for all 10 topics, with conceptual contrast and cognitive error analysis.',
           f2: 'Full usability report with before/after redesigns of F1-BUGAMBRA based on HCI principles.',
           f3: 'Local score tracking and spaced repetition review.',
           viewAudit: '↗ Usability Audit'
@@ -249,11 +249,11 @@
         placeholder: 'pregunta lo que quieras sobre Toni…',
         send: 'enviar ↵',
         chips: [
-          '¿cuál es tu stack?',
+          '¿en qué trabajas ahora?',
+          'háblame de CleverTracker',
           'háblame de F1-BUGAMBRA',
-          'háblame de SmartFruitClassifier',
-          'háblame de GRAPHQLDESK',
-          'háblame de DIVINANDO',
+          '¿cuál es tu stack?',
+          '¿quién es Toni?',
           '¿estás disponible para trabajar?'
         ]
       },
@@ -307,7 +307,7 @@
           title: 'IPO Study Lab',
           meta: '2026–27 · Plataforma Educativa',
           desc: 'Laboratorio de estudio interactivo para Interacción Persona-Ordenador basado en recuperación activa. Incluye bancos de test por temas con corrección razonada, niveles de certeza metacognitiva y una auditoría completa de usabilidad aplicada sobre F1-BUGAMBRA.',
-          f1: 'Bancos de preguntas (Temas 1, 2 y 3) centrados en contraste conceptual y análisis de errores seguros.',
+          f1: 'Bancos de preguntas de los 10 temas, centrados en contraste conceptual y análisis de errores seguros.',
           f2: 'Informe completo de usabilidad con rediseños antes/después de F1-BUGAMBRA basados en principios de IPO.',
           f3: 'Registro local de progreso y refuerzo de conceptos dudosos.',
           viewAudit: '↗ Auditoría de Usabilidad'
@@ -648,41 +648,7 @@ await runTransaction(db, async (transaction) => {
   // ==========================================================================
   // Terminal Engine (Natural Knowledge Base)
   // ==========================================================================
-  const TERMINAL_KNOWLEDGE = {
-    stack: {
-      en: "Toni's primary engineering stack includes:\n• Languages: Python, TypeScript, JavaScript, Java, SQL, Kotlin, C++\n• Frontend: React 19, Tailwind CSS, Vite, Next.js\n• Backend: Node.js (Express), FastAPI, GraphQL, PostgreSQL, MySQL, Firebase (Firestore, Auth, Storage)\n• Cloud & Infra: Oracle Cloud (OCI), Linux/systemd, Docker, GitHub Actions, Git\n• AI & ML: LangGraph agents, LLM APIs (Gemini, LiteLLM), TensorFlow/Keras, Computer Vision (OpenCV), Prompt Engineering",
-      es: "El stack técnico principal de Toni comprende:\n• Lenguajes: Python, TypeScript, JavaScript, Java, SQL, Kotlin, C++\n• Frontend: React 19, Tailwind CSS, Vite, Next.js\n• Backend: Node.js (Express), FastAPI, GraphQL, PostgreSQL, MySQL, Firebase (Firestore, Auth, Storage)\n• Cloud e Infra: Oracle Cloud (OCI), Linux/systemd, Docker, GitHub Actions, Git\n• IA y ML: Agentes con LangGraph, APIs de LLM (Gemini, LiteLLM), TensorFlow/Keras, Visión Computacional (OpenCV), Prompt Engineering"
-    },
-    f1: {
-      en: "F1-BUGAMBRA is a complete Formula 1 league platform featuring:\n• Live telemetry and results dashboard built in React 19 + TypeScript + Tailwind.\n• Real-time multiplayer driver auction synced through Firestore, with budget locks.\n• Installable PWA, plus server-side Gemini API generation of race-winner images.\n• Deployed live at: https://f1-bugambra.vercel.app\n• YouTube auction demo: https://youtu.be/vmT-NIviEfI",
-      es: "F1-BUGAMBRA es una plataforma integral de liga de F1 que incluye:\n• Panel de clasificaciones y telemetría en tiempo real en React 19 + TypeScript + Tailwind.\n• Sala de subastas de pilotos multijugador sincronizada con Firestore y control presupuestario.\n• PWA instalable y generación de imágenes de ganadores con la API de Gemini desde el servidor.\n• Enlace a la app: https://f1-bugambra.vercel.app\n• Demostración en vídeo: https://youtu.be/vmT-NIviEfI"
-    },
-    smartfruit: {
-      en: "SmartFruitClassifier is Toni's Computer Vision & Transfer Learning project:\n• Classifies 5 fruit classes with 92.9% test accuracy using Transfer Learning on EfficientNet-B0 (vs. 63.2% for the previous custom CNN).\n• Hyperparameters tuned with random search, early stopping and learning-rate scheduling.\n• Live Hugging Face Space: https://huggingface.co/spaces/toniariasss/SmartFruitClassiffier\n• GitHub: https://github.com/ajgarciarias10/SmartFruitClassifier",
-      es: "SmartFruitClassifier es el proyecto de Visión Computacional y Transfer Learning de Toni:\n• Clasifica 5 clases de fruta con un 92,9 % de precisión en test usando Transfer Learning sobre EfficientNet-B0 (frente al 63,2 % de la CNN propia anterior).\n• Hiperparámetros ajustados con búsqueda aleatoria, early stopping y ajuste de la tasa de aprendizaje.\n• Demo en vivo en Hugging Face: https://huggingface.co/spaces/toniariasss/SmartFruitClassiffier\n• GitHub: https://github.com/ajgarciarias10/SmartFruitClassifier"
-    },
-    ipo: {
-      en: "IPO Study Lab is an active-recall testing lab for Human-Computer Interaction:\n• Interactive question banks covering Topics 1, 2, and 3 with reasoned explanations.\n• Includes an in-depth real-world Usability Audit report analyzing F1-BUGAMBRA with before/after screenshots.\n• Live right now at: /ipo/ (click Study IPO in the top bar!)",
-      es: "IPO Study Lab es un laboratorio de recuperación activa para Interacción Persona-Ordenador:\n• Tests interactivos de los Temas 1, 2 y 3 con corrección razonada y niveles de certeza.\n• Incluye un informe completo de usabilidad evaluando F1-BUGAMBRA con capturas antes/después.\n• Disponible ahora mismo en: /ipo/ (¡accede desde el menú superior!)"
-    },
-    divinando: {
-      en: "DIVINANDO is Toni's FP Final Degree Project (DAM):\n• Coded entirely from scratch as a vocational capstone project, demonstrating strong core logic and problem-solving.\n• Android app in Kotlin with Firebase (Auth, Firestore, Storage) and Python modules via Chaquopy.\n• Video demo: https://www.youtube.com/watch?v=gyAzFh-lDJg\n• GitHub repository: https://github.com/ajgarciarias10/DIVINANDO",
-      es: "DIVINANDO es el Proyecto Final de Ciclo Formativo (DAM) de Toni:\n• Programado íntegramente desde cero como proyecto final, demostrando sólida lógica de programación y resolución de problemas.\n• App Android en Kotlin con Firebase (Auth, Firestore, Storage) y módulos en Python mediante Chaquopy.\n• Vídeo demostrativo: https://www.youtube.com/watch?v=gyAzFh-lDJg\n• Repositorio en GitHub: https://github.com/ajgarciarias10/DIVINANDO"
-    },
-    graphqldesk: {
-      en: "GRAPHQLDESK (DeskShare) is an enterprise Hot-Desking & Workstation Reservation platform built by Toni (2022):\n• Coded entirely from scratch using Next.js, React, Apollo Client, Express + GraphQL, TypeORM, MySQL, and Python OpenCV.\n• Detects workstation coordinates automatically from architectural blueprints via OpenCV SimpleBlobDetector and WebSockets.\n• Features anonymized schematic SVG maps (Campus Norte, Sede Central, Centro I+D, Torre Tecnológica), shift overlap validation, and an Admin drag-select tool for bulk blocking.\n• Interactive Live Demo: https://ajgarciarias10.github.io/graphqldesk/\n• GitHub repository: https://github.com/ajgarciarias10/GRAPHQLDESK",
-      es: "GRAPHQLDESK (DeskShare) es una plataforma corporativa de reserva de puestos (Hot-Desking) desarrollada por Toni (2022):\n• Programada íntegramente a mano desde cero con Next.js, React, Apollo Client, Express + GraphQL, TypeORM, MySQL y Python OpenCV.\n• Detecta automáticamente las coordenadas de cada mesa sobre planos arquitectónicos con OpenCV y WebSockets.\n• Presentada con planos esquemáticos SVG 100% anonimizados (Campus Norte, Sede Central, Centro I+D, Torre Tecnológica), validación de turnos horarios y panel Admin con selección por arrastre.\n• Demo interactiva en vivo: https://ajgarciarias10.github.io/graphqldesk/\n• Repositorio en GitHub: https://github.com/ajgarciarias10/GRAPHQLDESK"
-    },
-    hire: {
-      en: "Yes! Toni is based in Spain (CET / GMT+1) and is actively open to AI Engineering, Full-Stack, and Software Engineering opportunities (Remote / Hybrid / On-site).\n• Email: ajgarciarias@gmail.com\n• GitHub: https://github.com/ajgarciarias10\n• Hugging Face: https://huggingface.co/toniariasss\n• CV available for direct download in the header and contact section!",
-      es: "¡Sí! Toni reside en España (CET / GMT+1) y está abierto activamente a oportunidades en Ingeniería de IA, Full-Stack y Desarrollo de Software (Remoto / Híbrido / Presencial).\n• Correo: ajgarciarias@gmail.com\n• GitHub: https://github.com/ajgarciarias10\n• Hugging Face: https://huggingface.co/toniariasss\n• ¡CV disponible para descarga directa en la cabecera y en la sección de contacto!"
-    },
-    default: {
-      en: "I am Toni's terminal companion. You can ask me about his projects (F1-BUGAMBRA, SmartFruitClassifier, DIVINANDO, GRAPHQLDESK), in-progress work (IPO Study Lab), his engineering stack, or how to contact him.",
-      es: "Soy el asistente de terminal de Toni. Puedes preguntarme sobre sus proyectos (F1-BUGAMBRA, SmartFruitClassifier, DIVINANDO, GRAPHQLDESK), desarrollos en curso (IPO Study Lab), su stack tecnológico o cómo contactar con él."
-    }
-  };
-
+  const assistant = window.TerminalAssistant ? window.TerminalAssistant.create(I18N) : null;
   // ==========================================================================
   // App State
   // ==========================================================================
@@ -961,52 +927,36 @@ await runTransaction(db, async (transaction) => {
     elTerminalBody.scrollTop = elTerminalBody.scrollHeight;
   }
 
-  function appendBotMessage(text) {
-    if (!elTerminalBody) return;
+  function linkify(text) {
+    // Trailing punctuation is not part of the address
+    return escapeHtml(text)
+      .replace(/https?:\/\/[^\s<]*[^\s<.,;:!?)]/g, url => `<a href="${url}" target="_blank" rel="noopener noreferrer">${url.replace(/^https?:\/\/(www\.)?/, '')}</a>`)
+      .replace(/(^|\s)([\w.+-]+@[\w-]+\.[a-z]{2,})/g, '$1<a href="mailto:$2">$2</a>');
+  }
+
+  function appendBotMessage() {
     const msgEl = document.createElement('div');
     msgEl.className = 'terminal-msg bot';
-    
-    // Convert links to clickable html
-    const formattedText = text.replace(
-      /(https?:\/\/[^\s]+)/g,
-      '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
-    );
-
     msgEl.innerHTML = `
       <div class="terminal-msg-tag">// system</div>
-      <div class="terminal-msg-text">${formattedText}</div>
+      <div class="terminal-msg-text"><span class="terminal-typing" aria-hidden="true"><i></i><i></i><i></i></span></div>
     `;
     elTerminalBody.appendChild(msgEl);
     elTerminalBody.scrollTop = elTerminalBody.scrollHeight;
+    return msgEl.querySelector('.terminal-msg-text');
   }
 
   function respondToQuery(query) {
-    const q = query.toLowerCase();
-    let key = 'default';
-
-    if (q.includes('stack') || q.includes('technolog') || q.includes('tool') || q.includes('lenguaj') || q.includes('herramienta')) {
-      key = 'stack';
-    } else if (q.includes('f1') || q.includes('bugambra') || q.includes('auction') || q.includes('subasta') || q.includes('formula')) {
-      key = 'f1';
-    } else if (q.includes('fruit') || q.includes('fruta') || q.includes('smartfruit') || q.includes('huggingface') || q.includes('efficientnet')) {
-      key = 'smartfruit';
-    } else if (q.includes('ipo') || q.includes('hci') || q.includes('study') || q.includes('lab') || q.includes('usab') || q.includes('test')) {
-      key = 'ipo';
-    } else if (q.includes('divinando') || q.includes('dam') || q.includes('fp') || q.includes('capstone') || q.includes('wordle')) {
-      key = 'divinando';
-    } else if (q.includes('graphql') || q.includes('desk') || q.includes('t-systems') || q.includes('tsystems') || q.includes('puesto')) {
-      key = 'graphqldesk';
-    } else if (q.includes('hire') || q.includes('trabaj') || q.includes('contrat') || q.includes('contact') || q.includes('disponib') || q.includes('available')) {
-      key = 'hire';
-    }
-
-    const response = (TERMINAL_KNOWLEDGE[key] && TERMINAL_KNOWLEDGE[key][currentLang]) 
-      || TERMINAL_KNOWLEDGE[key].en;
-
-    // Simulate typing delay
+    if (!elTerminalBody || !assistant) return;
+    const { lang, text } = assistant.reply(query, currentLang);
+    const question = elTerminalBody.lastElementChild;
+    const target = appendBotMessage();
     setTimeout(() => {
-      appendBotMessage(response);
-    }, 280);
+      target.lang = lang;
+      target.innerHTML = linkify(text);
+      // Long answers are read from the question down
+      elTerminalBody.scrollTop = question.offsetTop - elTerminalBody.offsetTop;
+    }, 450);
   }
 
   function escapeHtml(str) {

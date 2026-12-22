@@ -859,6 +859,28 @@ button, input, textarea {
   text-underline-offset: 3px;
 }
 
+.terminal-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px 0;
+}
+
+.terminal-typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: terminal-typing 0.9s infinite ease-in-out;
+}
+
+.terminal-typing i:nth-child(2) { animation-delay: 0.12s; }
+.terminal-typing i:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes terminal-typing {
+  0%, 60%, 100% { opacity: 0.25; }
+  30% { opacity: 1; }
+}
+
 .terminal-chips {
   display: flex;
   flex-wrap: wrap;
