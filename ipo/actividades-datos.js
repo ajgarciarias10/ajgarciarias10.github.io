@@ -178,3 +178,111 @@ const ACTIVIDADES = {
     ordenar: [{ titulo: 'Modelo «seleccionar y actuar» (p. 580)', pasos: ['Apuntar al objeto', 'Seleccionarlo de forma visible', 'Elegir la acción en el menú', 'Completarla con un diálogo si hace falta'] }]
   }
 };
+
+/* vf: [afirmación, es verdadera, explicación, página].
+   huecos: [frase con ___, [correcta, distractor, distractor], página]. */
+const PREGUNTAS_RAPIDAS = {
+  1: { vf: [
+    ['La interfaz y la interacción son lo mismo.', false, 'La interfaz es el punto de contacto; la interacción, el intercambio de información a través de ella.', 19],
+    ['El contacto con la interfaz es físico y también cognitivo.', true, 'Incluye los dispositivos y cómo se comprende lo que se presenta.', 23],
+    ['La IPO solo se ocupa de interfaces gráficas.', false, 'También estudia interfaces de voz, gestuales y tangibles, y los fenómenos humanos.', 0],
+    ['Una aplicación usable permite centrarse en la tarea y no en la aplicación.', true, 'La herramienta no debe exigir atención por sí misma.', 37],
+    ['Medir cuánto se tarda en completar una tarea es medir la eficacia.', false, 'El tiempo es un recurso: mide la eficiencia. La eficacia es si se alcanza la meta.', 0],
+    ['Poder deshacer favorece la recuperabilidad.', true, 'Da control y permite corregir una acción errónea.', 41]],
+    huecos: [
+    ['La ___ aporta a la IPO el bienestar y las condiciones físicas de la interacción.', ['ergonomía', 'sociología', 'programación'], 30],
+    ['La usabilidad se compone de eficacia, eficiencia y ___.', ['satisfacción', 'accesibilidad', 'seguridad'], 0]] },
+  2: { vf: [
+    ['Los bastones permiten percibir el color.', false, 'El color lo perciben los conos; los bastones, las formas y la visión con poca luz.', 67],
+    ['Los modelos mentales son una copia exacta del sistema.', false, 'Suelen ser parciales, inestables y a veces inconsistentes.', 53],
+    ['Reconocer una opción cuesta menos que recordarla.', true, 'El reconocimiento cuenta con pistas; por eso ayudan los menús visibles.', 114],
+    ['La memoria a largo plazo pierde información más despacio que la de trabajo.', true, 'Tiene gran capacidad y pérdida lenta, aunque su acceso es más lento.', 109],
+    ['Estudiar todo en una sola sesión es más efectivo que repartirlo.', false, 'El efecto de tiempo distribuido dice lo contrario.', 112],
+    ['La ley de Fitts predice el tiempo para decidir entre varias opciones.', false, 'Eso es la ley de Hick-Hyman; Fitts trata del movimiento hacia un objetivo.', 0],
+    ['La memoria declarativa se divide en episódica y semántica.', true, 'Episódica: experiencias. Semántica: conocimiento general.', 110]],
+    huecos: [
+    ['La memoria ___ guarda cómo hacer las cosas.', ['procedimental', 'semántica', 'icónica'], 110],
+    ['La memoria sensorial del canal auditivo se llama ___.', ['ecoica', 'icónica', 'episódica'], 90],
+    ['Según la ley de Fitts, un objetivo más ancho se alcanza en ___ tiempo.', ['menos', 'más', 'el mismo'], 0]] },
+  3: { vf: [
+    ['Una metáfora debe copiar el objeto real por completo.', false, 'Puede tener propiedades mágicas que el objeto real no tiene.', 137],
+    ['El escritorio fue la primera metáfora global.', true, 'Reproduce una oficina con sus objetos.', 136],
+    ['Una metáfora puede fallar si diseñador y usuario no comparten base cultural.', true, 'También falla si no perciben la asociación de forma similar.', 130],
+    ['Un icono de impresora es una metáfora global.', false, 'Es una metáfora visual aislada; la global da el marco a las demás.', 0],
+    ['Anidar carpetas es una propiedad mágica del escritorio.', true, 'La versión virtual la añade; una carpeta real no funciona así.', 137],
+    ['Las metáforas aprovechan el conocimiento previo del usuario.', true, 'Así el conocimiento del dominio nuevo se desarrolla más rápido.', 124]],
+    huecos: [
+    ['La metáfora ___ proporciona el marco para las demás metáforas de la interfaz.', ['global', 'verbal', 'visual'], 136],
+    ['Las propiedades que el objeto real no tiene se llaman propiedades ___.', ['mágicas', 'globales', 'verbales'], 137]] },
+  4: { vf: [
+    ['Un wireframe debe mostrar los colores definitivos.', false, 'Solo usa grises, sin imágenes: importa qué hace la pantalla.', 194],
+    ['En HTA, un plan indica el orden y las condiciones de las subtareas.', true, 'Las tareas que ya no se descomponen son unitarias.', 183],
+    ['«Móvil primero» consiste en reducir el diseño de escritorio.', false, 'Se empieza por los anchos estrechos y se amplía.', 202],
+    ['El modelo GOMS incluye reglas de selección.', true, 'Objetivos, operadores, métodos y reglas de selección.', 184],
+    ['Al usuario le interesa sobre todo la estructura interna de la aplicación.', false, 'Le interesa cómo usarla; por eso importa tanto la interfaz.', 170],
+    ['Un prototipo de alta fidelidad puede tener textos que no son definitivos.', true, 'Detalla lo visual, pero textos e imágenes pueden ser provisionales.', 206]],
+    huecos: [
+    ['Se usa una rejilla de ___ píxeles porque se divide en muchas columnas.', ['960', '1000', '1024'], 198],
+    ['El modelo ___ se compone de objetivos, operadores, métodos y reglas de selección.', ['GOMS', 'HTA', 'WIMP'], 184]] },
+  5: { vf: [
+    ['Localizar es preparar el código para admitir cualquier idioma.', false, 'Eso es internacionalizar; localizar es adaptar a una región concreta.', 229],
+    ['Los textos deben estar fuera del código.', true, 'Se guardan como recursos y se toman dinámicamente.', 229],
+    ['Es mejor internacionalizar cuando el programa ya está acabado.', false, 'Hacerlo durante el desarrollo es más estable.', 231],
+    ['Los colores y los iconos también pueden necesitar localización.', true, 'Dependen de la cultura, igual que fechas, monedas y medidas.', 232],
+    ['Unicode es compatible con ASCII.', true, 'Es universal, uniforme y no ambiguo.', 259],
+    ['Cada país necesita un código de aplicación distinto.', false, 'El código es el mismo; cambian los recursos localizados.', 264],
+    ['Con un idioma de derecha a izquierda basta con traducir el texto.', false, 'También hay que invertir la disposición y la navegación.', 275]],
+    huecos: [
+    ['Al traducir, el texto puede crecer alrededor de un ___ %.', ['30', '5', '90'], 273],
+    ['Recursos localizados + código de la aplicación = producto ___.', ['localizado', 'internacionalizado', 'compilado'], 264]] },
+  6: { vf: [
+    ['Las pantallas usan un sistema de color sustractivo.', false, 'Usan uno aditivo, de luz (RGB); el sustractivo es el del papel.', 296],
+    ['Dos colores complementarios muy contrastados pueden dificultar la lectura.', true, 'Producen vibración visual.', 298],
+    ['Conviene usar tantos colores como funciones haya.', false, 'Mejor pocos: 5±2.', 309],
+    ['El color no debe ser la única forma de transmitir información.', true, 'Hay que acompañarlo de texto o símbolos.', 309],
+    ['Los colores muy saturados en grandes cantidades cansan la vista.', true, 'Obligan al ojo a reenfocar constantemente.', 315],
+    ['Una interfaz transparente es la que tiene paneles translúcidos.', false, 'Es la que casi no se detecta y deja concentrarse en la tarea.', 288]],
+    huecos: [
+    ['El ___ es el centro de atención de una composición.', ['punto focal', 'espacio en blanco', 'interlineado'], 325],
+    ['Percibir como un grupo los objetos cercanos es la ley de ___.', ['proximidad', 'cierre', 'continuidad'], 0]] },
+  7: { vf: [
+    ['La realidad aumentada sustituye el mundo real por uno simulado.', false, 'Eso es la realidad virtual; la aumentada añade información al mundo real.', 395],
+    ['El lenguaje de órdenes permite crear macros.', true, 'También aplicar una orden a muchos objetos a la vez.', 358],
+    ['En la manipulación directa las acciones son reversibles.', true, 'Y rápidas, incrementales y con efecto visible inmediato.', 370],
+    ['Con un agente, el usuario ordena cada acción.', false, 'Le delega tareas y el agente actúa por iniciativa propia.', 374],
+    ['La computación ubicua busca que el ordenador pase a segundo plano.', true, 'Weiser hablaba del ordenador invisible.', 388],
+    ['El lenguaje de órdenes indica visualmente qué orden hace falta.', false, 'Hay que recordarla; es una de sus desventajas.', 358]],
+    huecos: [
+    ['La computación ubicua fue propuesta por ___.', ['Mark Weiser', 'Ben Shneiderman', 'Jakob Nielsen'], 388],
+    ['WIMP significa ventanas, iconos, menús y ___.', ['punteros', 'páginas', 'programas'], 370]] },
+  8: { vf: [
+    ['ATAG son las pautas para el contenido web.', false, 'Esas son las WCAG; ATAG es para las herramientas de autoría.', 449],
+    ['Una herramienta automática basta para evaluar la accesibilidad.', false, 'Detecta solo parte de los problemas: hace falta revisión manual.', 455],
+    ['El diseño universal prevé capacidades diversas desde el inicio.', true, 'Sin necesidad de adaptaciones posteriores.', 418],
+    ['La tolerancia al error es un principio del diseño universal.', true, 'Es uno de los siete principios.', 419],
+    ['En el nivel AA, el texto normal necesita un contraste de 3:1.', false, 'Necesita 4,5:1; 3:1 es para el texto grande.', 0],
+    ['Un elemento que atrapa el foco bloquea a quien no usa ratón.', true, 'No puede seguir navegando con el teclado.', 437]],
+    huecos: [
+    ['Los cuatro principios de WCAG son perceptible, operable, comprensible y ___.', ['robusto', 'rápido', 'reversible'], 0],
+    ['El diseño universal tiene ___ principios.', ['siete', 'cuatro', 'diez'], 419]] },
+  9: { vf: [
+    ['La evaluación heurística la realizan usuarios finales.', false, 'La hacen personas expertas que comparan la interfaz con heurísticas.', 475],
+    ['El recorrido cognitivo se centra en cómo se aprende a hacer la tarea.', true, 'En cada paso se pregunta si el usuario sabrá qué hacer.', 479],
+    ['La usabilidad se evalúa solo al final del proyecto.', false, 'Durante todo el ciclo de vida, desde el comienzo.', 515],
+    ['El número de errores es una medida de rendimiento.', true, 'Es objetiva, como el tiempo o el éxito en la tarea.', 504],
+    ['La observación de campo se hace en un laboratorio.', false, 'Se hace en el entorno real de uso.', 486],
+    ['En el test retrospectivo se revisa la grabación con el usuario.', true, 'Así se obtienen más comentarios.', 508]],
+    huecos: [
+    ['Los cuestionarios y los grupos de discusión son métodos de ___.', ['indagación', 'inspección', 'rendimiento'], 472],
+    ['Una pregunta que se puntúa en una escala es de tipo ___.', ['escalar', 'abierto', 'ordenado'], 493]] },
+  10: { vf: [
+    ['Un estándar de facto lo aprueba un organismo oficial.', false, 'Ese es el de iure; el de facto surge del uso.', 549],
+    ['Una guía de estilo corporativa pertenece a una empresa.', true, 'Las comerciales las producen fabricantes de software y hardware.', 556],
+    ['Un diálogo no modal impide seguir trabajando.', false, 'Eso lo hace el modal, que hay que completar antes de continuar.', 578],
+    ['Un principio es más general que una directriz.', true, 'La directriz concreta cómo aplicarlo.', 522],
+    ['En «seleccionar y actuar» primero se elige la acción.', false, 'Primero se selecciona el objeto y después la acción.', 580],
+    ['La consistencia ayuda a transferir lo aprendido a otra aplicación.', true, 'También facilita el aprendizaje y reduce errores.', 587]],
+    huecos: [
+    ['En «look and feel», «feel» se refiere al ___.', ['comportamiento', 'aspecto', 'contenido'], 567],
+    ['La norma ISO 9241-___ define la usabilidad.', ['11', '210', '25010'], 0]] }
+};

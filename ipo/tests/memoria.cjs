@@ -42,3 +42,14 @@ test('all ten topics have valid, unambiguous content that syncs with the account
   }
   assert.match(load('cuenta-datos.js'), /'ipo_memoria_v1'/);
 });
+test('quick questions are well formed and failed ones come first next time', () => {
+  const { M, store } = boot(); const temas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  for (const tipo of ['vf', 'huecos']) {
+    const qs = M.rapidas(tipo, temas); assert.equal(new Set(qs.map(q => q.id)).size, qs.length);
+    for (const q of qs) { assert.ok(q.opciones[q.correcta] && q.porque, q.id); assert.equal(new Set(q.opciones).size, q.opciones.length); }
+  }
+  assert.ok(M.rapidas('huecos', temas).every(q => q.texto.split('___').length === 2));
+  for (const t of temas) { const v = M.rapidas('vf', [t]).filter(q => q.correcta === 0).length; assert.ok(v >= 2 && v <= 4, `tema ${t}`); }
+  const [a, b] = M.rapidas('vf', [1]); M.responder(a.id, true); M.responder(b.id, false);
+  const orden = boot(store).M.rapidas('vf', [1]); assert.equal(orden[0].id, b.id); assert.equal(orden.at(-1).id, a.id);
+});

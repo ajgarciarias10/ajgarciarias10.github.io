@@ -7,6 +7,7 @@ window.IPOMemoria = (() => {
   let data, storageOK = true;
   try { data = JSON.parse(store().getItem(KEY) || 'null'); } catch (_) { data = null; }
   if (!data || data.version !== 1 || !data.cards) data = { version: 1, cards: {} };
+  data.rapidas ||= {}; // última respuesta a cada pregunta rápida: 1 acierto, 0 fallo
   const save = () => {
     try { store().setItem(KEY, JSON.stringify(data)); storageOK = true; } catch (_) { storageOK = false; }
   };
@@ -39,8 +40,19 @@ window.IPOMemoria = (() => {
     return { todas, pendientes, sinVer, nuevas: sinVer.slice(0, Math.max(0, NUEVAS_POR_DIA - vistasHoy)),
       dominadas: todas.filter(c => data.cards[c.id]?.box >= DOMINADA).length, proxima: futuras[0] || null };
   }
+  const TIPOS_RAPIDOS = {
+    vf: (t, [texto, verdad, porque, pagina]) => ({ texto, opciones: ['Verdadero', 'Falso'], correcta: verdad ? 0 : 1, porque, pagina }),
+    huecos: (t, [texto, opciones, pagina]) => ({ texto, opciones, correcta: 0, porque: texto.replace('___', opciones[0]), pagina })
+  };
+  /* Preguntas de un tipo: primero las falladas, luego las no vistas y al final las acertadas. */
+  function rapidas(tipo, temas, azar = Math.random) {
+    const prioridad = q => ({ 0: 0, 1: 2 })[data.rapidas[q.id]] ?? 1;
+    return temas.flatMap(t => PREGUNTAS_RAPIDAS[t][tipo].map(p => ({ id: `${tipo}|${t}|${p[0]}`, tema: t, ...TIPOS_RAPIDOS[tipo](t, p) })))
+      .map(q => [prioridad(q) + azar() * 0.9, q]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  }
+  function responder(id, ok) { data.rapidas[id] = ok ? 1 : 0; save(); }
   const normalizar = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9:.,]+/g, ' ').trim().replace(/^(el|la|los|las|un|una) /, '');
   const coincide = (texto, c) => Boolean(normalizar(texto)) && [c.termino, ...c.alias].some(t => normalizar(t) === normalizar(texto));
-  return { data, conceptos, siguiente, puntuar, estado, coincide, hoyISO, get storageOK() { return storageOK; } };
+  return { data, conceptos, siguiente, puntuar, estado, rapidas, responder, coincide, hoyISO, get storageOK() { return storageOK; } };
 })();

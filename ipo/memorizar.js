@@ -20,6 +20,8 @@
   const NOMBRES = {
     tarjetas: ['Tarjetas', 'Recuerda la definición antes de girarla.'],
     escribir: ['Escribir', 'Lee la definición y escribe el término.'],
+    vf: ['Verdadero o falso', 'Decide y comprueba el porqué.'],
+    huecos: ['Completar', 'Elige la palabra que falta.'],
     relacionar: ['Relacionar', 'Une cada término con su definición.'],
     clasificar: ['Clasificar', 'Decide a qué grupo pertenece cada caso.'],
     ordenar: ['Ordenar', 'Pon las fases en su orden correcto.']
@@ -35,6 +37,8 @@
   const CREAR = {
     tarjetas: () => flojos(10).map(c => paso('tarjetas', c)),
     escribir: () => flojos(8).map(c => paso('escribir', c)),
+    vf: () => M.rapidas('vf', temas()).slice(0, 10).map(q => paso('vf', q)),
+    huecos: () => M.rapidas('huecos', temas()).slice(0, 8).map(q => paso('huecos', q)),
     relacionar: () => [paso('relacionar', grupoRelacionar(flojos(5))), paso('relacionar', grupoRelacionar([]))],
     clasificar: () => mezclar(de('clasificar')).slice(0, 2).map(a => paso('clasificar', a)),
     ordenar: () => mezclar(de('ordenar')).slice(0, 3).map(a => paso('ordenar', a))
@@ -44,7 +48,7 @@
     const lista = [...e.pendientes, ...e.nuevas].slice(0, 12);
     // Lo que ya se recuerda con cierta soltura se pide por escrito: cuesta más y fija mejor.
     const tarjetas = lista.map(c => paso((M.data.cards[c.id]?.box ?? 0) >= 2 ? 'escribir' : 'tarjetas', c));
-    const extra = [paso('relacionar', grupoRelacionar(lista)), ...CREAR.clasificar().slice(0, 1), ...CREAR.ordenar().slice(0, 1)];
+    const extra = [...CREAR.vf().slice(0, 4), ...CREAR.huecos().slice(0, 2), paso('relacionar', grupoRelacionar(lista)), ...CREAR.clasificar().slice(0, 1), ...CREAR.ordenar().slice(0, 1)];
     return [...tarjetas, ...extra];
   }
 
@@ -61,7 +65,7 @@
       .map(([v, l]) => `<button type="button" class="pill-tab${v === tema ? ' active' : ''}" aria-pressed="${v === tema}" data-tema="${v}">${l}</button>`).join('');
     const toca = Math.min(12, n + e.nuevas.length);
     $('mem-hoy').innerHTML = `<div><h2>Repaso de hoy</h2><p class="muted">${toca
-      ? `${n ? `${n} concepto${n === 1 ? '' : 's'} para repasar` : ''}${n && e.nuevas.length ? ' · ' : ''}${e.nuevas.length ? `${e.nuevas.length} concepto${e.nuevas.length === 1 ? ' nuevo' : 's nuevos'}` : ''}. Unos ${Math.max(3, Math.round(toca * 0.5) + 2)} minutos.`
+      ? `${n ? `${n} concepto${n === 1 ? '' : 's'} para repasar` : ''}${n && e.nuevas.length ? ' · ' : ''}${e.nuevas.length ? `${e.nuevas.length} concepto${e.nuevas.length === 1 ? ' nuevo' : 's nuevos'}` : ''}. Unos ${Math.max(3, Math.round(toca * 0.5) + 3)} minutos.`
       : `Hecho por hoy.${e.proxima ? ` Vuelve el ${esc(FECHA_LARGA.format(desdeISO(e.proxima)))}.` : ''} Puedes seguir con cualquier actividad.`}</p></div>` +
       (toca ? '<button type="button" data-iniciar="hoy">Empezar</button>' : '');
     $('mem-tipos').innerHTML = Object.entries(NOMBRES).map(([tipo, [nombre, texto]]) => {
@@ -114,6 +118,30 @@
     b.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   };
 
+  // Verdadero o falso y Completar: una pregunta, unas opciones y el porqué.
+  function pintarRapida(card, q) {
+    const esVF = q.opciones[0] === 'Verdadero';
+    const orden = esVF ? [0, 1] : mezclar(q.opciones.map((_, n) => n));
+    card.innerHTML = ficha(q) + `<h2 class="mem-pregunta">${esc(q.texto).replace('___', '<span class="mem-hueco" role="img" aria-label="hueco"></span>')}</h2>` +
+      `<div class="mem-grupos${esVF ? ' mem-vf' : ''}">${orden.map((o, n) => `<button type="button" class="mem-ficha" data-opcion="${o}"${n ? '' : ' data-foco'}>${esc(q.opciones[o])}</button>`).join('')}</div><p id="mem-aviso" role="status"></p>`;
+    const botones = [...card.querySelectorAll('[data-opcion]')];
+    const elegir = b => {
+      if (!b || b.disabled) return;
+      tecla = null;
+      const ok = Number(b.dataset.opcion) === q.correcta;
+      contar(ok); M.responder(q.id, ok);
+      if (!ok) fallados.set(q.id, { termino: esVF ? `${q.texto} ${q.opciones[q.correcta]}` : q.opciones[0], def: q.porque });
+      botones.forEach(x => { x.disabled = true; if (Number(x.dataset.opcion) === q.correcta) x.classList.add('es-ok'); else if (x === b) x.classList.add('es-mal'); });
+      $('mem-aviso').innerHTML = `<strong>${ok ? '✓ Correcto.' : '✗ Incorrecto.'}</strong> ${esc(q.porque)}`;
+      continuar(card);
+    };
+    botones.forEach(b => { b.onclick = () => elegir(b); });
+    tecla = e => {
+      const letra = esVF ? { v: 0, f: 1 }[e.key.toLowerCase()] : undefined;
+      if (letra !== undefined) elegir(botones[letra]); else if (/^[1-3]$/.test(e.key)) elegir(botones[Number(e.key) - 1]);
+    };
+  }
+
   const PINTAR = {
     tarjetas(card, c) {
       card.innerHTML = ficha(c) + `<h2 class="mem-termino">${esc(c.termino)}</h2><p class="muted" id="mem-pista">Explícalo con tus palabras antes de mirar.</p>` +
@@ -144,6 +172,8 @@
       $('mem-form').onsubmit = e => { e.preventDefault(); if ($('mem-texto').value.trim() && !$('mem-texto').disabled) resolver($('mem-texto').value); };
       $('mem-nose').onclick = () => resolver('');
     },
+    vf: pintarRapida,
+    huecos: pintarRapida,
     relacionar(card, lista) {
       const columna = (campo, orden) => orden.map(c => `<button type="button" class="mem-ficha" data-campo="${campo}" data-id="${esc(c.id)}" aria-pressed="false">${esc(c[campo])}</button>`).join('');
       card.innerHTML = '<h2 class="mem-pregunta">Une cada término con su definición</h2>' +
