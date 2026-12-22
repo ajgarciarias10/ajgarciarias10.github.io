@@ -259,6 +259,52 @@ button, input, textarea {
   color: var(--accent);
 }
 
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-menu summary::after {
+  content: '▾';
+  margin-left: 6px;
+  opacity: 0.6;
+}
+
+.nav-menu[open] summary {
+  color: var(--text-bright);
+  background: var(--surface-2);
+}
+
+.nav-menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 190px;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.nav-group-title {
+  margin-top: 12px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
 .topbar-actions {
   display: flex;
   align-items: center;

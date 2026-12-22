@@ -16,6 +16,8 @@
         projects: 'projects',
         blog: 'blog',
         about: 'about',
+        active: 'active',
+        activeTitle: 'active projects',
         study: 'study IPO',
         contact: 'contact'
       },
@@ -47,7 +49,7 @@
         eyebrow: 'FEATURED WORK',
         title: 'Selected projects',
         path: '~/projects/all',
-        count: '8 projects configured',
+        count: '9 projects configured',
         filterAll: 'All',
         filterAi: '🤖 Full AI · AI-Orchestrated',
         filterHandmade: '🛠️ Hand-Coded · From Scratch',
@@ -96,6 +98,15 @@
           f2: 'Full usability report with before/after redesigns of F1-BUGAMBRA based on HCI principles.',
           f3: 'Local score tracking and spaced repetition review.',
           viewAudit: '↗ Usability Audit'
+        },
+        clevertracker: {
+          title: 'CleverTracker',
+          badge: 'In Progress · Live',
+          meta: '2026 · Node.js, SQLite & Firebase',
+          desc: 'Web app to log workouts and meals in one place: routines, rest timer, calories and macros, body weight and progress charts.',
+          f1: 'Google sign-in with Firebase Authentication and a separate database for each account.',
+          f2: 'Exercise library in Spanish with steps, videos and the muscle each exercise works.',
+          f3: 'Food search and barcode scanning with Open Food Facts data.'
         },
         divinando: {
           tag: 'FP Final Degree Project · Core Engineering',
@@ -211,6 +222,8 @@
         projects: 'proyectos',
         blog: 'blog',
         about: 'sobre mí',
+        active: 'activos',
+        activeTitle: 'desarrollos activos',
         study: 'estudio IPO',
         contact: 'contacto'
       },
@@ -242,7 +255,7 @@
         eyebrow: 'TRABAJO DESTACADO',
         title: 'Proyectos seleccionados',
         path: '~/proyectos/todos',
-        count: '8 proyectos configurados',
+        count: '9 proyectos configurados',
         filterAll: 'Todos',
         filterAi: '🤖 Full IA · Orquestación IA',
         filterHandmade: '🛠️ Hecho a Mano · Desde Cero',
@@ -292,6 +305,15 @@
           f2: 'Informe completo de usabilidad con rediseños antes/después de F1-BUGAMBRA basados en principios de IPO.',
           f3: 'Registro local de progreso y refuerzo de conceptos dudosos.',
           viewAudit: '↗ Auditoría de Usabilidad'
+        },
+        clevertracker: {
+          title: 'CleverTracker',
+          badge: 'En Desarrollo · Online',
+          meta: '2026 · Node.js, SQLite y Firebase',
+          desc: 'App web para apuntar entrenos y comidas en un solo sitio: rutinas, temporizador de descanso, calorías y macros, peso y gráficas de progreso.',
+          f1: 'Acceso con Google mediante Firebase Authentication y una base de datos separada para cada cuenta.',
+          f2: 'Biblioteca de ejercicios en español con pasos, vídeos y el músculo que trabaja cada uno.',
+          f3: 'Buscador de alimentos y lector de códigos de barras con datos de Open Food Facts.'
         },
         divinando: {
           tag: 'Proyecto Fin de Ciclo (FP) · Ingeniería Base',
@@ -984,6 +1006,18 @@ await runTransaction(db, async (transaction) => {
   function escapeHtml(str) {
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+
+  // Close the active projects menu on outside click, Escape or navigation
+  document.querySelectorAll('.nav-menu').forEach(menu => {
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  });
 
   // ==========================================================================
   // 5. Project Filter Tabs
