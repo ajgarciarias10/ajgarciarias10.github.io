@@ -17,8 +17,32 @@ window.IPOStudy = (() => {
     monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
     return fechaISO(monday);
   };
+  // Firestore admite 1 MiB por documento y ahí va todo el progreso. Al acercarse,
+  // se retira el detalle por pregunta de los tests más antiguos (se conservan
+  // fecha, nota y aciertos) y las rondas de corrección ya terminadas.
+  const MAX_BYTES = 700000;
+  const bytes = text => new TextEncoder().encode(text).length;
+  function serialize() {
+    let text = JSON.stringify(data);
+    if (text.length * 3 <= MAX_BYTES || bytes(text) <= MAX_BYTES) return text;
+    const active = Object.values(data.activeCorrections || {}).map(c => [...c.ids].sort().join('|'));
+    for (const [key, s] of Object.entries(data.sessions)) {
+      let correction = null;
+      try { correction = JSON.parse(key)[4]; } catch (_) {}
+      if (correction && s.completed && !active.includes(correction)) delete data.sessions[key];
+    }
+    text = JSON.stringify(data);
+    let excess = bytes(text) - MAX_BYTES * 0.8;
+    for (let i = data.history.length - 1; i >= 0 && excess > 0; i--) {
+      const h = data.history[i];
+      if (!h.ids) continue;
+      excess -= bytes(JSON.stringify([h.ids, h.responses]));
+      delete h.ids; delete h.responses;
+    }
+    return JSON.stringify(data);
+  }
   const save = () => {
-    try { (window.IPOStorage || localStorage).setItem(KEY, JSON.stringify(data)); storageOK = true; }
+    try { (window.IPOStorage || localStorage).setItem(KEY, serialize()); storageOK = true; }
     catch (_) { storageOK = false; }
   };
   /* repeat = true: el test puede incluir preguntas ya acertadas, así que se puede repetir las veces que se quiera. */
@@ -109,8 +133,9 @@ window.IPOStudy = (() => {
       if (!s.savedToHistory) {
         s.savedToHistory = true;
         const correctCount = s.ids.filter(id => data.answers[id]?.correct).length;
+        s.historyId = 'test_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
         data.history.unshift({
-          id: 'test_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          id: s.historyId,
           fecha: fechaISO(new Date()),
           timestamp: Date.now(),
           week: week(),
@@ -141,12 +166,14 @@ window.IPOStudy = (() => {
   function saveCurrentTest(s) {
     if (!s) return null;
     data.history ||= [];
+    // Un test terminado ya se anotó al acabar: guardarlo otra vez lo contaría doble.
+    if (s.completed && s.savedToHistory) { save(); return data.history.find(h => h.id === s.historyId) || null; }
     const correctCount = s.responses.filter((r, i) => {
       const id = s.ids[i];
       return data.answers[id]?.correct;
     }).length;
     const item = {
-      id: 'test_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      id: s.manualId ||= 'test_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       fecha: fechaISO(new Date()),
       timestamp: Date.now(),
       week: week(),
@@ -159,7 +186,9 @@ window.IPOStudy = (() => {
       ids: [...s.ids],
       responses: [...s.responses]
     };
+    data.history = data.history.filter(h => h.id !== item.id);
     data.history.unshift(item);
+    if (s.completed) { s.savedToHistory = true; s.historyId = item.id; }
     save();
     window.dispatchEvent(new Event('ipo-progress'));
     return item;

@@ -160,15 +160,18 @@ function exportCurrentTestJSON() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+function renderSaveStatus() {
+  const account = window.IPOAccount;
+  const cloud = !account?.user ? '' : account.conflict || account.stale || account.dirty ? account.status : 'Sincronizado con Firebase.';
+  if ($('test-save')) $('test-save').textContent = account?.stale ? account.status
+    : !IPOStudy.storageOK ? 'No se ha podido guardar: el almacenamiento del navegador no está disponible.'
+    : `${account?.localOK === false ? '' : 'Sesión guardada en este navegador. '}${cloud || 'Puedes salir y continuar aquí.'}`;
+  if ($('banner-save')) $('banner-save').textContent = !IPOStudy.storageOK || account?.stale ? 'El test no se ha podido guardar.'
+    : `✓ Test guardado en tu historial. ${account?.user ? cloud : 'Conecta Google para sincronizarlo entre tus dispositivos.'}`;
+}
 function renderProgress() {
   const answered = session ? session.responses.length : 0;
   if ($('test-progress')) $('test-progress').textContent = `Test: ${answered}/${session.ids.length} respuestas · ${countCorrect} aciertos · ${countWrong} fallos`;
-  if ($('test-save')) {
-    const cloudStatus = window.IPOAccount?.user ? ' · Sincronizado con Firebase' : '';
-    $('test-save').textContent = IPOStudy.storageOK
-      ? `Sesión guardada en este navegador${cloudStatus}. Puedes salir y continuar aquí.`
-      : 'No se ha podido guardar: el almacenamiento del navegador no está disponible.';
-  }
   if ($('test-status')) $('test-status').textContent = session.completed
     ? 'Test terminado (con o sin fallos). Puedes corregir los fallos las veces que quieras o iniciar otro test.'
     : repeatMode
@@ -192,7 +195,7 @@ function renderProgress() {
       $('test-completed-banner').innerHTML = `<h3 style="margin-top:0;">🎉 ${title}</h3>` +
         `<p style="margin:6px 0;"><strong>Calificación:</strong> ${(countCorrect / (session.ids.length || 1) * 10).toFixed(1)} / 10 · ${countCorrect} de ${session.ids.length} aciertos (${Math.round((countCorrect / (session.ids.length || 1)) * 100)}%)</p>` +
         fixMsg +
-        `<p class="muted" style="margin:4px 0 12px; font-size:0.9rem;">✓ Test guardado en tu historial y almacenamiento.${window.IPOAccount?.user ? ' Sincronizado en la nube.' : ' Conecta Google para sincronizarlo entre tus dispositivos.'}</p>` +
+        `<p id="banner-save" class="muted" style="margin:4px 0 12px; font-size:0.9rem;"></p>` +
         `<div class="actions" style="margin-top:10px;">` +
         `<button type="button" id="btn-banner-replay">Repetir este test</button>` +
         `<button type="button" class="secondary" id="btn-banner-new">Nuevo test</button>` +
@@ -207,6 +210,7 @@ function renderProgress() {
       if ($('btn-banner-sync')) $('btn-banner-sync').onclick = () => { window.IPOAccount?.flush?.(); };
     }
   }
+  renderSaveStatus();
   document.querySelectorAll('.pill-tab').forEach(t => t.classList.toggle('active', t.dataset.tema === activeTema));
 }
 
@@ -409,9 +413,8 @@ if ($('btn-save-test')) {
   $('btn-save-test').onclick = () => {
     if (session) {
       IPOStudy.saveCurrentTest(session);
-      IPOStudy.save();
       window.IPOAccount?.flush?.();
-      if ($('test-save')) $('test-save').textContent = '✓ Test guardado correctamente en tu navegador y sincronizado en la nube.';
+      renderSaveStatus();
     }
   };
 }
@@ -427,5 +430,6 @@ if ($('opt-repeat')) {
   };
 }
 document.querySelectorAll('.kbd-hint').forEach(el => { el.textContent = 'Teclas: 1–4 responder · Espacio siguiente'; });
+window.addEventListener('ipo-account', renderSaveStatus);
 restoreCorrection();
 openSession();

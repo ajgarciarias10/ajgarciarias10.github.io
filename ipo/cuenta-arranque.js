@@ -18,6 +18,7 @@
   } catch (error) {
     const message = document.createElement('p'); message.className = 'card'; message.setAttribute('role', 'alert');
     message.textContent = error.message;
-    document.querySelector('main > header').after(message);
+    // Inicio no tiene cabecera: allí se coloca tras el panel de cuenta.
+    (document.querySelector('main > header') || document.querySelector('main > .account-panel')).after(message);
   }
 })();

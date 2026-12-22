@@ -49,7 +49,8 @@
         '</tbody></table></div></details>';
     }
   }
-  document.querySelector('main > header').after(panel);
+  // Inicio no tiene cabecera: allí se coloca tras «Ponte al día».
+  (document.querySelector('main > header') || document.querySelector('main > .catchup-panel')).after(panel);
   render();
   window.addEventListener('pageshow', render);
   window.addEventListener('ipo-progress', render);

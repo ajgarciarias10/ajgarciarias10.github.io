@@ -24,7 +24,7 @@ Validación del plan y del progreso: `node --test ipo/tests/*.cjs`.
 
 La web usa Firebase Authentication para elegir una cuenta Google y Cloud Firestore para sincronizar el progreso. El adaptador mantiene `IPOStorage`, así que las pantallas de estudio no dependen directamente del proveedor. Sin iniciar sesión, el progreso permanece en el navegador. Al conectar una cuenta vacía se puede importar el progreso local desde Mi cuenta.
 
-Los datos se guardan en `users/{uid}/study/progress`. La transacción compara la revisión remota antes de escribir; si otro dispositivo guardó primero, los cambios locales quedan conservados y se muestra el conflicto. Las reglas en `firestore.rules` limitan lectura y escritura al UID autenticado. Las personas que administran el proyecto Firebase pueden acceder a su base de datos.
+Los datos se guardan en `users/{uid}/study/progress`. La transacción compara la revisión remota antes de escribir; si otro dispositivo guardó primero, los cambios locales quedan conservados y se muestra el conflicto. Cada revisión se anota en la copia local antes de enviarla, de modo que cambiar de página a mitad de un guardado no se confunde con otro dispositivo. Una pestaña antigua no puede sobrescribir lo que guardó otra: pide recargar. Al acercarse al límite de 1 MiB de Firestore se retira el detalle por pregunta de los tests más antiguos; sus notas se conservan. Las reglas en `firestore.rules` limitan lectura y escritura al UID autenticado. Las personas que administran el proyecto Firebase pueden acceder a su base de datos.
 
 ### Activación en Firebase
 

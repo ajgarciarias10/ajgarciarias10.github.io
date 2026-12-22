@@ -4,6 +4,7 @@
   let account, identity, fatal = '', connectionPending = false, panel;
   const isConfigured = () => Boolean(config?.firebase?.projectId && window.crearFirebaseIPO);
   function render() {
+    window.dispatchEvent(new Event('ipo-account'));
     if (!panel) return;
     panel.querySelector('[data-email]').textContent = identity?.email || 'Tu progreso y tests de estudio';
     panel.querySelector('[data-status]').textContent = fatal || account?.status || (!isConfigured()
@@ -97,10 +98,15 @@
       account = crearCuentaIPO({ api: crearFirebaseIPO(), storage: localStorage,
         domains: config.allowedDomains, notify: render });
       window.IPOAccount = account;
-      await account.start(identity || null);
+      // Antes de start(): hasta que la cuenta esté lista, leer o escribir falla en
+      // vez de acabar en el progreso sin cuenta.
       window.IPOStorage = account.storage;
+      await account.start(identity || null);
     } catch (e) {
       fatal = e.message || 'No se pudo iniciar la conexión con Firebase.';
+      // Con sesión iniciada no se cae al modo sin cuenta: lo estudiado quedaría
+      // fuera de la cuenta sin que nadie lo notara.
+      if (identity) throw e;
       account = crearCuentaIPO({ api: { read: async () => ({ revision: '', values: {} }), write: async () => { throw new Error('Firebase no está disponible.'); } },
         storage: localStorage, domains: ['*'], notify: render });
       window.IPOAccount = account;
@@ -110,12 +116,15 @@
   })();
   window.IPOAccountReady.catch(e => { fatal = e.message; render(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
-  window.addEventListener('storage', event => {
-    if (account?.user && event.key === `ipo_cuenta_datos_v1:${account.user.id}`) {
-      fatal = 'El progreso cambió en otra pestaña. Descarga una copia si tienes cambios pendientes y recarga para continuar.'; render();
-    }
-  });
+  window.addEventListener('storage', () => { account?.checkStale(); });
+  // Al volver a una pestaña o con el botón Atrás, la página puede conservar datos
+  // antiguos en memoria. Todo lo suyo ya está guardado: recargar es seguro.
+  const refreshIfStale = () => { if (account?.checkStale() && account.localOK) location.reload(); };
+  window.addEventListener('pageshow', event => { if (event.persisted) refreshIfStale(); });
   window.addEventListener('online', () => { if (account?.ready) void account.flush(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && account?.ready) void account.flush(); });
-  window.addEventListener('beforeunload', e => { if (account?.dirty) { e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshIfStale(); else if (account?.ready) void account.flush();
+  });
+  // Los cambios pendientes sobreviven en la copia local; avisar solo si no existe.
+  window.addEventListener('beforeunload', e => { if (account?.dirty && !account.localOK) { e.preventDefault(); e.returnValue = ''; } });
 })();

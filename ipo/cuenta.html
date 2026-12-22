@@ -126,16 +126,17 @@
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = ev => {
+        reader.onload = async ev => {
           try {
             const data = JSON.parse(ev.target.result);
-            const values = data.values || data;
+            const values = data?.values || data || {};
             const keys = window.IPOAccount?.keys || ['ipo_tests_v1', 'ipo_competencias_v1', 'ipo_conceptos_v1', 'ipo_calendario_v2', 'ipo_plan_estudio_v1', 'ipo_recordatorios_v1'];
-            keys.forEach(k => {
-              if (typeof values[k] === 'string') {
-                (window.IPOStorage || localStorage).setItem(k, values[k]);
-              }
-            });
+            const found = keys.filter(k => typeof values[k] === 'string');
+            if (!found.length) throw new Error('no contiene una copia completa del progreso. El historial de tests descargado por separado no se puede restaurar.');
+            found.forEach(k => JSON.parse(values[k]));
+            await window.IPOAccountReady;
+            found.forEach(k => (window.IPOStorage || localStorage).setItem(k, values[k]));
+            await window.IPOAccount?.flush?.();
             document.getElementById('backup-msg').textContent = '✓ Copia de seguridad restaurada con éxito. Recargando…';
             setTimeout(() => location.reload(), 1000);
           } catch (err) {

@@ -29,13 +29,13 @@
         }
         return { revision: data.revision || '', values: data.values, conflict: false };
       },
-      async write(expectedRevision, values) {
+      async write(expectedRevision, values, { revision = crypto.randomUUID(), accepted = [expectedRevision] } = {}) {
         const ref = reference();
-        const revision = crypto.randomUUID();
         await db.runTransaction(async transaction => {
           const snapshot = await transaction.get(ref);
           const current = snapshot.exists ? (snapshot.data().revision || '') : '';
-          if (current !== expectedRevision) {
+          if (current === revision) return; // Reintento del SDK: ya se había guardado.
+          if (!accepted.includes(current)) {
             const error = new Error('El progreso cambió en otro dispositivo. Tus cambios locales siguen guardados.');
             error.conflict = true;
             throw error;
