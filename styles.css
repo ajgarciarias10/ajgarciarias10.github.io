@@ -264,8 +264,11 @@ button, input, textarea {
 }
 
 .nav-menu summary {
+  display: flex;
+  align-items: center;
   cursor: pointer;
   list-style: none;
+  user-select: none;
 }
 
 .nav-menu summary::-webkit-details-marker {
@@ -273,28 +276,65 @@ button, input, textarea {
 }
 
 .nav-menu summary::after {
-  content: '▾';
-  margin-left: 6px;
-  opacity: 0.6;
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: -3px 2px 0 9px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
 }
 
 .nav-menu[open] summary {
-  color: var(--text-bright);
+  color: var(--accent);
   background: var(--surface-2);
+}
+
+.nav-menu[open] summary::after {
+  transform: translateY(3px) rotate(225deg);
 }
 
 .nav-menu-list {
   position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
+  top: calc(100% + 10px);
+  left: 50%;
   display: grid;
   gap: 2px;
-  min-width: 190px;
-  padding: 6px;
-  background: var(--bg);
+  width: 270px;
+  padding: 8px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+}
+
+.nav-menu-item {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.nav-menu-item:hover, .nav-menu-item:focus-visible {
+  background: var(--surface-2);
+}
+
+.nav-menu-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-bright);
+}
+
+.nav-menu-item:hover .nav-menu-name, .nav-menu-item:focus-visible .nav-menu-name {
+  color: var(--accent);
+}
+
+.nav-menu-desc {
+  font-size: 12px;
+  color: var(--text-dim);
 }
 
 .nav-group-title {

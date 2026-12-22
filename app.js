@@ -19,6 +19,9 @@
         active: 'active',
         activeTitle: 'active projects',
         study: 'study IPO',
+        studyDesc: 'HCI tests and review',
+        f1Desc: 'F1 league and live auctions',
+        cleverDesc: 'Workouts and meals',
         contact: 'contact'
       },
       hero: {
@@ -225,6 +228,9 @@
         active: 'activos',
         activeTitle: 'desarrollos activos',
         study: 'estudio IPO',
+        studyDesc: 'Tests y repaso de IPO',
+        f1Desc: 'Liga de F1 y subastas en directo',
+        cleverDesc: 'Entrenos y comidas',
         contact: 'contacto'
       },
       hero: {

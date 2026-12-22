@@ -29,3 +29,4 @@ La ficha de F1-BUGAMBRA sigue marcada como «Terminado»: cambiarla es decisión
 - **Hecho:** menú «activos» en inicio y blog, grupo en el cajón móvil y ficha [11] de CleverTracker con los contadores al día.
 - **Comprobado:** navegador headless a 1280, 960 y 375 px sin errores de consola ni desborde; los filtros muestran las fichas que indican sus contadores.
 - **No comprobado:** un móvil real.
+- **Ajuste posterior:** el HTML nuevo se veía con el CSS y el JS guardados en el navegador. Los dos llevan ahora `?v=`: hay que cambiarlo en `index.html` y `blog/index.html` cada vez que se toquen. El menú muestra además qué es cada proyecto.
