@@ -18,7 +18,7 @@
   <link rel="alternate" type="application/rss+xml" title="Field Notes — Toni" href="feed.xml" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="../styles.css?v=20261222b" />
+  <link rel="stylesheet" href="../styles.css?v=20261222c" />
 </head>
 <body>
 
@@ -41,9 +41,9 @@
         <a class="nav-link" href="../#projects" data-i18n="nav.projects">projects</a>
         <a class="nav-link active" href="./" data-i18n="nav.blog">blog</a>
         <a class="nav-link" href="../#about" data-i18n="nav.about">about</a>
-        <details class="nav-menu">
-          <summary class="nav-link" data-i18n="nav.active">active</summary>
-          <div class="nav-menu-list">
+        <div class="nav-menu">
+          <button type="button" class="nav-link nav-menu-btn" aria-expanded="false" aria-controls="nav-menu-list"><span data-i18n="nav.active">active</span></button>
+          <div class="nav-menu-list" id="nav-menu-list">
             <a class="nav-menu-item" href="../ipo/">
               <span class="nav-menu-name" data-i18n="nav.study">study IPO</span>
               <span class="nav-menu-desc" data-i18n="nav.studyDesc">HCI tests and review</span>
@@ -57,7 +57,7 @@
               <span class="nav-menu-desc" data-i18n="nav.cleverDesc">Workouts and meals</span>
             </a>
           </div>
-        </details>
+        </div>
         <a class="nav-link" href="../#contact" data-i18n="nav.contact">contact</a>
       </nav>
 
@@ -284,6 +284,6 @@
     </div>
   </div>
 
-  <script src="../app.js?v=20261222b"></script>
+  <script src="../app.js?v=20261222c"></script>
 </body>
 </html>

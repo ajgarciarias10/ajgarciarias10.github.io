@@ -1013,15 +1013,38 @@ await runTransaction(db, async (transaction) => {
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  // Close the active projects menu on outside click, Escape or navigation
+  // Active projects menu: opens on hover (mouse), tap or keyboard
   document.querySelectorAll('.nav-menu').forEach(menu => {
-    document.addEventListener('click', event => {
-      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    const button = menu.querySelector('.nav-menu-btn');
+    let timer;
+    const toggle = open => {
+      clearTimeout(timer);
+      menu.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    menu.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') toggle(true);
     });
-    menu.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
-      menu.open = false;
-      menu.querySelector('summary').focus();
+    menu.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      timer = setTimeout(() => toggle(false), 160);
+    });
+    button.addEventListener('click', event => {
+      // With a mouse it is already open: clicking must not close it
+      const mouse = event.pointerType === 'mouse';
+      toggle(mouse || !menu.classList.contains('open'));
+    });
+    menu.addEventListener('focusout', event => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) toggle(false);
+    });
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target) || event.target.closest('a')) toggle(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
+      if (menu.contains(document.activeElement)) button.focus();
+      toggle(false);
     });
   });
 
