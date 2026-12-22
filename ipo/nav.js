@@ -13,6 +13,7 @@
     { href: 'ponte-al-dia.html', label: 'Ponte al día' },
     { href: 'temas.html', label: 'Temas', match: ['temas.html', 'tema-1.html', 'tema-2.html', 'tema-3.html', 'tema-4.html', 'tema-5.html', 'tema-6.html', 'tema-7.html', 'tema-8.html', 'tema-9.html', 'tema-10.html'] },
     { href: 'generador.html', label: 'Practicar', match: ['generador.html'] },
+    { href: 'memorizar.html', label: 'Memorizar' },
     { href: 'cortas.html', label: 'Cortas', match: ['cortas.html'] },
     { href: 'cuenta.html', label: 'Mi cuenta' }
   ];
@@ -49,6 +50,10 @@
       '</div>';
 
     document.body.insertBefore(nav, document.body.firstChild);
+
+    // En móvil el menú se desplaza: dejar a la vista la sección actual.
+    var box = nav.querySelector('.site-links'), here = nav.querySelector('.is-active');
+    if (here) box.scrollLeft += here.getBoundingClientRect().left - box.getBoundingClientRect().left - 24;
 
     nav.querySelector('.site-theme').addEventListener('click', function () {
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

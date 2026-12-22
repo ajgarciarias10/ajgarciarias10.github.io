@@ -20,6 +20,10 @@ El plan se guarda en `ipo_plan_estudio_v1`, separado del progreso. La exportaci�
 
 Validación del plan y del progreso: `node --test ipo/tests/*.cjs`.
 
+## Memorizar
+
+`memorizar.html` reúne cinco actividades (tarjetas, escribir, relacionar, clasificar y ordenar) y un «Repaso de hoy» con repetición espaciada: cada concepto recordado vuelve a 1, 3, 7, 14 y 30 días; el olvidado vuelve el mismo día. Se presentan como máximo 8 conceptos nuevos al día. El contenido está en `actividades-datos.js` y el progreso en `ipo_memoria_v1`, que se sincroniza con la cuenta.
+
 ## Cuenta Google y Firebase
 
 La web usa Firebase Authentication para elegir una cuenta Google y Cloud Firestore para sincronizar el progreso. El adaptador mantiene `IPOStorage`, así que las pantallas de estudio no dependen directamente del proveedor. Sin iniciar sesión, el progreso permanece en el navegador. Al conectar una cuenta vacía se puede importar el progreso local desde Mi cuenta.

@@ -1,0 +1,233 @@
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const M = window.IPOMemoria;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const mezclar = list => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  const TEMAS = Object.keys(ACTIVIDADES).map(Number);
+  const visto = temaProfesor();
+  let tema = new URLSearchParams(location.search).get('tema');
+  if (!TEMAS.includes(Number(tema))) tema = 'visto';
+  const temas = () => tema === 'visto' ? TEMAS.filter(t => t <= visto) : [Number(tema)];
+  const de = tipo => temas().flatMap(t => (ACTIVIDADES[t][tipo] || []).map(a => ({ ...a, tema: t })));
+  const zona = $('mem-actividad');
+  let pasos = [], hechos = 0, aciertos = 0, intentos = 0, fallados = new Map(), tecla = null;
+
+  const NOMBRES = {
+    tarjetas: ['Tarjetas', 'Recuerda la definición antes de girarla.'],
+    escribir: ['Escribir', 'Lee la definición y escribe el término.'],
+    relacionar: ['Relacionar', 'Une cada término con su definición.'],
+    clasificar: ['Clasificar', 'Decide a qué grupo pertenece cada caso.'],
+    ordenar: ['Ordenar', 'Pon las fases en su orden correcto.']
+  };
+  const paso = (tipo, dato) => ({ tipo, dato });
+  // Al practicar por libre salen antes los conceptos que peor se recuerdan.
+  const flojos = n => mezclar(M.conceptos(temas())).sort((a, b) => (M.data.cards[a.id]?.box ?? 0) - (M.data.cards[b.id]?.box ?? 0)).slice(0, n);
+  const grupoRelacionar = lista => {
+    const base = lista.slice(0, 5);
+    const resto = mezclar(M.conceptos(temas())).filter(c => !base.some(b => b.id === c.id));
+    return mezclar([...base, ...resto].slice(0, 5));
+  };
+  const CREAR = {
+    tarjetas: () => flojos(10).map(c => paso('tarjetas', c)),
+    escribir: () => flojos(8).map(c => paso('escribir', c)),
+    relacionar: () => [paso('relacionar', grupoRelacionar(flojos(5))), paso('relacionar', grupoRelacionar([]))],
+    clasificar: () => mezclar(de('clasificar')).slice(0, 2).map(a => paso('clasificar', a)),
+    ordenar: () => mezclar(de('ordenar')).slice(0, 3).map(a => paso('ordenar', a))
+  };
+  function crearHoy() {
+    const e = M.estado(temas());
+    const lista = [...e.pendientes, ...e.nuevas].slice(0, 12);
+    // Lo que ya se recuerda con cierta soltura se pide por escrito: cuesta más y fija mejor.
+    const tarjetas = lista.map(c => paso((M.data.cards[c.id]?.box ?? 0) >= 2 ? 'escribir' : 'tarjetas', c));
+    const extra = [paso('relacionar', grupoRelacionar(lista)), ...CREAR.clasificar().slice(0, 1), ...CREAR.ordenar().slice(0, 1)];
+    return [...tarjetas, ...extra];
+  }
+
+  // En plena sesión solo se ve la actividad, salvo que el guardado necesite atención.
+  function enfocar() {
+    const cuenta = window.IPOAccount;
+    document.querySelector('main').classList.toggle('mem-en-sesion', !zona.hidden && !cuenta?.conflict && !cuenta?.stale);
+  }
+  window.addEventListener('ipo-account', enfocar);
+  function portada() {
+    tecla = null; zona.hidden = true; $('mem-portada').hidden = false; enfocar();
+    const e = M.estado(temas()), n = e.pendientes.length;
+    $('mem-temas').innerHTML = [['visto', 'Visto en clase'], ...TEMAS.map(t => [String(t), `Tema ${t}`])]
+      .map(([v, l]) => `<button type="button" class="pill-tab${v === tema ? ' active' : ''}" aria-pressed="${v === tema}" data-tema="${v}">${l}</button>`).join('');
+    const toca = Math.min(12, n + e.nuevas.length);
+    $('mem-hoy').innerHTML = `<div><h2>Repaso de hoy</h2><p class="muted">${toca
+      ? `${n ? `${n} concepto${n === 1 ? '' : 's'} para repasar` : ''}${n && e.nuevas.length ? ' · ' : ''}${e.nuevas.length ? `${e.nuevas.length} concepto${e.nuevas.length === 1 ? ' nuevo' : 's nuevos'}` : ''}. Unos ${Math.max(3, Math.round(toca * 0.5) + 2)} minutos.`
+      : `Hecho por hoy.${e.proxima ? ` Vuelve el ${esc(FECHA_LARGA.format(desdeISO(e.proxima)))}.` : ''} Puedes seguir con cualquier actividad.`}</p></div>` +
+      (toca ? '<button type="button" data-iniciar="hoy">Empezar</button>' : '');
+    $('mem-tipos').innerHTML = Object.entries(NOMBRES).map(([tipo, [nombre, texto]]) => {
+      const vacio = (tipo === 'ordenar' || tipo === 'clasificar') && !de(tipo).length;
+      return `<button type="button" class="tile mem-tipo" data-iniciar="${tipo}"${vacio ? ' disabled' : ''}><strong>${nombre}</strong><span>${vacio ? 'Este tema no tiene.' : texto}</span></button>`;
+    }).join('');
+    $('mem-dominio').innerHTML = temas().map(t => {
+      const s = M.estado([t]), vistas = s.todas.length - s.sinVer.length;
+      return `<li><span>Tema ${t} · ${esc(TEMAS_CURSO[t].titulo)}</span><progress max="${s.todas.length}" value="${s.dominadas}" aria-label="Conceptos afianzados del tema ${t}"></progress><small class="muted">${s.dominadas} de ${s.todas.length} afianzados · ${vistas} vistos</small></li>`;
+    }).join('');
+  }
+  function iniciar(tipo) {
+    pasos = tipo === 'hoy' ? crearHoy() : CREAR[tipo]();
+    hechos = aciertos = intentos = 0; fallados = new Map();
+    zona.dataset.tipo = tipo;
+    $('mem-portada').hidden = true; zona.hidden = false; enfocar();
+    mostrar();
+  }
+  function mostrar() {
+    tecla = null;
+    if (!pasos.length) return final();
+    const { tipo, dato } = pasos[0];
+    zona.innerHTML = `<div class="test-position"><span>${NOMBRES[tipo][0]} · ${hechos + 1} de ${hechos + pasos.length}</span>` +
+      `<progress value="${hechos}" max="${hechos + pasos.length}" aria-label="Progreso de la sesión"></progress>` +
+      '<button type="button" class="ghost btn-reset" data-salir>Salir</button></div>' +
+      `<section class="card question-card" id="mem-card"></section>`;
+    PINTAR[tipo]($('mem-card'), dato);
+    const foco = $('mem-card').querySelector('[data-foco]');
+    foco?.focus({ preventScroll: true });
+    if (zona.getBoundingClientRect().top < 70) zona.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  const avanzar = () => { pasos.shift(); hechos++; mostrar(); };
+  const contar = ok => { intentos++; if (ok) aciertos++; };
+  const ficha = c => `<div class="question-meta"><span class="badge">Tema ${c.tema}</span>${c.pagina ? `<span class="badge">pág. ${c.pagina}</span>` : ''}</div>`;
+  const cuando = (c, nota) => {
+    const hoy = M.hoyISO(), d = Math.round((desdeISO(M.siguiente(M.data.cards[c.id], nota, hoy).due) - desdeISO(hoy)) / 864e5);
+    return d === 0 ? 'otra vez hoy' : d === 1 ? 'mañana' : `en ${d} días`;
+  };
+  function anotar(c, nota) {
+    contar(nota === 2); if (nota === 0) fallados.set(c.id, c);
+    M.puntuar(c.id, nota);
+    // Lo olvidado vuelve unas tarjetas después, dentro de la misma sesión.
+    if (nota === 0) pasos.splice(Math.min(4, pasos.length), 0, paso('tarjetas', c));
+    avanzar();
+  }
+  const boton = (texto, atributos = '') => `<div class="gen-actions"><button type="button" ${atributos}>${texto}</button></div>`;
+  const continuar = card => {
+    card.insertAdjacentHTML('beforeend', boton('Continuar', 'data-seguir'));
+    const b = card.querySelector('[data-seguir]'); b.onclick = avanzar; b.focus({ preventScroll: true });
+    b.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  };
+
+  const PINTAR = {
+    tarjetas(card, c) {
+      card.innerHTML = ficha(c) + `<h2 class="mem-termino">${esc(c.termino)}</h2><p class="muted" id="mem-pista">Explícalo con tus palabras antes de mirar.</p>` +
+        '<div id="mem-reverso" aria-live="polite"></div><div class="gen-actions" id="mem-acciones"><button type="button" data-foco data-girar>Ver respuesta</button><span class="kbd-hint">Espacio: ver · 1–3: valorar</span></div>';
+      const girar = () => {
+        $('mem-pista').hidden = true;
+        $('mem-reverso').innerHTML = `<p class="mem-definicion">${esc(c.def)}</p>`;
+        $('mem-acciones').innerHTML = ['No la sabía', 'Dudé', 'La sabía'].map((t, n) =>
+          `<button type="button" class="secondary mem-nota" data-nota="${n}">${t}<small>${cuando(c, n)}</small></button>`).join('');
+        $('mem-acciones').className = 'mem-notas';
+        card.querySelectorAll('[data-nota]').forEach(b => { b.onclick = () => anotar(c, Number(b.dataset.nota)); });
+        tecla = e => { if (['1', '2', '3'].includes(e.key)) anotar(c, Number(e.key) - 1); };
+      };
+      card.querySelector('[data-girar]').onclick = girar;
+    },
+    escribir(card, c) {
+      card.innerHTML = ficha(c) + `<h2 class="mem-pregunta">${esc(c.def)}</h2><form id="mem-form"><label for="mem-texto" class="muted">¿Qué término es?</label>` +
+        '<input id="mem-texto" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-foco><div class="gen-actions"><button type="submit">Comprobar</button><button type="button" class="ghost" id="mem-nose">No me acuerdo</button></div></form><div id="mem-reverso" aria-live="polite"></div>';
+      const resolver = texto => {
+        const ok = M.coincide(texto, c);
+        $('mem-texto').disabled = true; card.querySelector('.gen-actions').remove();
+        $('mem-reverso').innerHTML = `<p class="instant-banner ${ok ? 'is-correct' : 'is-wrong'}">${ok ? '✓ ' : '✗ Era: '}${esc(c.termino)}</p>` +
+          '<div class="gen-actions"><button type="button" id="mem-ok">Continuar</button>' + (!ok && texto.trim() ? '<button type="button" class="ghost" id="mem-valia">Mi respuesta también valía</button>' : '') + '</div>';
+        $('mem-ok').onclick = () => anotar(c, ok ? 2 : 0);
+        if ($('mem-valia')) $('mem-valia').onclick = () => anotar(c, 2);
+        $('mem-ok').focus({ preventScroll: true });
+      };
+      $('mem-form').onsubmit = e => { e.preventDefault(); if ($('mem-texto').value.trim() && !$('mem-texto').disabled) resolver($('mem-texto').value); };
+      $('mem-nose').onclick = () => resolver('');
+    },
+    relacionar(card, lista) {
+      const columna = (campo, orden) => orden.map(c => `<button type="button" class="mem-ficha" data-campo="${campo}" data-id="${esc(c.id)}" aria-pressed="false">${esc(c[campo])}</button>`).join('');
+      card.innerHTML = '<h2 class="mem-pregunta">Une cada término con su definición</h2>' +
+        `<div class="mem-parejas"><div>${columna('termino', lista)}</div><div>${columna('def', mezclar(lista))}</div></div><p id="mem-aviso" role="status" class="muted">Toca un término y después su definición.</p>`;
+      let elegida = null, quedan = lista.length; const errados = new Set();
+      const soltar = () => { elegida?.setAttribute('aria-pressed', 'false'); elegida = null; };
+      card.querySelector('.mem-parejas').onclick = e => {
+        const b = e.target.closest('.mem-ficha'); if (!b || b.disabled) return;
+        if (b === elegida) return soltar();
+        if (!elegida || elegida.dataset.campo === b.dataset.campo) { soltar(); elegida = b; b.setAttribute('aria-pressed', 'true'); return; }
+        const otra = elegida; soltar();
+        if (otra.dataset.id === b.dataset.id) {
+          const c = lista.find(x => x.id === b.dataset.id);
+          contar(!errados.has(c.id));
+          [otra, b].forEach(x => { x.disabled = true; x.classList.add('es-ok'); });
+          $('mem-aviso').textContent = `✓ ${c.termino}`;
+          if (!--quedan) continuar(card);
+          return;
+        }
+        const c = lista.find(x => x.id === (b.dataset.campo === 'termino' ? b : otra).dataset.id);
+        // Un fallo aquí devuelve el concepto al repaso; acertar no lo sube, porque reconocer es más fácil que recordar.
+        if (!errados.has(c.id)) { errados.add(c.id); fallados.set(c.id, c); M.puntuar(c.id, 0); }
+        [otra, b].forEach(x => { x.classList.add('es-mal'); setTimeout(() => x.classList.remove('es-mal'), 600); });
+        $('mem-aviso').textContent = `✗ Esa no es la definición de «${c.termino}». Prueba otra.`;
+      };
+    },
+    clasificar(card, a) {
+      const items = mezclar(a.items); let i = 0;
+      const pintar = () => {
+        const [texto, grupo] = items[i];
+        card.innerHTML = `<div class="question-meta"><span class="badge">Tema ${a.tema}</span><span class="muted">Caso ${i + 1} de ${items.length}</span></div><p class="muted" style="margin:14px 0 4px;">${esc(a.titulo)}</p><h2 class="mem-pregunta">${esc(texto)}</h2>` +
+          `<div class="mem-grupos">${a.grupos.map((g, n) => `<button type="button" class="mem-ficha" data-grupo="${n}"${n ? '' : ' data-foco'}>${esc(g)}</button>`).join('')}</div><p id="mem-aviso" role="status" class="muted"></p>`;
+        const elegir = n => {
+          const botones = [...card.querySelectorAll('[data-grupo]')]; if (!botones[n] || botones[n].disabled) return;
+          tecla = null; contar(n === grupo);
+          botones.forEach((b, k) => { b.disabled = true; if (k === grupo) b.classList.add('es-ok'); else if (k === n) b.classList.add('es-mal'); });
+          $('mem-aviso').textContent = n === grupo ? '✓ Correcto' : `✗ Es «${a.grupos[grupo]}»`;
+          if (++i === items.length) return continuar(card);
+          card.insertAdjacentHTML('beforeend', boton('Siguiente caso', 'data-caso'));
+          const b = card.querySelector('[data-caso]');
+          b.onclick = () => { pintar(); card.querySelector('[data-foco]').focus({ preventScroll: true }); };
+          b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        };
+        card.querySelectorAll('[data-grupo]').forEach(b => { b.onclick = () => elegir(Number(b.dataset.grupo)); });
+        tecla = e => { if (/^[1-4]$/.test(e.key)) elegir(Number(e.key) - 1); };
+      };
+      pintar();
+    },
+    ordenar(card, a) {
+      let puesto = 0, fallo = false;
+      let orden = mezclar(a.pasos); if (orden.every((p, n) => p === a.pasos[n])) orden.reverse();
+      card.innerHTML = `<div class="question-meta"><span class="badge">Tema ${a.tema}</span></div><h2 class="mem-pregunta">${esc(a.titulo)}</h2><ol class="mem-orden" id="mem-orden"></ol>` +
+        `<div class="mem-grupos">${orden.map((p, n) => `<button type="button" class="mem-ficha" data-paso="${a.pasos.indexOf(p)}"${n ? '' : ' data-foco'}>${esc(p)}</button>`).join('')}</div><p id="mem-aviso" role="status" class="muted">Toca el que va primero.</p>`;
+      card.querySelector('.mem-grupos').onclick = e => {
+        const b = e.target.closest('[data-paso]'); if (!b) return;
+        if (Number(b.dataset.paso) !== puesto) {
+          fallo = true; b.classList.add('es-mal'); setTimeout(() => b.classList.remove('es-mal'), 600);
+          $('mem-aviso').textContent = `✗ «${b.textContent}» no va en el puesto ${puesto + 1}.`; return;
+        }
+        contar(!fallo); fallo = false; puesto++;
+        const siguiente = b.nextElementSibling || b.previousElementSibling;
+        $('mem-orden').insertAdjacentHTML('beforeend', `<li>${esc(b.textContent)}</li>`); b.remove();
+        if (puesto === a.pasos.length) { $('mem-aviso').textContent = '✓ Orden completo'; continuar(card); }
+        else { $('mem-aviso').textContent = `¿Cuál va en el puesto ${puesto + 1}?`; siguiente?.focus({ preventScroll: true }); }
+      };
+    }
+  };
+
+  function final() {
+    const e = M.estado(temas());
+    zona.innerHTML = `<section class="card question-card" tabindex="-1" id="mem-card"><h2>Sesión terminada</h2><p>${aciertos} de ${intentos} a la primera.</p>` +
+      (fallados.size ? `<h3>Para fijarte</h3><ul class="mem-fallos">${[...fallados.values()].map(c => `<li><strong>${esc(c.termino)}</strong>: ${esc(c.def)}</li>`).join('')}</ul>` : aciertos === intentos ? '<p class="muted">Sin fallos.</p>' : '') +
+      `<p class="muted">${M.storageOK ? (e.pendientes.length ? `Por repasar hoy: ${e.pendientes.length}.` : e.proxima ? `Próximo repaso: ${esc(FECHA_LARGA.format(desdeISO(e.proxima)))}.` : '') : 'No se ha podido guardar el progreso. Recarga la página antes de seguir.'}</p>` +
+      `<div class="actions"><button type="button" data-salir>Volver a Memorizar</button><button type="button" class="secondary" data-iniciar="${esc(zona.dataset.tipo)}">Otra sesión</button></div></section>`;
+    $('mem-card').focus({ preventScroll: true });
+  }
+  $('mem-temas').onclick = e => { const b = e.target.closest('[data-tema]'); if (b) { tema = b.dataset.tema; portada(); } };
+  document.querySelector('main').addEventListener('click', e => {
+    const b = e.target.closest('[data-iniciar],[data-salir]'); if (!b) return;
+    if (b.dataset.iniciar) iniciar(b.dataset.iniciar); else { portada(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  });
+  window.addEventListener('keydown', e => {
+    if (!tecla || e.ctrlKey || e.metaKey || e.altKey || e.repeat || ['INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+    tecla(e);
+  });
+  portada();
+})();

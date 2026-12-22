@@ -202,6 +202,7 @@ function renderProgress() {
         `<button type="button" id="btn-banner-replay">Repetir este test</button>` +
         `<button type="button" class="secondary" id="btn-banner-new">Nuevo test</button>` +
         (pending ? `<button type="button" id="btn-banner-fix">Corregir ${pending} fallo${pending === 1 ? '' : 's'}</button>` : '') +
+        `<a class="button secondary" href="memorizar.html${/^\d+$/.test(activeTema) ? `?tema=${activeTema}` : ''}">Memorizar conceptos</a>` +
         `<button type="button" class="secondary" id="btn-banner-download">Descargar informe del test (JSON)</button>` +
         (window.IPOAccount?.user ? `<button type="button" class="secondary" id="btn-banner-sync">Sincronizar progreso</button>` : `<a href="cuenta.html" class="button secondary">Conectar con Google</a>`) +
         `</div>`;

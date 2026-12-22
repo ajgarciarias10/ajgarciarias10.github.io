@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memorizar · IPO</title>
+  <script src="nav.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore-compat.js"></script>
+<script src="cuenta-config.js"></script>
+<script src="cuenta-datos.js"></script>
+<script src="cuenta-firebase.js"></script>
+<script src="cuenta.js"></script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">IPO · UJA</span>
+    <h1>Memorizar</h1>
+    <p class="lead">Repasa un poco cada día. Lo que recuerdas tarda más en volver; lo que olvidas vuelve enseguida.</p>
+  </header>
+
+  <div id="mem-portada">
+    <nav class="pill-tabs" id="mem-temas" aria-label="Elegir tema"></nav>
+    <section class="card mem-hoy" id="mem-hoy" aria-label="Repaso de hoy"></section>
+    <h2 class="mem-titulo">Practica a tu manera</h2>
+    <div class="mem-tipos" id="mem-tipos"></div>
+    <h2 class="mem-titulo">Lo que tienes afianzado</h2>
+    <ul class="mem-dominio" id="mem-dominio"></ul>
+  </div>
+  <div id="mem-actividad" hidden></div>
+
+  <footer>Basado en IPO2627.pdf y en el resumen de la asignatura. Material de práctica, no examen oficial.</footer>
+  <noscript><p class="card">Activa JavaScript para usar las actividades.</p></noscript>
+</main>
+<script type="text/plain" data-ipo-script="curso.js"></script>
+<script type="text/plain" data-ipo-script="actividades-datos.js"></script>
+<script type="text/plain" data-ipo-script="memoria-logica.js"></script>
+<script type="text/plain" data-ipo-script="memorizar.js"></script>
+<script src="cuenta-arranque.js"></script>
+</body>
+</html>
