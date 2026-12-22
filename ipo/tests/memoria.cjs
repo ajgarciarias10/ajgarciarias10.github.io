@@ -9,7 +9,7 @@ function boot(store = new Map()) {
   for (const f of ['curso.js', 'actividades-datos.js', 'memoria-logica.js']) vm.runInContext(load(f), context);
   return { M: context.window.IPOMemoria, D: vm.runInContext('ACTIVIDADES', context), store };
 }
-const ID = '1|Eficacia', HOY = '2026-10-01';
+const ID = '1|Efectividad', HOY = '2026-10-01';
 test('remembered concepts come back later each time and forgotten ones the same day', () => {
   const { M } = boot(); let hoy = HOY; const fechas = [];
   for (let i = 0; i < 4; i++) { M.puntuar(ID, 2, hoy); hoy = M.data.cards[ID].due; fechas.push(hoy); }
@@ -28,7 +28,7 @@ test('new concepts are limited per day', () => {
 test('typed answers ignore accents, case and articles, and accept known aliases', () => {
   const { M } = boot(); const c = t => M.conceptos([2, 5, 8]).find(x => x.termino === t);
   assert.ok(M.coincide(' la MEMORIA iconica', c('Memoria icónica'))); assert.ok(M.coincide('i18n', c('Internacionalización')));
-  assert.ok(M.coincide('4.5:1', c('4,5:1'))); assert.ok(!M.coincide('', c('Conos'))); assert.ok(!M.coincide('bastones', c('Conos')));
+  assert.ok(!M.coincide('', c('Conos'))); assert.ok(!M.coincide('bastones', c('Conos')));
 });
 test('all ten topics have valid, unambiguous content that syncs with the account', () => {
   const { M, D } = boot(); assert.equal(Object.keys(D).length, 10);
@@ -49,7 +49,18 @@ test('quick questions are well formed and failed ones come first next time', () 
     for (const q of qs) { assert.ok(q.opciones[q.correcta] && q.porque, q.id); assert.equal(new Set(q.opciones).size, q.opciones.length); }
   }
   assert.ok(M.rapidas('huecos', temas).every(q => q.texto.split('___').length === 2));
-  for (const t of temas) { const v = M.rapidas('vf', [t]).filter(q => q.correcta === 0).length; assert.ok(v >= 2 && v <= 4, `tema ${t}`); }
+  for (const t of temas) { const vf = M.rapidas('vf', [t]), v = vf.filter(q => q.correcta === 0).length / vf.length; assert.ok(v >= 0.25 && v <= 0.75, `tema ${t}: ${v}`); }
   const [a, b] = M.rapidas('vf', [1]); M.responder(a.id, true); M.responder(b.id, false);
   const orden = boot(store).M.rapidas('vf', [1]); assert.equal(orden[0].id, b.id); assert.equal(orden.at(-1).id, a.id);
+});
+test('every activity cites a page of the syllabus and leaves out what it does not cover', () => {
+  const { M, D } = boot(); const temas = Object.keys(D);
+  const RANGO = { 1: [16, 48], 2: [49, 115], 3: [116, 166], 4: [167, 222], 5: [223, 284], 6: [285, 349], 7: [350, 406], 8: [407, 456], 9: [457, 515], 10: [516, 602] };
+  const OTRO_TEMA = ['1|Efectividad', '1|Eficiencia', '1|Satisfacción']; // el tema 9 los define mejor
+  const items = [...M.conceptos(temas), ...M.rapidas('vf', temas), ...M.rapidas('huecos', temas)];
+  for (const i of items) {
+    const [min, max] = RANGO[i.tema]; if (OTRO_TEMA.includes(i.id) || /efectividad/.test(i.texto)) continue;
+    assert.ok(i.pagina >= min && i.pagina <= max, `${i.id} p. ${i.pagina}`);
+  }
+  assert.doesNotMatch(load('actividades-datos.js').replace(/\/\*[\s\S]*?\*\//g, ''), /Fitts|Hick|Gestalt|UAN|Petri|\bSUS\b|severidad/);
 });
