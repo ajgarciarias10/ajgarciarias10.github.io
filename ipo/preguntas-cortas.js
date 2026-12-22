@@ -1,5 +1,5 @@
 /* Preguntas cortas de IPO (respuesta escrita), IPO2627.pdf.
-   Cada entrada: [tema, página, pregunta, respuesta modelo, ideas clave].
+   Cada entrada: [tema, página, pregunta, respuesta modelo, ideas clave, examen en el que cayó].
    Las ideas clave son listas de raíces alternativas (sin tildes ni mayúsculas): una idea cuenta como
    mencionada si la respuesta contiene alguna de sus raíces. Sirven de guía; la persona decide su nota. */
 const TEMAS_CORTAS = {
@@ -269,8 +269,63 @@ const CORTAS_RAW = [
     [['aprend'], ['error'], ['patron', 'reconoc', 'transfer', 'previsib']]],
   [10, 522, '¿Qué diferencia hay entre un principio de diseño y una directriz o guía?',
     'Un principio es una regla general y abstracta (por ejemplo reducir la carga cognitiva); una directriz es una recomendación concreta de aplicación que se deriva de él.',
-    [['principio', 'general', 'abstract'], ['directriz', 'guia', 'concret', 'recomendacion']]]
+    [['principio', 'general', 'abstract'], ['directriz', 'guia', 'concret', 'recomendacion']]],
+
+  /* ---------- Cayeron en exámenes anteriores ----------
+     Siempre al final: el identificador incluye la posición y guarda el progreso.
+     No está User Action Notation (julio de 2017): ya no forma parte del temario. */
+  [6, 318, 'Las reglas de Murch sobre el uso del color.',
+    'Evitar a la vez colores espectralmente extremos y muy saturados. Descartar el azul puro para texto, líneas delgadas y figuras pequeñas. Evitar colores adyacentes que solo se diferencien en la cantidad de azul. Dar más brillo a los operadores de edad avanzada. Los colores cambian con la luz ambiental. Es difícil enfocar bordes creados solo por el color. Evitar rojo y verde en la periferia de pantallas grandes. Los colores opuestos se ven bien juntos. Por los daltónicos, no hacer distinciones de un solo color.',
+    [['saturad', 'espectral'], ['azul'], ['edad', 'brillo', 'mayores'], ['ambiental', 'luz'], ['periferia'], ['opuestos'], ['daltonic', 'deficiencia']], 'Julio 2019 · 2 puntos'],
+  [8, 416, 'El diseño universal: importancia, definición y principios.',
+    'Importancia: las diferencias individuales son enormes y una de cada cinco personas puede tener una discapacidad; además hay leyes que lo exigen. Definición: diseñar productos usables por el rango más amplio de personas y situaciones, comercialmente practicables y sin necesidad de adaptación. Principios: uso equitativo, uso flexible, uso simple e intuitivo, información perceptible, tolerancia para el error, esfuerzo físico mínimo, y tamaño y espacio para aproximarse y usarlo.',
+    [['diferencias', 'discapacidad'], ['rango', 'mayor parte', 'mas amplio'], ['equitativ'], ['flexib'], ['simple', 'intuitiv'], ['perceptible'], ['tolerancia', 'error'], ['esfuerzo'], ['espacio', 'tamano']], 'Julio 2019 · 3 puntos'],
+  [2, 53, 'El modelo mental.',
+    'Es el modelo que las personas tienen de sí mismas, de los otros, del entorno y de las cosas con las que interaccionan (Donald Norman). Se forma con la experiencia, el entrenamiento y el aprendizaje. Suele ser parcial, inestable, inconsistente y acientífico. Los errores aparecen cuando la operación del sistema difiere del modelo mental, así que la interfaz debe ayudar a formar uno correcto, por ejemplo respetando las convenciones.',
+    [['norman', 'entorno'], ['experiencia', 'entrenamiento', 'aprendizaje'], ['parcial'], ['inestable'], ['inconsistente'], ['acientific', 'supersticion'], ['error', 'difiere'], ['convencion']], 'Julio 2019 · 2 puntos'],
+  [5, 264, 'Modelo de localización: esquema y claves para el diseño.',
+    'Esquema: recursos localizados + código de la aplicación = producto localizado. Los recursos contienen datos pero no código: cadenas, gráficos de la interfaz y elementos específicos de la localización. El código es el que se ejecuta en todos los países e idiomas. Claves: extraer datos, textos y gráficos a un fichero separado; organizar y documentar los ficheros; crear un proceso para construir el producto localizado.',
+    [['recursos'], ['codigo'], ['producto localizado'], ['cadenas', 'graficos'], ['separado', 'extraer'], ['documentar', 'organizar'], ['proceso', 'construir']], 'Enero 2018 · 2 puntos'],
+  [1, 38, 'Principios generales de la usabilidad.',
+    'Facilidad de aprendizaje (sintetizable y familiar). Flexibilidad: varias maneras de intercambiar información. Consistencia: los mecanismos se usan siempre igual. Robustez: lograr los objetivos en cualquier condición. Recuperabilidad: corregir una acción errónea. Tiempo de respuesta soportable. Adecuación de las tareas: hacer lo que el usuario quiere y como quiere. Disminución de la carga cognitiva: reconocer en vez de recordar.',
+    [['aprendizaje'], ['flexib'], ['consisten'], ['robust'], ['recuperab'], ['tiempo de respuesta', 'respuesta'], ['adecuacion'], ['carga cognitiva', 'cognitiva']], 'Enero 2018 · 2 puntos'],
+  [7, 382, 'Paradigmas de interacción.',
+    'Son los modelos de los que se derivan todos los sistemas de interacción. Ordenador de sobremesa. Realidad virtual: presencia física, tres dimensiones e interacción natural; tiene alto coste y cansa. Computación ubicua (Mark Weiser, Xerox PARC, 1991): extiende la computación al entorno con un ordenador invisible; se adapta al usuario, pero hace perder privacidad. Realidad aumentada: añade información sintética al mundo real y reduce las interacciones usando el entorno como entrada implícita.',
+    [['modelos', 'derivan'], ['sobremesa'], ['virtual'], ['presencia', 'tres dimensiones', '3d'], ['ubicua'], ['weiser', 'invisible'], ['aumentada'], ['sintetic', 'mundo real', 'implicita']], 'Enero 2018 · 3 puntos'],
+  [1, 40, 'Explica la flexibilidad como principio general de la usabilidad.',
+    'Es la multiplicidad de maneras en que el usuario y el sistema intercambian información. Parámetros: control del usuario, migración de tareas, capacidad de sustitución y adaptabilidad. Para dar control: permitir deshacer, dejar empezar y terminar las operaciones cuando se quiera, advertir si un proceso no se puede interrumpir, permitir suspender una acción para atender otra y ofrecer atajos de teclado.',
+    [['multiplicidad', 'maneras', 'intercambi'], ['control'], ['migracion'], ['sustitucion'], ['adaptabilidad'], ['deshacer'], ['interrumpir', 'suspender'], ['atajos']], 'Enero 2017 · 2 puntos'],
+  [8, 453, 'Herramientas disponibles para hacer un test de accesibilidad.',
+    'Herramientas de evaluación: analizan páginas o sitios y generan un informe o clasificación, como Web Accessibility Toolbar. Herramientas de reparación: ayudan al diseñador a mejorar la accesibilidad. Filtros y transformadores: ayudan a los usuarios modificando las páginas para hacerlas más accesibles.',
+    [['evaluacion', 'analizan'], ['informe', 'clasificacion'], ['reparacion'], ['disenador'], ['filtros', 'transformador'], ['usuarios', 'modific']], 'Enero 2017 · 2 puntos'],
+  [4, 181, 'Explica los diferentes métodos para realizar un análisis de tareas.',
+    'Descomposición de tareas: ver cómo una tarea se divide en otras más simples. Análisis basado en conocimiento: qué sabe el usuario y cómo lo tiene organizado. Análisis de relaciones entre entidades: actores, objetos, relaciones y acciones. Análisis jerárquico: árbol de tareas con planes, que expresa secuencia, selección (círculo), iteración (asterisco) y tarea unitaria. GOMS (Card, Moran y Newell, 1983): objetivos, operadores, métodos y reglas de selección.',
+    [['descomposicion', 'simples'], ['conocimiento'], ['entidades', 'actores'], ['jerarquico'], ['secuencia', 'seleccion', 'iteracion', 'planes'], ['goms'], ['objetivos'], ['operadores'], ['reglas']], 'Enero 2017 · 3 puntos'],
+  [7, 353, 'La evolución de la interacción.',
+    'Empieza con texto (teclado y pantalla), sigue con menús y navegación, después la manipulación directa y por último los nuevos paradigmas: realidad virtual, computación ubicua y realidad aumentada.',
+    [['texto', 'teclado', 'ordenes'], ['menus'], ['manipulacion directa'], ['paradigmas'], ['virtual'], ['ubicua'], ['aumentada']], 'Enero 2017 · 2 puntos'],
+  [5, 271, 'Internacionalización: ¿qué dice la guía técnica sobre la traducción de texto, el diseño de menús y la barra de estado?',
+    'Traducción: cada lengua tiene su gramática y sintaxis, y el texto cambia de tamaño, así que hay que prever que crezca (mover → verschieben, 5 contra 11). Menús: evitar los muy densos, con un límite de 80 caracteres, y permitir que la tecla aceleradora no sea la inicial. Barra de estado: no llenarla de texto; la versión inglesa solo debe ocupar el 50 %.',
+    [['gramatica', 'sintaxis'], ['crecer', 'crezca', 'tamano'], ['densos', '80'], ['aceleradora'], ['barra de estado', 'barra'], ['50', 'mitad']], 'Enero 2017 · 3 puntos'],
+  [10, 574, 'Niveles del modelo gráfico de la guía CUA: presentación, acciones e interacción.',
+    'Presentación: el aspecto visual, con objetos (lo que se manipula) y acciones. Acciones: menús desplegables y en cascada, de dos niveles como máximo, y cajas de diálogo, modales, no modales o de mensajes; los puntos suspensivos indican que se abre una. Interacción: seleccionar el objeto y ejecutar la acción, con teclado y ratón, indicación visual, énfasis (cursor, selección, no disponible y estado actual) y acciones comunes como abrir o imprimir.',
+    [['aspecto', 'visual'], ['objetos'], ['menus', 'cascada'], ['dialogo'], ['modal'], ['seleccion'], ['enfasis'], ['teclado', 'raton'], ['comunes', 'imprimir']], 'Enero 2017 · 3 puntos'],
+  [5, 270, 'Guía técnica de internacionalización: problemas en la planificación de la localización.',
+    'Hay que revisar los elementos específicos de la localización; el procesamiento de texto (ordenación, clasificación de caracteres, guionado e intercambio de ficheros); la gestión de entradas y salidas; la traducción, porque el texto crece; los diálogos, con un 30 % de expansión y la escritura de derecha a izquierda; la barra de estado, al 50 %; los menús y sus aceleradoras; y los elementos culturales, como la dirección postal y los objetos cotidianos.',
+    [['procesamiento', 'ordenacion', 'guionado'], ['entradas', 'salidas', 'teclado'], ['traduccion', 'crece'], ['dialogos', '30'], ['derecha a izquierda'], ['barra de estado', '50'], ['menus', 'aceleradora'], ['culturales', 'postal']], 'Julio 2017 · 3 puntos'],
+  [3, 150, 'Diseño de metáforas.',
+    'Son efectivas mediante asociaciones: clases y atributos con objetos familiares, y procesos y algoritmos con verbos de acción. Tipos: de objetos (libro, agenda), de actividades (visita, viaje) y de lugares (casa, museo). Pasos: escoger los objetos, asociar a cada uno un elemento visual, escoger los verbos de las acciones y construir un elemento visual para cada acción.',
+    [['asociacion', 'asociar'], ['objetos'], ['verbos'], ['actividades'], ['lugares'], ['elemento visual', 'visual']], 'Julio 2017 · 2 puntos'],
+  [6, 305, 'El uso del color: fundamentos y uso efectivo.',
+    'Fundamentos: modelos perceptuales (HSV, HLS) y de dispositivos (RGB, YIQ/YUV); el modelo CIE permite traducir entre ellos. Uso efectivo: simplicidad (pocos colores, 5±2, y un concepto por color), consistencia (mantener el orden espectral y el significado entre pantallas), claridad (colores estandarizados para agrupar; rojo error, amarillo advertencia, verde progreso) y lenguaje de color (uso común y cultural, con las reglas de Marcus y Murch).',
+    [['hsv', 'hls', 'percep'], ['rgb', 'yiq'], ['cie'], ['simplicidad', '5'], ['consistencia'], ['claridad'], ['lenguaje de color', 'cultural'], ['marcus', 'murch']], 'Enero 2020 · 3 puntos'],
+  [7, 373, 'La interacción asistida.',
+    'Usa la metáfora del asistente personal o agente que colabora con el usuario, que ya no dirige la interacción y se esfuerza menos. El agente trabaja en segundo plano y por propia iniciativa: tiene autonomía, inteligencia y uso personal, y el usuario le delega tareas. Las aplicaciones deben ser programables, controlables y examinables. El asistente, en cambio, lo activa el usuario y le guía en el uso de la aplicación.',
+    [['agente'], ['colabora', 'coopera', 'no dirige'], ['esfuerzo', 'esfuerza'], ['delega'], ['segundo plano', 'iniciativa'], ['autonomia', 'inteligencia'], ['programable', 'controlable', 'examinable'], ['asistente']], 'Enero 2020 · 3 puntos'],
+  [9, 503, '¿Cómo se puede medir la usabilidad? Tipos y ejemplos.',
+    'Medidas de rendimiento: cuentan acciones y comportamientos que se ven, como el tiempo por tarea, el tiempo para recuperarse de errores, el número de iconos mal elegidos o las llamadas a la ayuda. Medidas subjetivas: percepciones, opiniones y juicios, como la facilidad de uso o de aprendizaje, las preferencias, la predicción de si comprará el producto y los comentarios espontáneos.',
+    [['rendimiento'], ['tiempo'], ['errores', 'numero'], ['subjetiva'], ['opinion', 'percepcion', 'juicio'], ['facilidad', 'preferencia', 'comentario']], 'Enero 2020 · 2 puntos']
 ];
-const BANCO_CORTAS = CORTAS_RAW.map(([tema, pagina, enunciado, respuesta, claves], i) => ({
-  id: `c${tema}-${i}`, tema: String(tema), temaTitulo: TEMAS_CORTAS[tema], pagina, enunciado, respuesta, claves
+const BANCO_CORTAS = CORTAS_RAW.map(([tema, pagina, enunciado, respuesta, claves, examen = ''], i) => ({
+  id: `c${tema}-${i}`, tema: String(tema), temaTitulo: TEMAS_CORTAS[tema], pagina, enunciado, respuesta, claves, examen
 }));

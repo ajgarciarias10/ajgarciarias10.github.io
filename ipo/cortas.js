@@ -6,11 +6,12 @@ const PREGUNTAS = BANCO_CORTAS;
 const porId = new Map(PREGUNTAS.map(q => [q.id, q]));
 const NOMBRE_NOTA = { 1: '✓ La sabía', 0.5: '½ A medias', 0: '✗ No la sabía' };
 let tema = new URLSearchParams(location.search).get('tema') || C.data.session?.filtro?.tema || 'all';
-if (tema !== 'all' && !PREGUNTAS.some(q => q.tema === tema)) tema = 'all';
+const enTema = q => tema === 'all' || (tema === 'examen' ? Boolean(q.examen) : q.tema === tema);
+if (!PREGUNTAS.some(enTema)) tema = 'all';
 let comprobada = false;
 let evaluacion = null;
 
-const pool = () => PREGUNTAS.filter(q => tema === 'all' || q.tema === tema);
+const pool = () => PREGUNTAS.filter(enTema);
 const opciones = () => ({ cantidad: Number($('cortas-cantidad').value), soloFallos: $('cortas-fallos').checked, tema });
 const fallosPendientes = () => pool().filter(q => { const a = C.data.answers[q.id]; return a && a.nota < 1; });
 
@@ -57,7 +58,7 @@ function render() {
   $('cortas-estado').textContent = `Ronda de ${s.ids.length} pregunta${s.ids.length === 1 ? '' : 's'}` +
     (C.storageOK ? ' · se guarda automáticamente.' : ' · no se puede guardar en este navegador.');
   $('cortas-tema').textContent = `Tema ${q.tema} · ${q.temaTitulo}`;
-  $('cortas-ref').textContent = q.pagina ? `pág. ${q.pagina}` : 'Guía de estudio';
+  $('cortas-ref').textContent = (q.pagina ? `pág. ${q.pagina}` : 'Guía de estudio') + (q.examen ? ` · Examen: ${q.examen}` : '');
   $('cortas-pos').textContent = `${s.index + 1} / ${s.ids.length}` + (previo ? ` · la última vez: ${NOMBRE_NOTA[previo.nota]}` : '');
   $('cortas-enunciado').textContent = q.enunciado;
   $('cortas-respuesta').value = '';
@@ -133,6 +134,7 @@ function renderHistorial() {
 }
 
 $('cortas-temas').innerHTML = `<button class="pill-tab" data-tema="all">Todas (${PREGUNTAS.length})</button>` +
+  `<button class="pill-tab" data-tema="examen">De examen (${PREGUNTAS.filter(q => q.examen).length})</button>` +
   Object.keys(TEMAS_CORTAS).map(t => `<button class="pill-tab" data-tema="${t}">Tema ${t} (${PREGUNTAS.filter(q => q.tema === t).length})</button>`).join('');
 document.querySelectorAll('.pill-tab').forEach(t => { t.onclick = () => { tema = t.dataset.tema; $('cortas-estado').textContent = ''; nuevaRonda(); }; });
 $('cortas-comprobar').onclick = comprobar;

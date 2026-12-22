@@ -63,3 +63,10 @@ test('una pregunta no se puntúa dos veces en la misma posición', () => {
   assert.equal(C.data.answers[q.id].intentos, 1);
   assert.equal(C.data.session.notas[0], 1);
 });
+test('las preguntas de examen van al final, sin mover el progreso guardado, y siguen en el temario', () => {
+  const { banco } = load();
+  const primera = banco.findIndex(q => q.examen);
+  assert.equal(primera, 81); // si cambia, los identificadores guardados dejan de corresponder
+  assert.ok(banco.slice(primera).every(q => q.examen && q.pagina));
+  assert.ok(!banco.some(q => /user action|\bUAN\b/i.test(q.enunciado + q.respuesta)));
+});
