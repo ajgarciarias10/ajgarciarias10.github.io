@@ -6,7 +6,7 @@
 const ACTIVIDADES = {
   1: {
     conceptos: [
-      ['Interfaz', 'Superficie de contacto entre dos entidades: la persona y el ordenador.', 23],
+      ['Interfaz', 'Partes del sistema con las que el usuario entra en contacto física y cognitivamente.', 26],
       ['Interacción', 'Intercambio de información entre la persona y el ordenador.', 19],
       ['Efectividad', 'Precisión y plenitud con que los usuarios alcanzan los objetivos.', 465, ['eficacia']],
       ['Eficiencia', 'Precisión, plenitud y rapidez usando el mínimo de recursos.', 465],

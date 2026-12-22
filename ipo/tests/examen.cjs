@@ -6,7 +6,7 @@ const path = require('node:path');
 const load = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 function boot(store = new Map()) {
   const context = vm.createContext({ window: {}, localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
-  for (const f of ['preguntas-globales.js', 'preguntas-temas-5-10.js', 'preguntas-cortas.js', 'examen-datos.js', 'examen-logica.js']) vm.runInContext(load(f), context);
+  for (const f of ['preguntas-globales.js', 'preguntas-temas-5-10.js', 'preguntas-extra.js', 'preguntas-cortas.js', 'examen-datos.js', 'examen-logica.js']) vm.runInContext(load(f), context);
   const get = n => vm.runInContext(n, context);
   return { X: context.window.IPOExamen, banco: get('BANCO_GLOBAL'), cortas: get('BANCO_CORTAS'), problemas: get('PROBLEMAS'), tipos: get('TIPOS_PROBLEMA') };
 }

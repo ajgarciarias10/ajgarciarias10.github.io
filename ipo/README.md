@@ -1,10 +1,22 @@
-# Repasos y tests de IPO
+# Academia de IPO
 
-Los tests de los diez temas y el generador comparten el progreso (`ipo_tests_v1`). El banco contiene 432 preguntas de IPO; cada test contiene como máximo 40 preguntas disponibles. Todos los temas se pueden abrir desde `temas.html` y desde el generador mixto. Las acertadas se excluyen de nuevos tests; las falladas pueden volver a aparecer hasta que se acierten. Si no hay 40 disponibles, se indica el tamaño real del test.
+## Cómo se estudia
+
+La barra tiene cuatro apartados: **Hoy** (`index.html`), **Temas** (`temas.html`), **Examen** (`examen.html`) y **Progreso** (`progreso.html`). Las demás páginas cuelgan de ellos en una segunda fila que pinta `nav.js`.
+
+- **Hoy** propone hasta tres tareas: repasar los conceptos que tocan, avanzar un paso y corregir fallos si hay cinco o más. La racha cuenta días seguidos con actividad.
+- **Cada tema** (`temas.html?tema=N`) tiene pasos: lección, práctica (70 % o más), test (30 preguntas distintas acertadas), cortas (4, al menos a medias) y, en los temas 4, 6 y 9, dos problemas con un 5. Debajo están los apuntes.
+- **Lección** (`leccion.html?tema=N`): explica tres conceptos y los comprueba. Los acertados se repasan al día siguiente; los fallados, el mismo día.
+
+`academia-logica.js` calcula todo esto leyendo lo que ya guardan las demás páginas; no tiene datos propios, así que el progreso anterior cuenta. `academia.js` pinta Hoy, Temas y Progreso.
+
+## Tests
+
+Los tests de los diez temas y el generador comparten el progreso (`ipo_tests_v1`). El banco contiene 552 preguntas de IPO (120 en `preguntas-extra.js`, 12 por tema); las 15 que no citan página del temario ya no salen en tests nuevos; cada test contiene como máximo 40 preguntas disponibles. Todos los temas se pueden abrir desde `temas.html` y desde el generador mixto. Las acertadas se excluyen de nuevos tests; las falladas pueden volver a aparecer hasta que se acierten. Si no hay 40 disponibles, se indica el tamaño real del test.
 
 La sesión conserva las preguntas, el orden de las opciones, las respuestas y la posición. Cambiar de apartado o modo conserva una sesión independiente para cada filtro. El botón «Nuevo test» se habilita al terminar; los errores y los aciertos acumulados se conservan.
 
-Inicio, Ponte al día, Practicar y Calendario muestran los repasos semanales por tema visto en clase, los tests en curso y el historial semanal. Las respuestas se atribuyen a la semana en que se contestan. Los repasos programados vencidos se marcan hechos al completar un test que incluya el tema. Los temas sin banco enlazan a la guía.
+Progreso, Ponte al día y Calendario muestran los repasos semanales por tema visto en clase, los tests en curso y el historial semanal. Las respuestas se atribuyen a la semana en que se contestan. Los repasos programados vencidos se marcan hechos al completar un test que incluya el tema. Los temas sin banco enlazan a la guía.
 
 Al completar un test se acreditan los apartados con al menos dos respuestas, todas correctas, y se actualiza el progreso del calendario si todas las competencias del tema están acreditadas.
 
@@ -22,7 +34,7 @@ Validación del plan y del progreso: `node --test ipo/tests/*.cjs`.
 
 ## Memorizar
 
-`memorizar.html` reúne siete actividades (tarjetas, escribir, verdadero o falso, completar, relacionar, clasificar y ordenar) y un «Repaso de hoy» con repetición espaciada: cada concepto recordado vuelve a 1, 3, 7, 14 y 30 días; el olvidado vuelve el mismo día. Se presentan como máximo 8 conceptos nuevos al día. El contenido está en `actividades-datos.js` y las dos caras de las tarjetas (pregunta, respuesta y puntos clave), en `tarjetas-datos.js`; el progreso en `ipo_memoria_v1`, que se sincroniza con la cuenta. Cada actividad cita su página del temario y una prueba impide que entre contenido ajeno.
+`memorizar.html` reúne siete actividades (tarjetas, escribir, verdadero o falso, completar, relacionar, clasificar y ordenar) y un «Repaso de hoy» con repetición espaciada: cada concepto recordado vuelve a 1, 3, 7, 14 y 30 días; el olvidado vuelve el mismo día. Los conceptos nuevos entran por las lecciones. Todas las sesiones guardan su resultado en `historial`; si se deja una a medias, se puede continuar después (`sesion`). El contenido está en `actividades-datos.js`, su ampliación en `actividades-extra.js` y las dos caras de las tarjetas (pregunta, respuesta y puntos clave), en `tarjetas-datos.js`; el progreso en `ipo_memoria_v1`, que se sincroniza con la cuenta. Cada actividad cita su página del temario y una prueba impide que entre contenido ajeno.
 
 ## Problemas y examen
 

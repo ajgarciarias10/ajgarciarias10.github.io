@@ -32,7 +32,7 @@
   function mostrarPortada() {
     guardarYa(); zona.hidden = true; zona.innerHTML = ''; $('ex-portada').hidden = false;
     $('ex-problemas').innerHTML = Object.entries(TIPOS_PROBLEMA).map(([tipo, [nombre, texto]]) =>
-      `<h3 class="ex-tipo">${nombre}</h3><p class="muted" style="margin:0 0 10px">${texto}</p><div class="mem-tipos">${PROBLEMAS.filter(p => p.tipo === tipo).map(p => {
+      `<h3 class="ex-tipo" id="tipo-${tipo}">${nombre}</h3><p class="muted" style="margin:0 0 10px">${texto}</p><div class="mem-tipos">${PROBLEMAS.filter(p => p.tipo === tipo).map(p => {
         const e = X.data.problemas[p.id];
         return `<button type="button" class="tile mem-tipo" data-problema="${p.id}"><strong>${esc(p.titulo)}</strong><span>${esc(p.fuente)}</span>` +
           (e?.nota != null ? `<span class="badge ${e.nota >= 5 ? 'ok' : 'wrong'}">Última: ${num(e.nota)}</span>` : e?.texto ? '<span class="badge warn">A medias</span>' : '') + '</button>';
@@ -68,4 +68,5 @@
     else if ('volver' in b.dataset) { mostrarPortada(); window.scrollTo(0, 0); }
   });
   mostrarPortada();
+  document.getElementById(`tipo-${new URLSearchParams(location.search).get('tipo')}`)?.scrollIntoView({ block: 'start', behavior: 'instant' });
 })();

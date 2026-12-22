@@ -6,7 +6,7 @@ const path = require('node:path');
 const load = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 function boot(store = new Map()) {
   const context = vm.createContext({ window: {}, localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
-  for (const f of ['curso.js', 'actividades-datos.js', 'tarjetas-datos.js', 'memoria-logica.js']) vm.runInContext(load(f), context);
+  for (const f of ['curso.js', 'actividades-datos.js', 'actividades-extra.js', 'tarjetas-datos.js', 'memoria-logica.js']) vm.runInContext(load(f), context);
   return { T: vm.runInContext('TARJETAS', context), M: context.window.IPOMemoria, D: vm.runInContext('ACTIVIDADES', context), store };
 }
 const ID = '1|Efectividad', HOY = '2026-10-01';
@@ -62,7 +62,7 @@ test('every activity cites a page of the syllabus and leaves out what it does no
     const [min, max] = RANGO[i.tema]; if (OTRO_TEMA.includes(i.id) || /efectividad/.test(i.texto)) continue;
     assert.ok(i.pagina >= min && i.pagina <= max, `${i.id} p. ${i.pagina}`);
   }
-  assert.doesNotMatch((load('actividades-datos.js') + load('tarjetas-datos.js')).replace(/\/\*[\s\S]*?\*\//g, ''), /Fitts|Hick|Gestalt|UAN|Petri|\bSUS\b|severidad/);
+  assert.doesNotMatch((load('actividades-datos.js') + load('actividades-extra.js') + load('tarjetas-datos.js')).replace(/\/\*[\s\S]*?\*\//g, ''), /Fitts|Hick|Gestalt|UAN|Petri|\bSUS\b|severidad/);
 });
 test('every card asks something concrete and answers it with a full sentence and key points', () => {
   const { M, D, T } = boot(), lista = M.conceptos(Object.keys(D));

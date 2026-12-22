@@ -148,4 +148,6 @@ $('cortas-respuesta').addEventListener('keydown', e => {
   const f = C.data.session?.filtro;
   if (f) { $('cortas-cantidad').value = String(f.cantidad); $('cortas-fallos').checked = Boolean(f.soloFallos); }
 }
-if (sesion()) render(); else nuevaRonda();
+// Al llegar desde un tema se practica ese tema, no la ronda de otro que quedó guardada.
+const pedido = new URLSearchParams(location.search).get('tema');
+if (sesion() && (!pedido || C.data.session.filtro?.tema === tema)) render(); else nuevaRonda();

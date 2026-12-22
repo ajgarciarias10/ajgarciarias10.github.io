@@ -9,7 +9,7 @@ function load(store = new Map(), blocked = false) {
     localStorage: { getItem: k => { if (blocked) throw Error(); return store.get(k) || null; },
       setItem: (k, v) => { if (blocked) throw Error(); store.set(k, v); } },
     window: { dispatchEvent() {} } });
-  for (const file of ['curso.js', 'progreso.js', 'preguntas-globales.js', 'preguntas-temas-5-10.js']) vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context);
+  for (const file of ['curso.js', 'progreso.js', 'preguntas-globales.js', 'preguntas-temas-5-10.js', 'preguntas-extra.js']) vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context);
   return { app: context.window.IPOStudy, pool: vm.runInContext('BANCO_GLOBAL', context), context, store };
 }
 test('40 unique questions, answer persistence, option order and cursor restored', () => {
@@ -82,8 +82,8 @@ test('topic and global question identities match for all existing banks', () => 
   }
 });
 test('all ten topics offer full banks with valid answers and source pages', () => {
-  const { pool } = load();
-  assert.equal(pool.length, 432);
+  const { pool, context } = load(), TEMAS = vm.runInContext('TEMAS_CURSO', context);
+  assert.equal(pool.length, 552);
   assert.equal(new Set(pool.map(q => JSON.stringify([q.tema, q.enunciado]))).size, pool.length);
   for (let tema = 1; tema <= 10; tema++) {
     const questions = pool.filter(q => q.tema === String(tema));
@@ -92,8 +92,8 @@ test('all ten topics offer full banks with valid answers and source pages', () =
     questions.forEach(q => {
       assert.equal(q.opciones.length, 4, q.enunciado);
       assert.equal(q.opciones.filter(o => o.correcta).length, 1, q.enunciado);
-      if (q.pagina !== null && tema >= 8) {
-        const [start, end] = { 8: [407, 456], 9: [457, 515], 10: [516, 602] }[tema];
+      if (q.pagina) {
+        const [start, end] = TEMAS[tema].paginas.split('–').map(Number);
         assert.ok(q.pagina >= start && q.pagina <= end, q.enunciado);
       }
     });
@@ -214,4 +214,23 @@ test('repeat mode keeps queued questions even if mastered elsewhere', () => {
   const other = app.session('otro', [q2], false, true, true);
   app.answer(other, q2, q2.opciones.findIndex(o => o.correcta));
   assert.equal(app.session('r2', subset, false, false, true).ids.length, 3);
+});
+
+test('the extra questions cite the syllabus, do not give away the answer by length and reach the topic tests', () => {
+  const { app, pool } = load(), extra = pool.slice(432);
+  assert.equal(extra.length, 120);
+  const larga = extra.filter(q => { const n = q.opciones.map(o => o.texto.length); return n[0] > Math.max(...n.slice(1)); }).length;
+  assert.ok(larga / extra.length < 0.6, `${larga} of ${extra.length} have the correct option as the longest`);
+  for (const q of extra) { assert.ok(q.pagina && q.bloqueNombre, q.enunciado); assert.equal(new Set(q.opciones.map(o => o.texto)).size, 4); assert.doesNotMatch(JSON.stringify(q), /Fitts|Hick|Gestalt|UAN|Petri|SUS|severidad/); }
+  const context = vm.createContext({ document: { documentElement: { dataset: { tema: '4' } } } });
+  for (const f of ['preguntas-tema-4.js', 'preguntas-extra.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), context);
+  const local = vm.runInContext('BANCO', context);
+  assert.equal(local.length, 52);
+  local.forEach(q => assert.ok(pool.some(g => app.identity(g) === app.identity({ ...q, tema: '4' }))));
+});
+test('questions without a syllabus page are left out of new tests but old failures can still be corrected', () => {
+  const { app, pool } = load(), suelta = pool.find(q => q.pagina === null);
+  assert.ok(!app.eligible(pool, false, true).includes(suelta));
+  app.data.answers[app.identity(suelta)] = { correct: false, at: 1, tema: suelta.tema };
+  assert.ok(app.eligible(pool, true).includes(suelta));
 });

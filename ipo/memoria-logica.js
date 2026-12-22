@@ -7,7 +7,18 @@ window.IPOMemoria = (() => {
   let data, storageOK = true;
   try { data = JSON.parse(store().getItem(KEY) || 'null'); } catch (_) { data = null; }
   if (!data || data.version !== 1 || !data.cards) data = { version: 1, cards: {} };
+  data.historial ||= []; // sesiones, de la más reciente a la más antigua
+  data.lecciones ||= {}; // tema → { paso, bien, hecha, at }
+  data.sesion ??= null;  // sesión a medias, para seguir donde se dejó
   data.rapidas ||= {}; // última respuesta a cada pregunta rápida: 1 acierto, 0 fallo
+  /* tema → { mejor, at }: mejor porcentaje al practicarlo. La primera vez se calcula con las
+     preguntas rápidas ya respondidas (al menos 8 del tema), para no perder lo practicado antes. */
+  if (!data.practicas) {
+    data.practicas = {};
+    const porTema = {};
+    for (const [id, ok] of Object.entries(data.rapidas)) (porTema[id.split('|')[1]] ||= []).push(ok);
+    for (const [t, r] of Object.entries(porTema)) if (r.length >= 8) data.practicas[t] = { mejor: Math.round(r.filter(Boolean).length / r.length * 100), at: 0 };
+  }
   const save = () => {
     try { store().setItem(KEY, JSON.stringify(data)); storageOK = true; } catch (_) { storageOK = false; }
   };
@@ -28,6 +39,22 @@ window.IPOMemoria = (() => {
   function puntuar(id, nota, hoy = hoyISO()) {
     const card = data.cards[id];
     data.cards[id] = { first: card?.first || hoy, ...siguiente(card, nota, hoy) };
+    save();
+  }
+  /* Lo aprendido en una lección entra en el repaso: mañana si se acertó, hoy si no. */
+  function aprender(id, ok) { if (!ok) puntuar(id, 0); else if (!data.cards[id]) puntuar(id, 1); }
+  function leccion(tema, cambios) { data.lecciones[tema] = { paso: 0, bien: 0, hecha: false, ...data.lecciones[tema], ...cambios, at: Date.now() }; save(); }
+  function guardarSesion(sesion) { data.sesion = sesion; save(); }
+  function registrar({ tipo, tema, aciertos, intentos, completa = true }) {
+    data.sesion = null;
+    if (intentos) {
+      data.historial.unshift({ at: Date.now(), tipo, tema: String(tema), aciertos, intentos, completa });
+      data.historial = data.historial.slice(0, 200);
+      if (completa && tipo === 'practica') {
+        const mejor = Math.round(aciertos / intentos * 100);
+        data.practicas[tema] = { mejor: Math.max(mejor, data.practicas[tema]?.mejor || 0), at: Date.now() };
+      }
+    }
     save();
   }
   function estado(temas, hoy = hoyISO()) {
@@ -54,5 +81,5 @@ window.IPOMemoria = (() => {
   const normalizar = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9:.,]+/g, ' ').trim().replace(/^(el|la|los|las|un|una) /, '');
   const coincide = (texto, c) => Boolean(normalizar(texto)) && [c.termino, ...c.alias].some(t => normalizar(t) === normalizar(texto));
-  return { data, conceptos, siguiente, puntuar, estado, rapidas, responder, coincide, hoyISO, get storageOK() { return storageOK; } };
+  return { data, aprender, leccion, guardarSesion, registrar, conceptos, siguiente, puntuar, estado, rapidas, responder, coincide, hoyISO, get storageOK() { return storageOK; } };
 })();

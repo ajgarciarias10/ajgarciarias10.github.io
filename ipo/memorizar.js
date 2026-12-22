@@ -12,7 +12,7 @@
   const visto = temaProfesor();
   let tema = new URLSearchParams(location.search).get('tema');
   if (!TEMAS.includes(Number(tema))) tema = 'visto';
-  const temas = () => tema === 'visto' ? TEMAS.filter(t => t <= visto) : [Number(tema)];
+  const temas = () => tema === 'visto' ? TEMAS.filter(t => t <= visto || M.data.lecciones[t]) : [Number(tema)];
   const de = tipo => temas().flatMap(t => (ACTIVIDADES[t][tipo] || []).map(a => ({ ...a, tema: t })));
   const zona = $('mem-actividad');
   let pasos = [], hechos = 0, aciertos = 0, intentos = 0, fallados = new Map(), tecla = null;
@@ -26,6 +26,7 @@
     clasificar: ['Clasificar', 'Decide a qué grupo pertenece cada caso.'],
     ordenar: ['Ordenar', 'Pon las fases en su orden correcto.']
   };
+  const TITULO = { hoy: 'Repaso de hoy', practica: 'Práctica', ...Object.fromEntries(Object.entries(NOMBRES).map(([k, v]) => [k, v[0]])) };
   const paso = (tipo, dato) => ({ tipo, dato });
   // Al practicar por libre salen antes los conceptos que peor se recuerdan.
   const flojos = n => mezclar(M.conceptos(temas())).sort((a, b) => (M.data.cards[a.id]?.box ?? 0) - (M.data.cards[b.id]?.box ?? 0)).slice(0, n);
@@ -43,13 +44,31 @@
     clasificar: () => mezclar(de('clasificar')).slice(0, 2).map(a => paso('clasificar', a)),
     ordenar: () => mezclar(de('ordenar')).slice(0, 3).map(a => paso('ordenar', a))
   };
+  CREAR.practica = () => [...CREAR.vf().slice(0, 5), ...CREAR.huecos().slice(0, 3), ...CREAR.relacionar().slice(0, 1), ...CREAR.clasificar().slice(0, 1), ...CREAR.ordenar().slice(0, 1)];
+
+  /* Una sesión a medias se guarda con referencias y se reconstruye al volver. */
+  const aRef = ({ tipo, dato }) => [tipo, Array.isArray(dato) ? dato.map(c => c.id) : dato.id || [dato.tema, dato.titulo]];
+  function deRef([tipo, ref]) {
+    let dato;
+    if (tipo === 'tarjetas' || tipo === 'escribir') dato = M.conceptos(TEMAS).find(c => c.id === ref);
+    else if (tipo === 'vf' || tipo === 'huecos') dato = M.rapidas(tipo, TEMAS).find(q => q.id === ref);
+    else if (tipo === 'relacionar') { dato = ref.map(id => M.conceptos(TEMAS).find(c => c.id === id)); if (!dato.every(Boolean)) dato = null; }
+    else { const a = (ACTIVIDADES[ref[0]]?.[tipo] || []).find(x => x.titulo === ref[1]); dato = a && { ...a, tema: ref[0] }; }
+    return dato ? paso(tipo, dato) : null;
+  }
+  const guardarSesion = () => M.guardarSesion({ tipo: zona.dataset.tipo, tema, hechos, aciertos, intentos,
+    pasos: pasos.map(aRef), fallados: [...fallados].map(([id, c]) => [id, { termino: c.termino, def: c.def }]) });
+  const cerrarAnterior = () => { const s = M.data.sesion; if (s) M.registrar({ ...s, completa: false }); };
+
+  // Los conceptos nuevos entran por las lecciones; aquí solo se repasa lo ya visto.
   function crearHoy() {
     const e = M.estado(temas());
-    const lista = [...e.pendientes, ...e.nuevas].slice(0, 12);
+    const lista = e.pendientes.slice(0, 15);
+    if (!lista.length) return [];
+    const conocidos = new Set(e.todas.filter(c => M.data.cards[c.id]).map(c => Number(c.tema))), azar = lista => lista.filter(p => conocidos.has(Number(p.dato.tema)));
     // Lo que ya se recuerda con cierta soltura se pide por escrito: cuesta más y fija mejor.
     const tarjetas = lista.map(c => paso((M.data.cards[c.id]?.box ?? 0) >= 2 ? 'escribir' : 'tarjetas', c));
-    const extra = [...CREAR.vf().slice(0, 4), ...CREAR.huecos().slice(0, 2), paso('relacionar', grupoRelacionar(lista)), ...CREAR.clasificar().slice(0, 1), ...CREAR.ordenar().slice(0, 1)];
-    return [...tarjetas, ...extra];
+    return [...tarjetas, ...azar(M.rapidas('vf', temas()).map(q => paso('vf', q))).slice(0, 3), ...azar(M.rapidas('huecos', temas()).map(q => paso('huecos', q))).slice(0, 2)];
   }
 
   // En plena sesión solo se ve la actividad, salvo que el guardado necesite atención.
@@ -63,11 +82,14 @@
     const e = M.estado(temas()), n = e.pendientes.length;
     $('mem-temas').innerHTML = [['visto', 'Visto en clase'], ...TEMAS.map(t => [String(t), `Tema ${t}`])]
       .map(([v, l]) => `<button type="button" class="pill-tab${v === tema ? ' active' : ''}" aria-pressed="${v === tema}" data-tema="${v}">${l}</button>`).join('');
-    const toca = Math.min(12, n + e.nuevas.length);
-    $('mem-hoy').innerHTML = `<div><h2>Repaso de hoy</h2><p class="muted">${toca
-      ? `${n ? `${n} concepto${n === 1 ? '' : 's'} para repasar` : ''}${n && e.nuevas.length ? ' · ' : ''}${e.nuevas.length ? `${e.nuevas.length} concepto${e.nuevas.length === 1 ? ' nuevo' : 's nuevos'}` : ''}. Unos ${Math.max(3, Math.round(toca * 0.5) + 3)} minutos.`
-      : `Hecho por hoy.${e.proxima ? ` Vuelve el ${esc(FECHA_LARGA.format(desdeISO(e.proxima)))}.` : ''} Puedes seguir con cualquier actividad.`}</p></div>` +
-      (toca ? '<button type="button" data-iniciar="hoy">Empezar</button>' : '');
+    const s = M.data.sesion, primera = !Object.keys(M.data.cards).length;
+    $('mem-seguir').hidden = !s;
+    if (s) $('mem-seguir').innerHTML = `<p style="margin:0"><strong>Tienes una sesión a medias.</strong> ${esc(TITULO[s.tipo])}${s.tema === 'visto' ? '' : ` · Tema ${esc(s.tema)}`}: te quedan ${s.pasos.length}.</p><button type="button" data-seguir-sesion>Continuar</button>`;
+    $('mem-hoy').innerHTML = `<div><h2>Repaso de hoy</h2><p class="muted">${n
+      ? `${n} concepto${n === 1 ? '' : 's'} para repasar. Unos ${Math.round(Math.min(15, n) * 0.5) + 2} minutos.`
+      : primera ? 'Los conceptos aparecen aquí cuando los aprendes en la lección de cada tema.'
+      : `Nada pendiente.${e.proxima ? ` El próximo repaso es el ${esc(FECHA_LARGA.format(desdeISO(e.proxima)))}.` : ''}`}</p></div>` +
+      (n ? '<button type="button" data-iniciar="hoy">Empezar</button>' : `<a class="button${primera ? '' : ' secondary'}" href="${tema === 'visto' ? 'temas.html' : `leccion.html?tema=${tema}`}">Aprender conceptos</a>`);
     $('mem-tipos').innerHTML = Object.entries(NOMBRES).map(([tipo, [nombre, texto]]) => {
       const vacio = (tipo === 'ordenar' || tipo === 'clasificar') && !de(tipo).length;
       return `<button type="button" class="tile mem-tipo" data-iniciar="${tipo}"${vacio ? ' disabled' : ''}><strong>${nombre}</strong><span>${vacio ? 'Este tema no tiene.' : texto}</span></button>`;
@@ -78,8 +100,19 @@
     }).join('');
   }
   function iniciar(tipo) {
+    cerrarAnterior();
     pasos = tipo === 'hoy' ? crearHoy() : CREAR[tipo]();
+    if (!pasos.length) return portada();
     hechos = aciertos = intentos = 0; fallados = new Map();
+    abrir(tipo);
+  }
+  function seguir() {
+    const s = M.data.sesion; if (!s) return portada();
+    tema = s.tema; pasos = s.pasos.map(deRef).filter(Boolean);
+    ({ hechos, aciertos, intentos } = s); fallados = new Map(s.fallados);
+    abrir(s.tipo);
+  }
+  function abrir(tipo) {
     zona.dataset.tipo = tipo;
     $('mem-portada').hidden = true; zona.hidden = false; enfocar();
     mostrar();
@@ -87,6 +120,7 @@
   function mostrar() {
     tecla = null;
     if (!pasos.length) return final();
+    guardarSesion();
     const { tipo, dato } = pasos[0];
     zona.innerHTML = `<div class="test-position"><span>${NOMBRES[tipo][0]} · ${hechos + 1} de ${hechos + pasos.length}</span>` +
       `<progress value="${hechos}" max="${hechos + pasos.length}" aria-label="Progreso de la sesión"></progress>` +
@@ -244,21 +278,28 @@
   };
 
   function final() {
-    const e = M.estado(temas());
-    zona.innerHTML = `<section class="card question-card" tabindex="-1" id="mem-card"><h2>Sesión terminada</h2><p>${aciertos} de ${intentos} a la primera.</p>` +
-      (fallados.size ? `<h3>Para fijarte</h3><ul class="mem-fallos">${[...fallados.values()].map(c => `<li><strong>${esc(c.termino)}</strong>: ${esc(c.def)}</li>`).join('')}</ul>` : aciertos === intentos ? '<p class="muted">Sin fallos.</p>' : '') +
-      `<p class="muted">${M.storageOK ? (e.pendientes.length ? `Por repasar hoy: ${e.pendientes.length}.` : e.proxima ? `Próximo repaso: ${esc(FECHA_LARGA.format(desdeISO(e.proxima)))}.` : '') : 'No se ha podido guardar el progreso. Recarga la página antes de seguir.'}</p>` +
-      `<div class="actions"><button type="button" data-salir>Volver a Memorizar</button><button type="button" class="secondary" data-iniciar="${esc(zona.dataset.tipo)}">Otra sesión</button></div></section>`;
+    M.registrar({ tipo: zona.dataset.tipo, tema, aciertos, intentos });
+    const e = M.estado(temas()), t = tema === 'visto' ? null : Number(tema), sig = IPOAcademia.siguiente(t);
+    zona.innerHTML = `<section class="card question-card" tabindex="-1" id="mem-card"><h2>${esc(TITULO[zona.dataset.tipo])}: ${aciertos} de ${intentos} a la primera</h2>` +
+      (fallados.size ? `<h3>Para fijarte</h3><ul class="mem-fallos">${[...fallados.values()].map(c => `<li><strong>${esc(c.termino)}</strong>: ${esc(c.def)}</li>`).join('')}</ul>` : aciertos === intentos ? '<p>Sin fallos.</p>' : '') +
+      `<p class="muted" role="status">${M.storageOK ? 'Resultado guardado en tu progreso.' + (e.pendientes.length ? ` Te queda${e.pendientes.length === 1 ? '' : 'n'} ${e.pendientes.length} por repasar hoy.` : e.proxima ? ` Próximo repaso: ${esc(FECHA_LARGA.format(desdeISO(e.proxima)))}.` : '') : 'No se ha podido guardar el resultado. Recarga la página antes de seguir.'}</p>` +
+      `<div class="actions">${sig ? `<a class="button" href="${sig.href}">Siguiente: ${esc(sig.titulo)}</a>` : ''}<button type="button" class="secondary" data-iniciar="${esc(zona.dataset.tipo)}">Repetir</button><button type="button" class="ghost" data-salir>Volver a Memorizar</button></div></section>`;
     $('mem-card').focus({ preventScroll: true });
   }
   $('mem-temas').onclick = e => { const b = e.target.closest('[data-tema]'); if (b) { tema = b.dataset.tema; portada(); } };
   document.querySelector('main').addEventListener('click', e => {
-    const b = e.target.closest('[data-iniciar],[data-salir]'); if (!b) return;
-    if (b.dataset.iniciar) iniciar(b.dataset.iniciar); else { portada(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    const b = e.target.closest('[data-iniciar],[data-salir],[data-seguir-sesion]'); if (!b) return;
+    if ('seguirSesion' in b.dataset) seguir(); else if (b.dataset.iniciar) iniciar(b.dataset.iniciar); else { portada(); window.scrollTo({ top: 0, behavior: 'instant' }); }
   });
   window.addEventListener('keydown', e => {
     if (!tecla || e.ctrlKey || e.metaKey || e.altKey || e.repeat || ['INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
     tecla(e);
   });
   portada();
+  // Enlaces directos desde Hoy y Temas: memorizar.html?tema=4&empezar=practica
+  const directo = new URLSearchParams(location.search).get('empezar');
+  if (directo === 'hoy' || CREAR[directo]) {
+    history.replaceState(null, '', location.pathname + (tema === 'visto' ? '' : `?tema=${tema}`));
+    if (M.data.sesion?.tipo === directo && M.data.sesion.tema === tema) seguir(); else iniciar(directo);
+  }
 })();

@@ -6,6 +6,8 @@
   function render() {
     window.dispatchEvent(new Event('ipo-account'));
     if (!panel) return;
+    // Fuera de Mi cuenta basta una línea, salvo que haya algo que resolver.
+    panel.classList.toggle('necesita-atencion', Boolean(fatal || account?.conflict || account?.stale));
     panel.querySelector('[data-email]').textContent = identity?.email || 'Tu progreso y tests de estudio';
     panel.querySelector('[data-status]').textContent = fatal || account?.status || (!isConfigured()
       ? 'El progreso se guarda en este navegador. Firebase no está disponible.'
