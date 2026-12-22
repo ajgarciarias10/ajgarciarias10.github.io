@@ -24,9 +24,9 @@ Validación del plan y del progreso: `node --test ipo/tests/*.cjs`.
 
 `memorizar.html` reúne siete actividades (tarjetas, escribir, verdadero o falso, completar, relacionar, clasificar y ordenar) y un «Repaso de hoy» con repetición espaciada: cada concepto recordado vuelve a 1, 3, 7, 14 y 30 días; el olvidado vuelve el mismo día. Se presentan como máximo 8 conceptos nuevos al día. El contenido está en `actividades-datos.js` y el progreso en `ipo_memoria_v1`, que se sincroniza con la cuenta. Cada actividad cita su página del temario y una prueba impide que entre contenido ajeno.
 
-## Examen
+## Problemas y examen
 
-`examen.html` sigue el formato anunciado por el profesor para la Ordinaria I: test, preguntas cortas y problemas como los del seminario. Ofrece un simulacro con las tres partes y 13 problemas sueltos. Los enunciados y soluciones están en `examen-datos.js`, redactados de nuevo (sin copiar diapositivas ni capturas), e indican si la solución sigue la del profesor o es una propuesta. El progreso va en `ipo_examen_v1`, que se sincroniza con la cuenta. Las preguntas cortas que cayeron en otros años están en el filtro «De examen» de `cortas.html`.
+El profesor anunció para la Ordinaria I test, preguntas cortas y problemas como los del seminario. `problemas.html` reúne los 13 problemas y `examen.html`, un simulacro de 40 preguntas de test (cuatro por tema) y 4 cortas. Los enunciados y soluciones están en `examen-datos.js`, redactados de nuevo (sin copiar diapositivas ni capturas), e indican si la solución sigue la del profesor o es una propuesta. El progreso va en `ipo_examen_v1`, que se sincroniza con la cuenta. Las preguntas cortas que cayeron en otros años están en el filtro «De examen» de `cortas.html`.
 
 ## Cuenta Google y Firebase
 

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problemas · IPO</title>
+  <script src="nav.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore-compat.js"></script>
+<script src="cuenta-config.js"></script>
+<script src="cuenta-datos.js"></script>
+<script src="cuenta-firebase.js"></script>
+<script src="cuenta.js"></script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">IPO · UJA</span>
+    <h1>Problemas</h1>
+    <p class="lead">Como los del seminario. Resuélvelos en papel o aquí, compara con la solución y puntúate.</p>
+  </header>
+
+  <div id="ex-portada">
+    <div id="ex-problemas"></div>
+  </div>
+  <div id="ex-zona" hidden></div>
+
+  <footer>Basado en IPO2627.pdf, el Seminario 1 y exámenes anteriores. Material de práctica, no examen oficial.</footer>
+  <noscript><p class="card">Activa JavaScript para usar esta página.</p></noscript>
+</main>
+<script type="text/plain" data-ipo-script="examen-datos.js"></script>
+<script type="text/plain" data-ipo-script="examen-logica.js"></script>
+<script type="text/plain" data-ipo-script="problemas.js"></script>
+<script src="cuenta-arranque.js"></script>
+</body>
+</html>

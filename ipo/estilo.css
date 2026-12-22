@@ -1142,10 +1142,10 @@ button.mem-ficha.es-mal { opacity: 1; border-color: var(--danger); background: v
 .ex-pregunta:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 .ex-pregunta textarea { margin-top: 10px; }
 .ex-nota[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); }
-.ex-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-.ex-tres > div { display: flex; flex-direction: column; }
-.ex-tres strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
-.ex-tres small { color: var(--text-secondary); }
+.ex-resumen { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+.ex-resumen > div { display: flex; flex-direction: column; }
+.ex-resumen strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.ex-resumen small { color: var(--text-secondary); }
 .card.ex-fin { margin: 0; padding: 14px 22px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
 /* Pantallas de ejemplo: feas a propósito y con colores fijos. */
 .ex-movil { width: 220px; min-height: 320px; margin: 18px auto; padding: 16px 12px; border: 6px solid #222; border-radius: 24px; font: 13px/1.35 Arial, sans-serif; overflow: hidden; }

@@ -15,6 +15,7 @@
     { href: 'generador.html', label: 'Practicar', match: ['generador.html'] },
     { href: 'memorizar.html', label: 'Memorizar' },
     { href: 'cortas.html', label: 'Cortas', match: ['cortas.html'] },
+    { href: 'problemas.html', label: 'Problemas' },
     { href: 'examen.html', label: 'Examen' },
     { href: 'cuenta.html', label: 'Mi cuenta' }
   ];

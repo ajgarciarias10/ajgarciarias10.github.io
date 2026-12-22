@@ -1,7 +1,7 @@
 'use strict';
 /* Preparación del examen, sin DOM: progreso, simulacro, corrección y dibujo del análisis jerárquico. */
 window.IPOExamen = (() => {
-  const KEY = 'ipo_examen_v1', PARTES = { test: 20, cortas: 4, problemas: 2 };
+  const KEY = 'ipo_examen_v1', PARTES = { test: 40, cortas: 4 };
   const store = () => window.IPOStorage || localStorage;
   let data, storageOK = true;
   try { data = JSON.parse(store().getItem(KEY) || 'null'); } catch (_) { data = null; }
@@ -22,9 +22,9 @@ window.IPOExamen = (() => {
     return e.nota;
   }
 
-  /* Dos preguntas de test por tema (solo las que citan el temario), cuatro cortas de temas
-     distintos, primero de exámenes, y dos problemas: uno de tareas y otro de los demás tipos. */
-  function nuevoSimulacro(banco, cortas, problemas) {
+  /* Cuatro preguntas de test por tema (solo las que citan el temario), cuatro cortas de temas
+     distintos, primero de exámenes. Los problemas van aparte, en problemas.html. */
+  function nuevoSimulacro(banco, cortas) {
     const test = [];
     for (const t of new Set(banco.map(q => String(q.tema)))) {
       const delTema = banco.map((q, i) => ({ q, i })).filter(({ q }) => String(q.tema) === t && q.pagina);
@@ -35,13 +35,10 @@ window.IPOExamen = (() => {
       if (elegidas.length === PARTES.cortas) break;
       if (!temas.has(q.tema)) { temas.add(q.tema); elegidas.push(q); }
     }
-    // Antes los que aún no se han valorado.
-    const orden = mezclar(problemas).sort((a, b) => (data.problemas[a.id]?.nota != null) - (data.problemas[b.id]?.nota != null));
     data.simulacro = {
       inicio: Date.now(), corregido: false, resta: 0,
       test: mezclar(test).map(({ q, i }) => ({ clave: clave(q), orden: mezclar(q.opciones.map((_, n) => n)), r: null })),
-      cortas: elegidas.map(q => ({ id: q.id, texto: '', nota: null })),
-      problemas: [orden.find(p => p.tipo === 'tareas'), orden.find(p => p.tipo !== 'tareas')].map(p => ({ id: p.id, texto: '', hechos: [] }))
+      cortas: elegidas.map(q => ({ id: q.id, texto: '', nota: null }))
     };
     save();
     return data.simulacro;

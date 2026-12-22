@@ -10,17 +10,16 @@ function boot(store = new Map()) {
   const get = n => vm.runInContext(n, context);
   return { X: context.window.IPOExamen, banco: get('BANCO_GLOBAL'), cortas: get('BANCO_CORTAS'), problemas: get('PROBLEMAS'), tipos: get('TIPOS_PROBLEMA') };
 }
-test('a mock exam has the three announced parts, covers every topic and survives a reload', () => {
-  const store = new Map(), { X, banco, cortas, problemas } = boot(store);
+test('a mock exam has test and short questions, without problems, covers every topic and survives a reload', () => {
+  const store = new Map(), { X, banco, cortas } = boot(store);
   for (let i = 0; i < 30; i++) {
-    const s = X.nuevoSimulacro(banco, cortas, problemas);
+    const s = X.nuevoSimulacro(banco, cortas);
     const preguntas = s.test.map(t => banco.find(q => X.clave(q) === t.clave));
-    assert.equal(new Set(s.test.map(t => t.clave)).size, 20);
+    assert.equal(new Set(s.test.map(t => t.clave)).size, 40);
     assert.equal(new Set(preguntas.map(q => String(q.tema))).size, 10);
     assert.ok(preguntas.every(q => q.pagina), 'only questions that cite the syllabus');
     assert.equal(new Set(s.cortas.map(c => c.id.split('-')[0])).size, 4);
-    const tipos = s.problemas.map(p => problemas.find(x => x.id === p.id).tipo);
-    assert.equal(tipos[0], 'tareas'); assert.notEqual(tipos[1], 'tareas');
+    assert.equal(s.problemas, undefined);
   }
   X.data.simulacro.cortas[0].texto = 'mi respuesta'; X.save();
   assert.equal(boot(store).X.data.simulacro.cortas[0].texto, 'mi respuesta');
