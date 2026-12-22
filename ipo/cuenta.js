@@ -28,7 +28,7 @@
   }
   function mount() {
     const accountPage = location.pathname.split('/').pop() === 'cuenta.html';
-    panel = document.createElement('section'); panel.className = 'card account-panel';
+    panel = document.createElement('section'); panel.className = `card account-panel${accountPage ? '' : ' is-compact'}`;
     panel.setAttribute('aria-label', accountPage ? 'Cuenta y guardado' : 'Estado del guardado');
     panel.innerHTML = '<strong data-email></strong><p data-status role="status" aria-live="polite"></p>' + (accountPage ?
       '<div class="actions"><button type="button" data-connect>Conectar con Google</button>' +

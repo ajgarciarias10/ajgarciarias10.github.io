@@ -104,7 +104,7 @@ test('all topic quiz pages render, reject skipping, finish and resume with saved
     const html = fs.readFileSync(path.join(root, page), 'utf8');
     const elements = new Map();
     const element = () => ({ classList: { add() {}, remove() {}, toggle() {} }, focus() {}, before() {},
-      after() {}, setAttribute() {}, textContent: '', innerHTML: '', hidden: false, parentElement: { classList: { add() {}, remove() {} } } });
+      after() {}, setAttribute() {}, textContent: '', innerHTML: '', children: [], hidden: false, parentElement: { classList: { add() {}, remove() {}, toggle() {} } } });
     [...html.matchAll(/id="([^"]+)"/g)].forEach(m => elements.set(m[1], element()));
     ['test-progress','test-save','test-status'].forEach(id => elements.set(id, element()));
     const document = { documentElement: { dataset: { tema: html.match(/data-tema="([^"]+)"/)?.[1] } },
@@ -145,8 +145,8 @@ test('a correction round resumes after reload and can be repeated', () => {
   function boot() {
     const elements = new Map();
     const element = () => ({ classList: { add() {}, remove() {}, toggle() {} }, focus() {}, before() {},
-      after() {}, setAttribute() {}, textContent: '', innerHTML: '', hidden: false,
-      parentElement: { classList: { add() {}, remove() {} } } });
+      after() {}, setAttribute() {}, textContent: '', innerHTML: '', children: [], hidden: false,
+      parentElement: { classList: { add() {}, remove() {}, toggle() {} } } });
     [...html.matchAll(/id="([^"]+)"/g)].forEach(m => elements.set(m[1], element()));
     ['test-progress', 'test-save', 'test-status'].forEach(id => elements.set(id, element()));
     const document = { documentElement: { dataset: { tema: '1' } },

@@ -84,7 +84,6 @@ function replayTest() {
   if (!again) return openSession(true);
   session = again;
   syncSession();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function openSession(fresh = false) {
   session = IPOStudy.session(sessionKey(), getMatchingPool(), onlyFailed, fresh, repeatMode);
@@ -116,11 +115,12 @@ function syncSession() {
   if (currentQuestion) renderCurrent();
   else {
     $('gen-prompt').textContent = 'No quedan preguntas disponibles en este filtro.';
-    $('gen-options').innerHTML = '';
+    $('gen-options').innerHTML = ''; renderedKey = null;
+    $('gen-options').parentElement.classList.toggle('is-answered', false);
     $('gen-banner').hidden = true;
   }
-  $('btn-next').disabled = !currentQuestion || currentAnswer === null || session.completed;
-  $('btn-next').textContent = session.completed ? 'Test terminado' : 'Siguiente pregunta';
+  $('btn-next').disabled = !currentQuestion || currentAnswer === null;
+  $('btn-next').textContent = session.completed && currentQuestion ? 'Ver resultado' : 'Siguiente';
 }
 function nextRandomQuestion() {
   if (!session || currentAnswer === null || session.completed) return;
@@ -171,7 +171,9 @@ function renderSaveStatus() {
 }
 function renderProgress() {
   const answered = session ? session.responses.length : 0;
-  if ($('test-progress')) $('test-progress').textContent = `Test: ${answered}/${session.ids.length} respuestas · ${countCorrect} aciertos · ${countWrong} fallos`;
+  if ($('test-progress')) $('test-progress').textContent = !session.ids.length ? 'Sin preguntas'
+    : session.completed ? `Test terminado · ${session.ids.length} preguntas` : `Pregunta ${session.index + 1} de ${session.ids.length}`;
+  if ($('test-bar')) { $('test-bar').max = session.ids.length || 1; $('test-bar').value = answered; }
   if ($('test-status')) $('test-status').textContent = session.completed
     ? 'Test terminado (con o sin fallos). Puedes corregir los fallos las veces que quieras o iniciar otro test.'
     : repeatMode
@@ -203,9 +205,9 @@ function renderProgress() {
         `<button type="button" class="secondary" id="btn-banner-download">Descargar informe del test (JSON)</button>` +
         (window.IPOAccount?.user ? `<button type="button" class="secondary" id="btn-banner-sync">Sincronizar progreso</button>` : `<a href="cuenta.html" class="button secondary">Conectar con Google</a>`) +
         `</div>`;
-      if ($('btn-banner-fix')) $('btn-banner-fix').onclick = startCorrection;
-      if ($('btn-banner-replay')) $('btn-banner-replay').onclick = replayTest;
-      if ($('btn-banner-new')) $('btn-banner-new').onclick = () => { leaveCorrection(); openSession(true); };
+      if ($('btn-banner-fix')) $('btn-banner-fix').onclick = () => { startCorrection(); showQuestion(); };
+      if ($('btn-banner-replay')) $('btn-banner-replay').onclick = () => { replayTest(); showQuestion(); };
+      if ($('btn-banner-new')) $('btn-banner-new').onclick = () => { leaveCorrection(); openSession(true); showQuestion(); };
       if ($('btn-banner-download')) $('btn-banner-download').onclick = exportCurrentTestJSON;
       if ($('btn-banner-sync')) $('btn-banner-sync').onclick = () => { window.IPOAccount?.flush?.(); };
     }
@@ -214,6 +216,7 @@ function renderProgress() {
   document.querySelectorAll('.pill-tab').forEach(t => t.classList.toggle('active', t.dataset.tema === activeTema));
 }
 
+let renderedKey = null, renderedAnswer = null;
 function renderCurrent() {
   if (!currentQuestion) return;
   const q = currentQuestion;
@@ -229,63 +232,41 @@ function renderCurrent() {
 
   const banner = $('gen-banner');
   if (banner) {
+    banner.hidden = !isAnswered;
     if (isAnswered) {
       const isCorrect = q.opciones[currentAnswer].correcta;
-      banner.hidden = false;
       banner.className = `instant-banner ${isCorrect ? 'is-correct' : 'is-wrong'}`;
-      banner.innerHTML = isCorrect
-        ? `✓ ¡Correcto! ${escapeHTML(q.opciones[currentAnswer].explicacion)}`
-        : `✗ Incorrecto. La opción correcta está señalada en verde abajo.`;
-    } else {
-      banner.hidden = true;
-      banner.innerHTML = '';
+      banner.textContent = isCorrect ? '✓ ¡Correcto!'
+        : `✗ Era la ${'ABCD'[currentOrder.findIndex(oi => q.opciones[oi].correcta)]}`;
     }
   }
 
+  // Las opciones se crean una vez por pregunta. Al contestar solo se marcan:
+  // recrearlas hacía parpadear la tarjeta y perdía el foco.
   const optionsContainer = $('gen-options');
-  if (optionsContainer) {
-    optionsContainer.innerHTML = currentOrder.map((oi, idx) => {
-      const o = q.opciones[oi];
-      let optionClass = 'option';
-      let badgeHTML = '';
-      let explanationHTML = '';
-
-      if (isAnswered) {
-        optionClass += ' is-disabled';
-        if (currentAnswer === oi) {
-          if (o.correcta) {
-            optionClass += ' correct-choice';
-            badgeHTML = ' <span class="badge ok">✓ Tu respuesta</span>';
-          } else {
-            optionClass += ' wrong-choice';
-            badgeHTML = ' <span class="badge wrong">✗ Tu respuesta</span>';
-          }
-        } else if (o.correcta) {
-          optionClass += ' revealed-correct';
-          badgeHTML = ' <span class="badge ok">✓ Respuesta correcta</span>';
-        }
-        explanationHTML = `<div class="option-feedback">${escapeHTML(o.explicacion)}</div>`;
-      }
-
-      return `<label class="${optionClass}">
-        <input type="radio" name="gen-opt" value="${oi}" ${currentAnswer === oi ? 'checked' : ''} ${isAnswered ? 'disabled' : ''}>
-        <div style="flex:1;">
-          <span><strong>${'ABCD'[idx]}.</strong> ${escapeHTML(o.texto)}${badgeHTML}</span>
-          ${explanationHTML}
+  const key = JSON.stringify([IPOStudy.identity(q), currentOrder]);
+  if (renderedKey !== key || renderedAnswer !== null) {
+    renderedKey = key;
+    optionsContainer.innerHTML = currentOrder.map((oi, idx) => `<label class="option">
+        <input type="radio" name="gen-opt" value="${oi}">
+        <div style="flex:1; min-width:0;">
+          <span><strong>${'ABCD'[idx]}.</strong> ${escapeHTML(q.opciones[oi].texto)}</span>
         </div>
-      </label>`;
-    }).join('');
+      </label>`).join('');
   }
-
-  const nextBtn = $('btn-next');
-  if (nextBtn) {
-    if (isAnswered) {
-      nextBtn.classList.add('btn-next-random');
-      nextBtn.focus();
-    } else {
-      nextBtn.classList.remove('btn-next-random');
-    }
-  }
+  renderedAnswer = currentAnswer;
+  if (isAnswered) [...optionsContainer.children].forEach((label, idx) => {
+    const oi = currentOrder[idx], o = q.opciones[oi], chosen = oi === currentAnswer;
+    const input = label.querySelector('input');
+    input.checked = chosen; input.disabled = true;
+    label.classList.add('is-disabled');
+    if (chosen) label.classList.add(o.correcta ? 'correct-choice' : 'wrong-choice');
+    else if (o.correcta) label.classList.add('revealed-correct');
+    const badge = chosen ? `${o.correcta ? '✓' : '✗'} Tu respuesta` : o.correcta ? '✓ Respuesta correcta' : '';
+    if (badge) label.querySelector('span').insertAdjacentHTML('beforeend', ` <span class="badge ${o.correcta ? 'ok' : 'wrong'}">${badge}</span>`);
+    label.querySelector('div').insertAdjacentHTML('beforeend', `<div class="option-feedback">${escapeHTML(o.explicacion)}</div>`);
+  });
+  $('gen-options').parentElement.classList.toggle('is-answered', isAnswered);
 
   updateStatsDisplay();
 }
@@ -308,7 +289,31 @@ function handleAnswer(choiceIdx) {
     });
     guardarCompetencias(competencies);
   }
-  syncSession();
+}
+// Contesta sin que se mueva la opción pulsada, aunque crezca lo que tiene encima.
+function chooseAnswer(choiceIdx) {
+  if (currentAnswer !== null || !currentQuestion) return;
+  const option = $('gen-options').children[currentOrder.indexOf(choiceIdx)];
+  const top = option.getBoundingClientRect().top;
+  handleAnswer(choiceIdx);
+  window.scrollBy({ top: option.getBoundingClientRect().top - top, behavior: 'instant' });
+  $('btn-next').focus({ preventScroll: true });
+}
+const NAV_HEIGHT = 76;
+function showQuestion() {
+  const prompt = $('gen-prompt'), top = prompt.getBoundingClientRect().top;
+  // Mover la página solo si el enunciado ha quedado fuera de la vista.
+  if (top < NAV_HEIGHT || top > window.innerHeight * 0.5) window.scrollBy({ top: top - NAV_HEIGHT - 56, behavior: 'instant' });
+  prompt.focus({ preventScroll: true });
+}
+function goNext() {
+  if (currentAnswer === null) return;
+  if (session.completed) {
+    $('test-completed-banner').scrollIntoView({ block: 'center' });
+    $('test-completed-banner').focus({ preventScroll: true });
+    return;
+  }
+  nextRandomQuestion(); showQuestion();
 }
 
 function triggerStreakBump() {
@@ -357,11 +362,19 @@ function renderHistory() {
 
 // All navigation preserves the current test; unanswered questions cannot be skipped.
 $('gen-options').onchange = e => {
-  if (e.target.name === 'gen-opt') handleAnswer(Number(e.target.value));
+  if (e.target.name === 'gen-opt') chooseAnswer(Number(e.target.value));
 };
-$('btn-next').onclick = nextRandomQuestion;
+// Con las flechas se recorren las opciones sin contestar; Espacio elige.
+$('gen-options').onkeydown = e => {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (!step || e.target.name !== 'gen-opt') return;
+  e.preventDefault();
+  const inputs = [...$('gen-options').querySelectorAll('input')];
+  inputs[(inputs.indexOf(e.target) + step + inputs.length) % inputs.length].focus();
+};
+$('btn-next').onclick = goNext;
 $('btn-skip').hidden = true;
-$('btn-reset').onclick = () => { leaveCorrection(); openSession(true); };
+$('btn-reset').onclick = () => { leaveCorrection(); openSession(true); showQuestion(); };
 if ($('filter-failed')) $('filter-failed').checked = onlyFailed;
 if ($('filter-failed')) $('filter-failed').onchange = e => {
   leaveCorrection();
@@ -390,25 +403,37 @@ document.querySelectorAll('.pill-tab').forEach(tab => {
   if (available) tab.onclick = () => { leaveCorrection(); activeTema = theme; openSession(); };
 });
 window.addEventListener('keydown', e => {
-  if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(document.activeElement.tagName)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const active = document.activeElement, onOption = active.name === 'gen-opt';
+  if (!onOption && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A', 'SUMMARY'].includes(active.tagName)) return;
   const i = ['1', '2', '3', '4'].indexOf(e.key);
   if (i !== -1 && currentAnswer === null && currentOrder[i] !== undefined) {
-    e.preventDefault(); handleAnswer(currentOrder[i]);
+    e.preventDefault(); chooseAnswer(currentOrder[i]);
   } else if ((e.key === ' ' || e.key === 'Enter') && currentAnswer !== null) {
-    e.preventDefault(); nextRandomQuestion();
+    e.preventDefault(); goNext();
   }
 });
 const progress = document.createElement('section');
 progress.className = 'card';
-progress.innerHTML = '<p id="test-progress" role="status" aria-live="polite"></p><p id="test-status"></p>' +
+progress.innerHTML = '<p id="test-status"></p>' +
   '<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:8px 0;">' +
-  '<button type="button" id="btn-save-test" class="button secondary" style="font-size:0.85rem; padding:5px 12px;">💾 Guardar test</button>' +
+  '<button type="button" id="btn-save-test" class="button secondary" style="font-size:0.85rem; padding:5px 12px;">💾 Guardar en el historial</button>' +
   '<button type="button" id="btn-download-test" class="button secondary" style="font-size:0.85rem; padding:5px 12px;" hidden>📥 Descargar test realizado</button>' +
   '</div>' +
   '<label class="inline" style="font-size:0.88rem; cursor:pointer; display:flex; gap:8px; align-items:center; margin:6px 0;"><input type="checkbox" id="opt-repeat"> Incluir preguntas ya acertadas (repetir el test las veces que quiera)</label>' +
-  '<div id="test-completed-banner" style="margin-top:12px; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--soft);" hidden></div>' +
   '<small id="test-save" class="muted"></small>';
-document.querySelector('.gen-bar').before(progress);
+// Lo que se usa en cada pregunta va arriba; los ajustes del test, debajo.
+const card = document.querySelector('.question-card');
+card.after(progress);
+const position = document.createElement('div');
+position.className = 'test-position';
+position.innerHTML = '<span id="test-progress"></span><progress id="test-bar" value="0" max="1" aria-labelledby="test-progress"></progress>';
+const result = document.createElement('section');
+result.id = 'test-completed-banner'; result.className = 'card'; result.hidden = true; result.tabIndex = -1;
+card.before(result, position);
+$('gen-prompt').tabIndex = -1;
+$('gen-banner').setAttribute('role', 'status');
+$('btn-next').before($('gen-banner')); // junto al botón: no empuja las opciones
 if ($('btn-save-test')) {
   $('btn-save-test').onclick = () => {
     if (session) {
