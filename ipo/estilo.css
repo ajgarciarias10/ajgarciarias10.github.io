@@ -1110,3 +1110,59 @@ button.mem-ficha.es-mal { opacity: 1; border-color: var(--danger); background: v
   button.mem-ficha { padding: 10px; font-size: 0.88rem; }
   .mem-parejas { gap: 8px; }
 }
+
+/* ---------- Examen ---------- */
+.ex-tipo { margin: 22px 0 2px; font-size: 1rem; }
+#ex-historial { margin-top: 28px; }
+.ex-hist { list-style: none; margin: 0; padding: 0; }
+.ex-hist li { padding: 8px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+#ex-zona { scroll-margin-top: 76px; }
+#ex-zona h2:focus { outline: none; }
+.ex-mono, .ex-goms { font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.55; }
+.ex-goms { margin: 0; padding: 16px; overflow-x: auto; white-space: pre; background: var(--surface-muted); border-radius: var(--radius-md); }
+.ex-arbol { overflow-x: auto; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.ex-arbol svg { display: block; margin: 0 auto; max-width: none; }
+.ex-leyenda { font-size: 0.84rem; margin: 6px 0 0; }
+.hta-caja { fill: var(--surface); stroke: var(--text-secondary); }
+.hta-linea { fill: none; stroke: var(--text-secondary); stroke-width: 1.4; }
+.hta-texto, .hta-num, .hta-plan, .hta-simbolo { font-family: var(--font-sans); fill: var(--text-primary); font-size: 12px; }
+.hta-num { font-size: 10px; fill: var(--text-secondary); }
+.hta-plan { font-size: 11.5px; fill: var(--brand); }
+.hta-simbolo.es-iteracion { font-size: 20px; }
+:root[data-theme="dark"] .hta-plan { fill: var(--brand-light); }
+.ex-fallos li { margin: 0 0 12px; line-height: 1.55; }
+.ex-pasos dt { font-weight: 600; }
+.ex-pasos dd { margin: 2px 0 14px; line-height: 1.55; color: var(--text-secondary); }
+.ex-truco { padding: 12px 16px; border-radius: var(--radius-md); background: var(--brand-soft); line-height: 1.55; }
+.ex-criterios { margin: 20px 0 0; padding: 0; border: 0; }
+.ex-criterios legend, .ex-pregunta legend { font-weight: 600; padding: 0; margin-bottom: 8px; line-height: 1.5; }
+.ex-criterios label { display: flex; align-items: flex-start; gap: 10px; min-height: 40px; padding: 8px 0; cursor: pointer; }
+.ex-criterios input { margin-top: 5px; flex: none; }
+.ex-pregunta { min-width: 0; margin: 0 0 28px; padding: 0 0 22px; border: 0; border-bottom: 1px solid var(--border); }
+.ex-pregunta:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.ex-pregunta textarea { margin-top: 10px; }
+.ex-nota[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); }
+.ex-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+.ex-tres > div { display: flex; flex-direction: column; }
+.ex-tres strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.ex-tres small { color: var(--text-secondary); }
+.card.ex-fin { margin: 0; padding: 14px 22px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+/* Pantallas de ejemplo: feas a propósito y con colores fijos. */
+.ex-movil { width: 220px; min-height: 320px; margin: 18px auto; padding: 16px 12px; border: 6px solid #222; border-radius: 24px; font: 13px/1.35 Arial, sans-serif; overflow: hidden; }
+.ex-movil p { margin: 10px 0; }
+.ex-riego { background: repeating-linear-gradient(135deg, #1b1b1b 0 26px, #6b5a10 26px 52px); color: #0f0; text-align: center; }
+.ex-riego .fila { display: flex; justify-content: space-around; gap: 8px; margin: 10px 0; }
+.ex-riego i { color: #e22; font-style: normal; }
+.ex-riego u { flex: 1; padding: 4px; background: #fff; color: #000; text-decoration: none; }
+.ex-riego .v { font-size: 16px; }
+.ex-riego .a { font-size: 16px; color: #22f; }
+.ex-riego s { flex: 1; padding: 9px 4px; border-radius: 16px; background: #c00; color: #fff; text-decoration: none; }
+.ex-gastos { background: #fff; color: #222; }
+.ex-gastos em { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.ex-goms + .ex-truco, .ex-pasos + .ex-truco { margin-top: 16px; }
+#ex-zona .question-meta { margin-bottom: 10px; }
+#ex-sol > h3:first-child, .ex-pregunta textarea + h3 { margin-top: 24px; }
+#ex-sol h4, .ex-pregunta h4 { margin: 18px 0 8px; }
+#ex-zona label + textarea { margin-top: 8px; }
+#ex-res { margin-top: 14px; }
+#ex-res:empty { margin: 0; }

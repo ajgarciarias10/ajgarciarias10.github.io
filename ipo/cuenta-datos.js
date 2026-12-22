@@ -4,7 +4,7 @@
 window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, schedule = setTimeout, cancel = clearTimeout }) => {
   const keys = ['ipo_tests_v1', 'ipo_competencias_v1', 'ipo_conceptos_v1',
     'ipo_uja_progress_v2', 'ipo_tema_profesor_override', 'ipo_calendario_v2',
-    'ipo_cal_sync_v1', 'ipo_plan_estudio_v1', 'ipo_recordatorios_v1', 'ipo_cortas_v1', 'ipo_memoria_v1'];
+    'ipo_cal_sync_v1', 'ipo_plan_estudio_v1', 'ipo_recordatorios_v1', 'ipo_cortas_v1', 'ipo_memoria_v1', 'ipo_examen_v1'];
   const MAX_PENDING = 10, RETRY_MS = [5000, 15000, 30000, 60000];
   const STALE = 'El progreso cambió en otra pestaña. Recarga esta página para continuar con la versión más reciente.';
   const emptyCache = () => ({ revision: '', pending: [], values: {}, dirty: false });
