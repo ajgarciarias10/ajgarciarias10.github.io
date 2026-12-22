@@ -14,7 +14,7 @@ window.IPOMemoria = (() => {
   const mas = (dias, hoy) => { const d = desdeISO(hoy); d.setDate(d.getDate() + dias); return fechaISO(d); };
   const hoyISO = () => fechaISO(new Date());
   const conceptos = temas => temas.flatMap(t => ACTIVIDADES[t].conceptos.map(([termino, def, pagina, alias = []]) =>
-    ({ id: `${t}|${termino}`, tema: String(t), termino, def, pagina, alias })));
+    ({ id: `${t}|${termino}`, tema: String(t), termino, def, pagina, alias, tarjeta: TARJETAS[`${t}|${termino}`] })));
   /* Qué pasaría con cada nota (0 no la sabía, 1 dudé, 2 la sabía). */
   function siguiente(card, nota, hoy) {
     const box = card?.box ?? 0;

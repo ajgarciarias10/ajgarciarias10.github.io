@@ -18,7 +18,7 @@
   let pasos = [], hechos = 0, aciertos = 0, intentos = 0, fallados = new Map(), tecla = null;
 
   const NOMBRES = {
-    tarjetas: ['Tarjetas', 'Recuerda la definición antes de girarla.'],
+    tarjetas: ['Tarjetas', 'Responde a la pregunta antes de girarla.'],
     escribir: ['Escribir', 'Lee la definición y escribe el término.'],
     vf: ['Verdadero o falso', 'Decide y comprueba el porqué.'],
     huecos: ['Completar', 'Elige la palabra que falta.'],
@@ -144,11 +144,12 @@
 
   const PINTAR = {
     tarjetas(card, c) {
-      card.innerHTML = ficha(c) + `<h2 class="mem-termino">${esc(c.termino)}</h2><p class="muted" id="mem-pista">Explícalo con tus palabras antes de mirar.</p>` +
+      const [pregunta, respuesta, puntos] = c.tarjeta;
+      card.innerHTML = ficha(c) + `<h2 class="mem-pregunta">${esc(pregunta)}</h2><p class="muted" id="mem-pista">Respóndela con tus palabras antes de mirar.</p>` +
         '<div id="mem-reverso" aria-live="polite"></div><div class="gen-actions" id="mem-acciones"><button type="button" data-foco data-girar>Ver respuesta</button><span class="kbd-hint">Espacio: ver · 1–3: valorar</span></div>';
       const girar = () => {
         $('mem-pista').hidden = true;
-        $('mem-reverso').innerHTML = `<p class="mem-definicion">${esc(c.def)}</p>`;
+        $('mem-reverso').innerHTML = `<p class="mem-definicion">${esc(respuesta)}</p><ul class="mem-puntos">${puntos.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
         $('mem-acciones').innerHTML = ['No la sabía', 'Dudé', 'La sabía'].map((t, n) =>
           `<button type="button" class="secondary mem-nota" data-nota="${n}">${t}<small>${cuando(c, n)}</small></button>`).join('');
         $('mem-acciones').className = 'mem-notas';
@@ -163,7 +164,7 @@
       const resolver = texto => {
         const ok = M.coincide(texto, c);
         $('mem-texto').disabled = true; card.querySelector('.gen-actions').remove();
-        $('mem-reverso').innerHTML = `<p class="instant-banner ${ok ? 'is-correct' : 'is-wrong'}">${ok ? '✓ ' : '✗ Era: '}${esc(c.termino)}</p>` +
+        $('mem-reverso').innerHTML = `<p class="instant-banner ${ok ? 'is-correct' : 'is-wrong'}">${ok ? '✓ ' : '✗ Era: '}${esc(c.termino)}</p><ul class="mem-puntos">${c.tarjeta[2].map(p => `<li>${esc(p)}</li>`).join('')}</ul>` +
           '<div class="gen-actions"><button type="button" id="mem-ok">Continuar</button>' + (!ok && texto.trim() ? '<button type="button" class="ghost" id="mem-valia">Mi respuesta también valía</button>' : '') + '</div>';
         $('mem-ok').onclick = () => anotar(c, ok ? 2 : 0);
         if ($('mem-valia')) $('mem-valia').onclick = () => anotar(c, 2);

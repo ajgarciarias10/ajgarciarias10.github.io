@@ -6,12 +6,12 @@
 const ACTIVIDADES = {
   1: {
     conceptos: [
-      ['Interfaz', 'Punto de contacto, físico y cognitivo, entre la persona y el sistema.', 19],
+      ['Interfaz', 'Superficie de contacto entre dos entidades: la persona y el ordenador.', 23],
       ['Interacción', 'Intercambio de información entre la persona y el ordenador.', 19],
       ['Efectividad', 'Precisión y plenitud con que los usuarios alcanzan los objetivos.', 465, ['eficacia']],
       ['Eficiencia', 'Precisión, plenitud y rapidez usando el mínimo de recursos.', 465],
       ['Satisfacción', 'Comodidad y actitud positiva en el uso del producto. Es subjetiva.', 465],
-      ['Ergonomía', 'Disciplina que cuida las condiciones físicas: postura, controles y reflejos.', 30],
+      ['Ergonomía', 'Disciplina que cuida el entorno físico: postura, colocación de los controles, reflejos y salud.', 30],
       ['Recuperabilidad', 'Poder corregir una acción errónea, una vez reconocida.', 44],
       ['Migración de tareas', 'Transferir el control de una tarea entre el usuario y el sistema, como en el corrector ortográfico.', 40],
       ['Capacidad de sustitución', 'Poder cambiar un valor por otro equivalente, como el margen de una carta.', 40, ['sustitucion']],
@@ -29,10 +29,10 @@ const ACTIVIDADES = {
     conceptos: [
       ['Memoria icónica', 'Memoria sensorial del canal visual.', 91, ['iconica']],
       ['Memoria ecoica', 'Memoria sensorial del canal auditivo.', 91, ['ecoica']],
-      ['Memoria de trabajo', 'Capacidad limitada y pérdida rápida; es la que se usa activamente.', 109, ['memoria a corto plazo', 'mcp']],
-      ['Memoria procedimental', 'Guarda cómo se hacen las cosas: las habilidades.', 110, ['procedimental']],
-      ['Memoria episódica', 'Guarda experiencias vividas.', 110, ['episodica']],
-      ['Memoria semántica', 'Guarda conocimiento general.', 110, ['semantica']],
+      ['Memoria de trabajo', 'Símbolos activos a los que prestamos atención; se accede rápido y se pierden pronto.', 96, ['memoria a corto plazo', 'mcp']],
+      ['Memoria procedimental', 'Guarda reglas y estrategias para hacer tareas, en la forma condición-acción.', 110, ['procedimental']],
+      ['Memoria episódica', 'Guarda los eventos y experiencias de nuestra vida.', 110, ['episodica']],
+      ['Memoria semántica', 'Guarda hechos y conceptos que obtenemos de las experiencias.', 110, ['semantica']],
       ['Conos', 'Células de la retina que permiten percibir el color.', 67],
       ['Bastones', 'Células de la retina para las formas y la visión con poca luz.', 67],
       ['Affordance', 'Función de un objeto que se percibe directamente a partir de su imagen.', 79, ['affordances', 'capacidad']],
@@ -70,8 +70,8 @@ const ACTIVIDADES = {
   4: {
     conceptos: [
       ['Tarea', 'Unidad significativa de trabajo de una persona sobre una aplicación.', 175],
-      ['HTA', 'Análisis que descompone un objetivo en subtareas y planes.', 183, ['analisis jerarquico de tareas']],
-      ['Plan', 'En HTA, orden y condiciones en que se ejecutan las subtareas.', 183],
+      ['HTA', 'Árbol que descompone una tarea en subtareas, con planes.', 182, ['analisis jerarquico de tareas']],
+      ['Plan', 'En un análisis jerárquico, orden y condiciones en que se hacen las subtareas.', 182],
       ['GOMS', 'Modelo de objetivos, operadores, métodos y reglas de selección.', 184],
       ['Wireframe', 'Esquema de qué hace la pantalla, sin colores ni imágenes.', 194],
       ['Móvil primero', 'Diseñar desde los anchos estrechos y ampliar según crece la pantalla.', 202, ['mobile first']],
@@ -131,7 +131,7 @@ const ACTIVIDADES = {
       ['Lenguaje de órdenes', 'Flexible y permite macros, pero hay que recordar cada orden.', 358, ['cli', 'linea de comandos', 'linea de ordenes']],
       ['Manipulación directa', 'Objetos siempre visibles y acciones rápidas y reversibles.', 370],
       ['WIMP', 'Ventanas, iconos, menús y punteros.', 370],
-      ['Agente', 'El usuario le delega tareas y trabaja en segundo plano.', 374],
+      ['Agente', 'Programa al que se delegan tareas y que actúa por iniciativa propia en segundo plano.', 374],
       ['Computación ubicua', 'Integrar la computación en objetos cotidianos: ordenador invisible.', 388, ['ubicua']],
       ['Realidad aumentada', 'Lleva información sintética al mundo real.', 395, ['ra']],
       ['Realidad virtual', 'Introduce al usuario en un mundo simulado.', 395, ['rv']],
@@ -190,13 +190,13 @@ const ACTIVIDADES = {
   },
   10: {
     conceptos: [
-      ['Estándar de iure', 'Formal: lo emite un organismo oficial de normalización.', 549, ['de iure', 'iure']],
-      ['Estándar de facto', 'Surge del uso y de su éxito en el mercado.', 551, ['de facto', 'facto']],
-      ['Guía de estilo', 'Reglas que dan aspecto y comportamiento comunes.', 556],
+      ['Estándar de iure', 'Lo genera un comité con estatus legal, como ISO.', 549, ['de iure', 'iure']],
+      ['Estándar de facto', 'Nace de un producto de gran éxito y se acepta por su uso generalizado.', 551, ['de facto', 'facto']],
+      ['Guía de estilo', 'Principios y directrices que siguen los desarrolladores para que sus sistemas sean consistentes.', 555],
       ['Look and feel', 'Nombre que la industria da a las guías de estilo.', 556],
       ['Diálogo modal', 'Obliga a completarlo antes de continuar.', 578, ['modal']],
       ['Diálogo no modal', 'Permite seguir trabajando sin completarlo.', 578, ['no modal']],
-      ['Principio de diseño', 'Regla general y abstracta.', 522, ['principio']],
+      ['Principio de diseño', 'Idea de alto nivel, muy general, que no dice cómo conseguirla.', 522, ['principio']],
       ['Directriz', 'Recomendación concreta que se deriva de un principio.', 542, ['guia']],
       ['CUA', 'Guía de estilo de IBM y Microsoft, de 1987.', 562, ['common user access']],
       ['ISO 13407', 'Norma de procesos de diseño centrados en la persona.', 552, ['13407']],

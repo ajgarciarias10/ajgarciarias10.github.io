@@ -1083,7 +1083,6 @@ button.mem-tipo:hover:not(:disabled) { border-color: var(--brand-border); backgr
 .mem-dominio li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 200px; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
 .mem-dominio progress, .test-position progress { accent-color: var(--brand); }
 .mem-dominio progress { width: 100%; height: 6px; }
-.mem-termino { font-size: 1.7rem; margin: 22px 0 6px; }
 .mem-pregunta { font-size: 1.22rem; line-height: 1.5; margin: 14px 0 16px; }
 .mem-definicion { font-size: 1.12rem; line-height: 1.6; padding: 14px 0 4px; border-top: 1px solid var(--border); }
 .mem-en-sesion > header, .mem-en-sesion > .account-panel { display: none; }
@@ -1093,6 +1092,8 @@ button.mem-tipo:hover:not(:disabled) { border-color: var(--brand-border); backgr
 .mem-hueco { display: inline-block; width: 4.5em; border-bottom: 2px solid var(--brand); }
 #mem-card:focus { outline: none; }
 #mem-texto { width: 100%; margin-top: 6px; }
+.mem-puntos { margin: 10px 0 0; padding-left: 20px; color: var(--text-secondary); line-height: 1.55; }
+.mem-puntos li { margin: 6px 0; }
 .mem-notas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
 .mem-nota { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 8px 6px; border-radius: var(--radius-md); }
 .mem-nota small { font-weight: 400; color: var(--text-muted); }
