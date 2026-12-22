@@ -69,17 +69,26 @@ window.IPOMemoria = (() => {
   }
   const TIPOS_RAPIDOS = {
     vf: (t, [texto, verdad, porque, pagina]) => ({ texto, opciones: ['Verdadero', 'Falso'], correcta: verdad ? 0 : 1, porque, pagina }),
+    intruso: (t, [texto, opciones, porque, pagina]) => ({ texto, opciones, correcta: 0, porque, pagina }),
     huecos: (t, [texto, opciones, pagina]) => ({ texto, opciones, correcta: 0, porque: texto.replace('___', opciones[0]), pagina })
   };
+  const porRepasar = (lista, azar = Math.random) => lista.map(q => [({ 0: 0, 1: 2 })[data.rapidas[q.id]] ?? 1, azar(), q])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  /* Parejas, casos y series de un tipo, con el mismo orden de repaso que las preguntas. */
+  const actividades = (tipo, temas) => porRepasar(temas.flatMap(t => (ACTIVIDADES[t][tipo] || []).map(a => ({ ...a, tema: t, id: `${tipo}|${t}|${a.titulo}` }))));
+  /* Cuánto de la batería de un tema está acertado en su último intento. */
+  function bateria(t) {
+    const ids = [...Object.keys(TIPOS_RAPIDOS).flatMap(tipo => PREGUNTAS_RAPIDAS[t][tipo].map(p => `${tipo}|${t}|${p[0]}`)),
+      ...['relacionar', 'clasificar', 'ordenar'].flatMap(tipo => (ACTIVIDADES[t][tipo] || []).map(a => `${tipo}|${t}|${a.titulo}`))];
+    return { total: ids.length, bien: ids.filter(id => data.rapidas[id] === 1).length, mal: ids.filter(id => data.rapidas[id] === 0).length };
+  }
   /* Preguntas de un tipo: primero las falladas, luego las no vistas y al final las acertadas. */
   function rapidas(tipo, temas, azar = Math.random) {
-    const prioridad = q => ({ 0: 0, 1: 2 })[data.rapidas[q.id]] ?? 1;
-    return temas.flatMap(t => PREGUNTAS_RAPIDAS[t][tipo].map(p => ({ id: `${tipo}|${t}|${p[0]}`, tema: t, ...TIPOS_RAPIDOS[tipo](t, p) })))
-      .map(q => [prioridad(q) + azar() * 0.9, q]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    return porRepasar(temas.flatMap(t => PREGUNTAS_RAPIDAS[t][tipo].map(p => ({ id: `${tipo}|${t}|${p[0]}`, tema: t, ...TIPOS_RAPIDOS[tipo](t, p) }))), azar);
   }
   function responder(id, ok) { data.rapidas[id] = ok ? 1 : 0; save(); }
   const normalizar = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9:.,]+/g, ' ').trim().replace(/^(el|la|los|las|un|una) /, '');
   const coincide = (texto, c) => Boolean(normalizar(texto)) && [c.termino, ...c.alias].some(t => normalizar(t) === normalizar(texto));
-  return { data, aprender, leccion, guardarSesion, registrar, conceptos, siguiente, puntuar, estado, rapidas, responder, coincide, hoyISO, get storageOK() { return storageOK; } };
+  return { data, aprender, leccion, guardarSesion, registrar, conceptos, siguiente, puntuar, estado, rapidas, actividades, bateria, porRepasar, responder, coincide, hoyISO, get storageOK() { return storageOK; } };
 })();

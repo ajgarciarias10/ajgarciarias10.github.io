@@ -14,3 +14,4 @@ El dueño pidió una experiencia de estudio con menos apartados, que se guarden 
 
 - Los datos nuevos van dentro de `ipo_memoria_v1`: una clave nueva se perdería si otro dispositivo tuviera abierta la versión anterior.
 - La batería de una compañera sirvió para detectar qué faltaba. No publica las respuestas, así que cada pregunta se redactó de nuevo y se comprobó en IPO2627.pdf.
+- Ampliación pedida por el dueño: 40 preguntas nuevas de test por tema (400), al menos 40 preguntas rápidas por tema, parejas para unir, «¿Cuál sobra?», más casos y series, y un «Repaso a fondo» que empieza por lo fallado y lo no visto.

@@ -5,7 +5,7 @@ function boot(store = new Map(), guardar = true) {
   const context = vm.createContext({ Date, Math, JSON, Set, Map, Event, URLSearchParams,
     localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => { if (!guardar) throw new Error('lleno'); store.set(k, v); } } });
   context.window = context;
-  for (const f of ['curso.js', 'actividades-datos.js', 'actividades-extra.js', 'tarjetas-datos.js', 'examen-datos.js', 'memoria-logica.js', 'academia-logica.js']) vm.runInContext(load(f), context);
+  for (const f of ['curso.js', 'actividades-datos.js', 'actividades-extra.js', 'actividades-bateria.js', 'tarjetas-datos.js', 'examen-datos.js', 'memoria-logica.js', 'academia-logica.js']) vm.runInContext(load(f), context);
   return { M: context.IPOMemoria, A: context.IPOAcademia, store };
 }
 const plano = x => JSON.parse(JSON.stringify(x));

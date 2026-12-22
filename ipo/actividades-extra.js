@@ -7,7 +7,6 @@
     1: [
       ['Según Norman, las cosas son difíciles de usar porque el producto se orienta a la tecnología y no al usuario.', true, 'Es el problema que señala en «The invisible computer».', 36],
       ['La interfaz solo incluye lo que el usuario toca: teclado, ratón y pantalla.', false, 'También hay contacto cognitivo: lo que se presenta debe ser comprensible.', 26],
-      ['Una aplicación usable permite centrarse en la tarea, no en la aplicación.', true, 'Es la idea de software usable.', 37],
       ['Para reducir la carga cognitiva conviene que el usuario recuerde abreviaturas y códigos.', false, 'No debe tener que recordarlos: hay que favorecer el reconocimiento.', 47],
       ['El tiempo de respuesta es lo que tarda el usuario en contestar al sistema.', false, 'Es lo que tarda el sistema en mostrar los cambios de estado al usuario.', 45],
       ['La sociología ayuda a la IPO a reflejar las costumbres y tendencias culturales.', true, 'Por ejemplo, al analizar cómo usan las redes distintos grupos.', 31]
@@ -43,7 +42,6 @@
       ['Los prototipos permiten que el usuario participe desde las primeras fases.', true, 'Así puede evaluar el diseño antes de que exista el sistema final.', 189]
     ],
     5: [
-      ['Es mejor añadir el soporte internacional cuando el programa ya está acabado.', false, 'Puede hacerlo menos estable que si se hace durante el desarrollo.', 231],
       ['El mismo ejecutable de un programa internacionalizado funciona en todo el mundo.', true, 'Es una de sus ventajas.', 231],
       ['Un ideograma representa un sonido concreto.', false, 'Representa un significado, sin relación con la pronunciación. El sonido, las letras fonéticas.', 244],
       ['ASCII consta de 128 caracteres y fue creado para el inglés.', true, 'Por eso se queda corto con otros idiomas.', 251],
@@ -85,7 +83,6 @@
       ['Una entrevista llega a más gente que un cuestionario.', false, 'El cuestionario llega a un grupo más numeroso, aunque es menos flexible.', 493],
       ['El cuestionario postarea recoge opiniones sobre cada tarea.', true, 'El postest, después de completar todas; el pretest recoge el perfil.', 493],
       ['Una pregunta abierta puede descubrir errores no previstos.', true, 'Recoge información general y subjetiva.', 494],
-      ['La evaluación solo se hace al final, con el producto acabado.', false, 'Debe hacerse durante todo el ciclo de vida.', 515],
       ['Los sistemas usables reducen los costes de mantenimiento y apoyo.', true, 'Requieren menos entrenamiento y soporte.', 467],
       ['Son los diseñadores quienes determinan cuándo un producto es fácil de usar.', false, 'Son los usuarios.', 466],
       ['Los aceleradores ayudan al usuario experto sin estorbar al inexperto.', true, 'Es la heurística de flexibilidad y eficiencia de uso.', 477]
@@ -136,7 +133,6 @@
       ['Las discapacidades se agrupan en visuales, auditivas, de movimiento y ___.', ['cognoscitivas', 'sociales', 'culturales'], 422]
     ],
     9: [
-      ['«Poco 1 2 3 4 5 mucho» es una pregunta de tipo ___.', ['escalar', 'ordenada', 'abierta'], 495],
       ['La evaluación de menor coste es la ___.', ['heurística', 'medida de prestaciones', 'grupal'], 514]
     ],
     10: [

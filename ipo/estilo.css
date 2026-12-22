@@ -1228,3 +1228,5 @@ button.mem-ficha.es-mal { opacity: 1; border-color: var(--danger); background: v
   #por-tema th:nth-child(3), #por-tema td:nth-child(3) { display: none; }
   #por-tema th, #por-tema td { padding-left: 8px; padding-right: 8px; }
 }
+.mem-parejas .mem-ficha { hyphens: auto; }
+@media (max-width: 760px) { .mem-parejas { grid-template-columns: 1fr 1fr; } }

@@ -12,7 +12,7 @@ La barra tiene cuatro apartados: **Hoy** (`index.html`), **Temas** (`temas.html`
 
 ## Tests
 
-Los tests de los diez temas y el generador comparten el progreso (`ipo_tests_v1`). El banco contiene 552 preguntas de IPO (120 en `preguntas-extra.js`, 12 por tema); las 15 que no citan página del temario ya no salen en tests nuevos; cada test contiene como máximo 40 preguntas disponibles. Todos los temas se pueden abrir desde `temas.html` y desde el generador mixto. Las acertadas se excluyen de nuevos tests; las falladas pueden volver a aparecer hasta que se acierten. Si no hay 40 disponibles, se indica el tamaño real del test.
+Los tests de los diez temas y el generador comparten el progreso (`ipo_tests_v1`). El banco contiene 832 preguntas de IPO (400 en `preguntas-extra.js`, 40 por tema); las 15 que no citan página del temario ya no salen en tests nuevos; cada test contiene como máximo 40 preguntas disponibles. Todos los temas se pueden abrir desde `temas.html` y desde el generador mixto. Las acertadas se excluyen de nuevos tests; las falladas pueden volver a aparecer hasta que se acierten. Si no hay 40 disponibles, se indica el tamaño real del test.
 
 La sesión conserva las preguntas, el orden de las opciones, las respuestas y la posición. Cambiar de apartado o modo conserva una sesión independiente para cada filtro. El botón «Nuevo test» se habilita al terminar; los errores y los aciertos acumulados se conservan.
 
@@ -34,7 +34,7 @@ Validación del plan y del progreso: `node --test ipo/tests/*.cjs`.
 
 ## Memorizar
 
-`memorizar.html` reúne siete actividades (tarjetas, escribir, verdadero o falso, completar, relacionar, clasificar y ordenar) y un «Repaso de hoy» con repetición espaciada: cada concepto recordado vuelve a 1, 3, 7, 14 y 30 días; el olvidado vuelve el mismo día. Los conceptos nuevos entran por las lecciones. Todas las sesiones guardan su resultado en `historial`; si se deja una a medias, se puede continuar después (`sesion`). El contenido está en `actividades-datos.js`, su ampliación en `actividades-extra.js` y las dos caras de las tarjetas (pregunta, respuesta y puntos clave), en `tarjetas-datos.js`; el progreso en `ipo_memoria_v1`, que se sincroniza con la cuenta. Cada actividad cita su página del temario y una prueba impide que entre contenido ajeno.
+`memorizar.html` reúne ocho actividades (tarjetas, escribir, verdadero o falso, completar, ¿cuál sobra?, relacionar, clasificar y ordenar), un «Repaso a fondo» de 33 ejercicios que empieza por lo fallado y lo no visto (`actividades-bateria.js`) y un «Repaso de hoy» con repetición espaciada: cada concepto recordado vuelve a 1, 3, 7, 14 y 30 días; el olvidado vuelve el mismo día. Los conceptos nuevos entran por las lecciones. Todas las sesiones guardan su resultado en `historial`; si se deja una a medias, se puede continuar después (`sesion`). El contenido está en `actividades-datos.js`, su ampliación en `actividades-extra.js` y las dos caras de las tarjetas (pregunta, respuesta y puntos clave), en `tarjetas-datos.js`; el progreso en `ipo_memoria_v1`, que se sincroniza con la cuenta. Cada actividad cita su página del temario y una prueba impide que entre contenido ajeno.
 
 ## Problemas y examen
 

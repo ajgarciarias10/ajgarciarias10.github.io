@@ -5,7 +5,7 @@
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const barra = (n, etiqueta) => `<span class="progress" role="progressbar" aria-label="${esc(etiqueta)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}"><span style="width:${n}%"></span></span>`;
   const marca = (hecho, n) => `<span class="ac-marca${hecho ? ' es-hecho' : ''}" aria-hidden="true">${hecho ? '✓' : n}</span>${hecho ? '<span class="sr-only">Hecho: </span>' : ''}`;
-  const TIPOS = { hoy: 'Repaso de hoy', practica: 'Práctica', tarjetas: 'Tarjetas', escribir: 'Escribir', vf: 'Verdadero o falso', huecos: 'Completar', relacionar: 'Relacionar', clasificar: 'Clasificar', ordenar: 'Ordenar' };
+  const TIPOS = { hoy: 'Repaso de hoy', practica: 'Práctica', fondo: 'Repaso a fondo', intruso: '¿Cuál sobra?', tarjetas: 'Tarjetas', escribir: 'Escribir', vf: 'Verdadero o falso', huecos: 'Completar', relacionar: 'Relacionar', clasificar: 'Clasificar', ordenar: 'Ordenar' };
 
   function hoy() {
     const h = A.hoy(), { racha } = A.actividad(), temas = A.TEMAS.map(t => A.tema(t)), primera = !A.actividad().dias.size && !Object.keys(M.data.cards).length;
@@ -31,6 +31,7 @@
         <a ${p === t.siguiente ? 'class="button" ' : ''}href="${esc(p.href)}" aria-label="${p.hecho ? 'Repetir' : 'Empezar'}: ${esc(p.titulo)}">${p.hecho ? 'Repetir' : p.avance ? 'Continuar' : 'Empezar'}</a></li>`).join('')}</ol>
       ${t.superado ? `<p><strong>Tema superado.</strong> Los conceptos seguirán saliendo en tu repaso diario.${otro ? ` <a href="temas.html?tema=${otro}">Ir al Tema ${otro}</a>` : ''}</p>` : ''}
       <p class="muted">Conceptos afianzados (los recuerdas tras varios días): ${t.afianzados} de ${t.conceptos}.</p>
+      <p>Ejercicios de memorizar acertados: ${M.bateria(n).bien} de ${M.bateria(n).total}. <a href="memorizar.html?tema=${n}&empezar=fondo">Repasar a fondo</a></p>
       <h2>Apuntes del tema</h2><div class="ac-apuntes">${M.conceptos([n]).map(c => `<details><summary>${esc(c.termino)}</summary><p>${esc(c.tarjeta[1])}</p><ul class="mem-puntos">${c.tarjeta[2].map(p => `<li>${esc(p)}</li>`).join('')}</ul><p class="muted">Temario, p. ${esc(c.pagina)}</p></details>`).join('')}</div>`;
   }
 
