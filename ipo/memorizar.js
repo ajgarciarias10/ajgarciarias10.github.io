@@ -18,9 +18,10 @@
   let pasos = [], hechos = 0, aciertos = 0, intentos = 0, fallados = new Map(), tecla = null;
 
   const NOMBRES = {
+    simulacro: ['Simulacro V/F', '20 afirmaciones. Cada fallo quita un acierto.'],
     tarjetas: ['Tarjetas', 'Responde a la pregunta antes de girarla.'],
     escribir: ['Escribir', 'Lee la definición y escribe el término.'],
-    vf: ['Verdadero o falso', 'Decide y comprueba el porqué.'],
+    vf: ['Verdadero o falso', 'Nivel de examen, con el porqué de cada una.'],
     huecos: ['Completar', 'Elige la palabra que falta.'],
     intruso: ['¿Cuál sobra?', 'Encuentra el que no encaja.'],
     relacionar: ['Relacionar', 'Une cada elemento con su pareja.'],
@@ -37,6 +38,7 @@
     return mezclar([...base, ...resto].slice(0, 5));
   };
   const CREAR = {
+    simulacro: () => [paso('simulacro', { preguntas: M.rapidas('vf', temas()).slice(0, 20), respuestas: {} })],
     tarjetas: () => flojos(10).map(c => paso('tarjetas', c)),
     escribir: () => flojos(8).map(c => paso('escribir', c)),
     vf: () => M.rapidas('vf', temas()).slice(0, 10).map(q => paso('vf', q)),
@@ -46,7 +48,7 @@
     clasificar: () => de('clasificar').slice(0, 3).map(a => paso('clasificar', a)),
     ordenar: () => de('ordenar').slice(0, 3).map(a => paso('ordenar', a))
   };
-  CREAR.practica = () => [...CREAR.vf().slice(0, 5), ...CREAR.huecos().slice(0, 3), ...CREAR.intruso().slice(0, 1), ...CREAR.relacionar().slice(0, 1), ...CREAR.clasificar().slice(0, 1), ...CREAR.ordenar().slice(0, 1)];
+  CREAR.practica = () => [...CREAR.vf().slice(0, 9), ...CREAR.huecos().slice(0, 2), ...CREAR.intruso().slice(0, 1), ...CREAR.relacionar().slice(0, 1), ...CREAR.clasificar().slice(0, 1), ...CREAR.ordenar().slice(0, 1)];
   /* A fondo: 25 preguntas y 8 ejercicios, intercalados. Lo fallado y lo no visto van primero, así
      que repetirlo acaba recorriendo toda la batería. */
   CREAR.fondo = () => {
@@ -56,10 +58,11 @@
   };
 
   /* Una sesión a medias se guarda con referencias y se reconstruye al volver. */
-  const aRef = ({ tipo, dato }) => [tipo, Array.isArray(dato) ? dato.map(c => c.id) : dato.titulo ? [dato.tema, dato.titulo] : dato.id];
+  const aRef = ({ tipo, dato }) => [tipo, tipo === 'simulacro' ? [dato.preguntas.map(q => q.id), dato.respuestas] : Array.isArray(dato) ? dato.map(c => c.id) : dato.titulo ? [dato.tema, dato.titulo] : dato.id];
   function deRef([tipo, ref]) {
     let dato;
-    if (tipo === 'tarjetas' || tipo === 'escribir') dato = M.conceptos(TEMAS).find(c => c.id === ref);
+    if (tipo === 'simulacro') { const todas = M.rapidas('vf', TEMAS); dato = { preguntas: ref[0].map(id => todas.find(q => q.id === id)).filter(Boolean), respuestas: ref[1] }; }
+    else if (tipo === 'tarjetas' || tipo === 'escribir') dato = M.conceptos(TEMAS).find(c => c.id === ref);
     else if (['vf', 'huecos', 'intruso'].includes(tipo)) dato = M.rapidas(tipo, TEMAS).find(q => q.id === ref);
     else if (tipo === 'relacionar' && typeof ref[0] === 'string') { dato = ref.map(id => M.conceptos(TEMAS).find(c => c.id === id)); if (!dato.every(Boolean)) dato = null; }
     else dato = M.actividades(tipo, [ref[0]]).find(x => x.titulo === ref[1]);
@@ -77,7 +80,7 @@
     const conocidos = new Set(e.todas.filter(c => M.data.cards[c.id]).map(c => Number(c.tema))), azar = lista => lista.filter(p => conocidos.has(Number(p.dato.tema)));
     // Lo que ya se recuerda con cierta soltura se pide por escrito: cuesta más y fija mejor.
     const tarjetas = lista.map(c => paso((M.data.cards[c.id]?.box ?? 0) >= 2 ? 'escribir' : 'tarjetas', c));
-    return [...tarjetas, ...azar(M.rapidas('vf', temas()).map(q => paso('vf', q))).slice(0, 3), ...azar(M.rapidas('huecos', temas()).map(q => paso('huecos', q))).slice(0, 2)];
+    return [...tarjetas, ...azar(M.rapidas('vf', temas()).map(q => paso('vf', q))).slice(0, 5), ...azar(M.rapidas('huecos', temas()).map(q => paso('huecos', q))).slice(0, 2)];
   }
 
   // En plena sesión solo se ve la actividad, salvo que el guardado necesite atención.
@@ -187,7 +190,42 @@
     };
   }
 
+  /* Como en el examen: se contesta todo seguido, se puede dejar en blanco y un fallo resta un acierto. */
+  function pintarSimulacro(card, { preguntas, respuestas }) {
+    const total = preguntas.length;
+    card.innerHTML = `<h2 class="mem-pregunta">Simulacro de verdadero o falso</h2><p class="muted">Cada fallo quita un acierto. Si dudas, puedes dejarla en blanco: pulsa otra vez tu respuesta para quitarla.</p>
+      <ol class="sim-lista">${preguntas.map((q, n) => `<li><p id="sim-${n}">${esc(q.texto)}</p><div class="mem-grupos mem-vf" role="group" aria-labelledby="sim-${n}">${q.opciones.map((o, k) => `<button type="button" class="mem-ficha" data-n="${n}" data-r="${k}" aria-pressed="${respuestas[q.id] === k}">${o}</button>`).join('')}</div></li>`).join('')}</ol>
+      <p id="sim-cuenta" class="muted" role="status"></p><div class="gen-actions"><button type="button" id="sim-corregir">Corregir</button></div>`;
+    const cuenta = () => { const n = Object.keys(respuestas).length; $('sim-cuenta').textContent = `${n} de ${total} contestadas${n < total ? `, ${total - n} en blanco` : ''}.`; };
+    cuenta();
+    card.querySelector('.sim-lista').onclick = e => {
+      const b = e.target.closest('[data-r]'); if (!b || b.disabled) return;
+      const id = preguntas[b.dataset.n].id, r = Number(b.dataset.r);
+      if (respuestas[id] === r) delete respuestas[id]; else respuestas[id] = r;
+      b.parentElement.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', respuestas[id] === Number(x.dataset.r)));
+      guardarSesion(); cuenta();
+    };
+    $('sim-corregir').onclick = () => {
+      let bien = 0, mal = 0;
+      card.querySelectorAll('.sim-lista li').forEach((li, n) => {
+        const q = preguntas[n], r = respuestas[q.id], ok = r === q.correcta;
+        contar(ok);
+        if (r !== undefined) { M.responder(q.id, ok); if (ok) bien++; else mal++; }
+        if (!ok) fallados.set(q.id, { termino: `${q.texto} ${q.opciones[q.correcta]}`, def: q.porque });
+        li.querySelectorAll('[data-r]').forEach(b => { b.disabled = true; if (Number(b.dataset.r) === q.correcta) b.classList.add('es-ok'); else if (Number(b.dataset.r) === r) b.classList.add('es-mal'); });
+        li.insertAdjacentHTML('beforeend', `<p class="sim-porque"><strong>${ok ? '✓' : r === undefined ? 'En blanco.' : '✗'}</strong> ${esc(q.porque)} <span class="muted">(p. ${q.pagina})</span></p>`);
+      });
+      const nota = (Math.max(0, bien - mal) / total * 10).toLocaleString('es', { maximumFractionDigits: 1 });
+      card.querySelector('.mem-pregunta').textContent = `Nota: ${nota} sobre 10`;
+      card.querySelector('.mem-pregunta + p').textContent = `${bien} bien, ${mal} mal y ${total - bien - mal} en blanco. ${bien} − ${mal} = ${bien - mal} de ${total}.`;
+      $('sim-cuenta').remove(); $('sim-corregir').parentElement.remove();
+      continuar(card);
+      card.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+  }
+
   const PINTAR = {
+    simulacro: pintarSimulacro,
     tarjetas(card, c) {
       const [pregunta, respuesta, puntos] = c.tarjeta;
       card.innerHTML = ficha(c) + `<h2 class="mem-pregunta">${esc(pregunta)}</h2><p class="muted" id="mem-pista">Respóndela con tus palabras antes de mirar.</p>` +

@@ -6,7 +6,7 @@ const path = require('node:path');
 const load = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 function boot(store = new Map()) {
   const context = vm.createContext({ window: {}, localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
-  for (const f of ['curso.js', 'actividades-datos.js', 'actividades-extra.js', 'actividades-bateria.js', 'tarjetas-datos.js', 'memoria-logica.js']) vm.runInContext(load(f), context);
+  for (const f of ['curso.js', 'actividades-datos.js', 'actividades-extra.js', 'actividades-bateria.js', 'actividades-examen.js', 'tarjetas-datos.js', 'memoria-logica.js']) vm.runInContext(load(f), context);
   return { T: vm.runInContext('TARJETAS', context), M: context.window.IPOMemoria, D: vm.runInContext('ACTIVIDADES', context), store };
 }
 const ID = '1|Efectividad', HOY = '2026-10-01';
@@ -49,7 +49,7 @@ test('quick questions are well formed and failed ones come first next time', () 
     for (const q of qs) { assert.ok(q.opciones[q.correcta] && q.porque, q.id); assert.equal(new Set(q.opciones).size, q.opciones.length); }
   }
   assert.ok(M.rapidas('huecos', temas).every(q => q.texto.split('___').length === 2));
-  for (const t of temas) { const vf = M.rapidas('vf', [t]), v = vf.filter(q => q.correcta === 0).length / vf.length; assert.ok(v >= 0.25 && v <= 0.75, `tema ${t}: ${v}`); }
+  for (const t of temas) { const vf = M.rapidas('vf', [t]), v = vf.filter(q => q.correcta === 0).length / vf.length; assert.ok(v >= 0.4 && v <= 0.6, `tema ${t}: ${v}`); }
   const [a, b] = M.rapidas('vf', [1]); M.responder(a.id, true); M.responder(b.id, false);
   const orden = boot(store).M.rapidas('vf', [1]); assert.equal(orden[0].id, b.id); assert.equal(orden.at(-1).id, a.id);
 });
@@ -62,7 +62,7 @@ test('every activity cites a page of the syllabus and leaves out what it does no
     const [min, max] = RANGO[i.tema]; if (OTRO_TEMA.includes(i.id) || /efectividad/.test(i.texto)) continue;
     assert.ok(i.pagina >= min && i.pagina <= max, `${i.id} p. ${i.pagina}`);
   }
-  assert.doesNotMatch((load('actividades-datos.js') + load('actividades-extra.js') + load('actividades-bateria.js') + load('tarjetas-datos.js')).replace(/\/\*[\s\S]*?\*\//g, ''), /Fitts|Hick|Gestalt|UAN|Petri|\bSUS\b|severidad/);
+  assert.doesNotMatch((load('actividades-datos.js') + load('actividades-extra.js') + load('actividades-bateria.js') + load('actividades-examen.js') + load('lecciones-datos.js') + load('tarjetas-datos.js')).replace(/\/\*[\s\S]*?\*\//g, ''), /Fitts|Hick|Gestalt|UAN|Petri|\bSUS\b|severidad/);
 });
 test('every card asks something concrete and answers it with a full sentence and key points', () => {
   const { M, D, T } = boot(), lista = M.conceptos(Object.keys(D));
@@ -91,4 +91,18 @@ test('failed exercises come first, unseen ones next, and the battery counts the 
   const otra = boot(store).M, orden = otra.actividades('relacionar', [4]);
   assert.equal(orden[0].id, lista[1].id); assert.equal(orden.at(-1).id, lista[0].id);
   assert.deepEqual({ ...otra.bateria(4) }, { total, bien: 1, mal: 1 });
+});
+
+test('lessons cover every page of the topic in order and each section ends with exam-level statements', () => {
+  const { M } = boot(), context = vm.createContext({}); vm.runInContext(load('lecciones-datos.js'), context);
+  const L = vm.runInContext('LECCIONES', context), FIN = [48, 115, 166, 222, 284, 349, 406, 456, 515, 602];
+  for (let t = 1; t <= 10; t++) {
+    let pagina = t === 1 ? 16 : FIN[t - 2] + 1; const vf = M.rapidas('vf', [t]); assert.ok(vf.length >= 40, t);
+    for (const a of L[t]) {
+      assert.equal(a.paginas[0], pagina, a.titulo); pagina = a.paginas[1] + 1;
+      assert.ok(a.puntos.length >= 3 && a.trampas.length, a.titulo);
+      assert.ok(vf.some(q => q.pagina >= a.paginas[0] && q.pagina <= a.paginas[1]), a.titulo);
+    }
+    assert.equal(pagina - 1, FIN[t - 1], t);
+  }
 });

@@ -6,7 +6,7 @@ La barra tiene cuatro apartados: **Hoy** (`index.html`), **Temas** (`temas.html`
 
 - **Hoy** propone hasta tres tareas: repasar los conceptos que tocan, avanzar un paso y corregir fallos si hay cinco o más. La racha cuenta días seguidos con actividad.
 - **Cada tema** (`temas.html?tema=N`) tiene pasos: lección, práctica (70 % o más), test (30 preguntas distintas acertadas), cortas (4, al menos a medias) y, en los temas 4, 6 y 9, dos problemas con un 5. Debajo están los apuntes.
-- **Lección** (`leccion.html?tema=N`): explica tres conceptos y los comprueba. Los acertados se repasan al día siguiente; los fallados, el mismo día.
+- **Lección** (`leccion.html?tema=N`): explica el tema por apartados, con lo que suele confundirse; en cada uno comprueba sus conceptos y hace V/F de nivel de examen. Los acertados se repasan al día siguiente; los fallados, el mismo día.
 
 `academia-logica.js` calcula todo esto leyendo lo que ya guardan las demás páginas; no tiene datos propios, así que el progreso anterior cuenta. `academia.js` pinta Hoy, Temas y Progreso.
 
@@ -34,7 +34,7 @@ Validación del plan y del progreso: `node --test ipo/tests/*.cjs`.
 
 ## Memorizar
 
-`memorizar.html` reúne ocho actividades (tarjetas, escribir, verdadero o falso, completar, ¿cuál sobra?, relacionar, clasificar y ordenar), un «Repaso a fondo» de 33 ejercicios que empieza por lo fallado y lo no visto (`actividades-bateria.js`) y un «Repaso de hoy» con repetición espaciada: cada concepto recordado vuelve a 1, 3, 7, 14 y 30 días; el olvidado vuelve el mismo día. Los conceptos nuevos entran por las lecciones. Todas las sesiones guardan su resultado en `historial`; si se deja una a medias, se puede continuar después (`sesion`). El contenido está en `actividades-datos.js`, su ampliación en `actividades-extra.js` y las dos caras de las tarjetas (pregunta, respuesta y puntos clave), en `tarjetas-datos.js`; el progreso en `ipo_memoria_v1`, que se sincroniza con la cuenta. Cada actividad cita su página del temario y una prueba impide que entre contenido ajeno.
+`memorizar.html` reúne nueve actividades (simulacro de 20 V/F con penalización, tarjetas, escribir, verdadero o falso, completar, ¿cuál sobra?, relacionar, clasificar y ordenar), un «Repaso a fondo» de 33 ejercicios que empieza por lo fallado y lo no visto (`actividades-bateria.js`) y un «Repaso de hoy» con repetición espaciada: cada concepto recordado vuelve a 1, 3, 7, 14 y 30 días; el olvidado vuelve el mismo día. Los conceptos nuevos entran por las lecciones. Todas las sesiones guardan su resultado en `historial`; si se deja una a medias, se puede continuar después (`sesion`). El contenido está en `actividades-datos.js`, su ampliación en `actividades-extra.js` y las dos caras de las tarjetas (pregunta, respuesta y puntos clave), en `tarjetas-datos.js`; el progreso en `ipo_memoria_v1`, que se sincroniza con la cuenta. Cada actividad cita su página del temario y una prueba impide que entre contenido ajeno.
 
 ## Problemas y examen
 
@@ -64,3 +64,5 @@ Los tests de tema y el generador mixto incluyen por defecto también las pregunt
 `cortas.html` ofrece 81 preguntas cortas (7–9 por tema, `preguntas-cortas.js`): se responde por escrito, se compara con la respuesta modelo y las ideas clave detectadas, y la persona se puntúa (sabida, a medias, no sabida). Las rondas (5, 10, 20 o todas) se repiten sin límite, con opción de repasar solo las falladas. El progreso se guarda en `ipo_cortas_v1` y se sincroniza con la cuenta.
 
 Validación: `node --test tests/*.cjs`.
+
+Las lecciones (`lecciones-datos.js`) recorren cada tema por apartados; los verdadero o falso (`actividades-examen.js`, 42 por tema) imitan el nivel del examen: frases casi literales con una sola pieza cambiada.

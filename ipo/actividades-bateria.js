@@ -1,33 +1,11 @@
 'use strict';
-/* Batería para repasar a fondo: al menos 40 preguntas rápidas por tema, parejas para unir, casos para
+/* Batería para repasar a fondo: frases para completar, parejas para unir, casos para
    clasificar, series para ordenar y «¿Cuál sobra?». Frases propias comprobadas en IPO2627.pdf.
-   vf: [frase, ¿verdadera?, motivo, página] · huecos: [frase, [correcta, otra, otra], página]
+   huecos: [frase, [correcta, otra, otra], página]
    intruso: [pregunta, [el que sobra, otro, otro, otro], motivo, página] */
 (() => {
   const BATERIA = {
     1: {
-      vf: [
-        ['La IPO se ocupa del diseño, la implementación y la evaluación de sistemas interactivos.', true, 'Y del estudio de los fenómenos relacionados con ellos.', 19],
-        ['Usuario es quien programa el sistema.', false, 'Es la persona que interactúa con un sistema informático.', 19],
-        ['La interacción es cualquier intercambio de información entre la persona y el ordenador.', true, 'Definición de Baecker y Buxton (1987).', 19],
-        ['Los usuarios deben cambiar su manera de ser para adaptarse al sistema.', false, 'Es el sistema el que se diseña para satisfacer sus requisitos.', 20],
-        ['La seguridad es uno de los objetivos de la IPO.', true, 'Junto a utilidad, efectividad, eficiencia y usabilidad.', 20],
-        ['Los factores organizativos y sociales quedan fuera de la IPO.', false, 'Hay que comprender los psicológicos, ergonómicos, organizativos y sociales.', 20],
-        ['Más del 70 % del esfuerzo de desarrollo de las aplicaciones interactivas se dedica a la interfaz.', true, 'Dato de Gartner Group.', 21],
-        ['Solo hay interfaces en la informática.', false, 'En la vida cotidiana hay muchos ejemplos.', 23],
-        ['La ergonomía se ocupa de la postura, la temperatura y el tiempo ante el ordenador.', true, 'Son aspectos de salud.', 30],
-        ['La ergonomía recomienda juntar los controles todo lo posible.', false, 'Recomienda una colocación espaciada.', 30],
-        ['El diseño persigue objetos útiles y visualmente agradables.', true, 'Es muy importante para conseguir programas usables.', 32],
-        ['La usabilidad se mide igual en cualquier contexto y para cualquier usuario.', false, 'Depende de determinados usuarios, objetivos y contexto de uso.', 34],
-        ['Una etiqueta que parece un botón es un problema de diseño.', true, 'El usuario intentará pulsarla.', 35],
-        ['La ayuda a los usuarios intermedios no influye en la facilidad de aprendizaje.', false, 'Deben recibir ayuda para llegar a su nivel máximo.', 39],
-        ['Un sistema es familiar si se apoya en lo que el usuario ya conoce.', true, 'Del mundo real o de otros sistemas.', 39],
-        ['Los atajos de teclado para tareas frecuentes dan control al usuario.', true, 'Es uno de los consejos de flexibilidad.', 41],
-        ['Para ser consistente, conviene cambiar las funciones conocidas en vez de añadir otras.', false, 'Es mejor añadir al conjunto existente que cambiar lo conocido.', 42],
-        ['La robustez depende de que el usuario sea experto.', false, 'Debe cumplirse sea cual sea su experiencia.', 43],
-        ['El sistema debe permitir las tareas en la forma en que el usuario quiere hacerlas.', true, 'Es la adecuación de las tareas.', 46],
-        ['La IPO es interdisciplinar.', true, 'Es una de las conclusiones del tema.', 48]
-      ],
       huecos: [
         ['Una interfaz es la superficie de ___ entre dos entidades.', ['contacto', 'control', 'cálculo'], 23],
         ['La disciplina que estudia costumbres y tradiciones es la ___.', ['sociología', 'psicología', 'ergonomía'], 31],
@@ -56,20 +34,6 @@
         { titulo: 'Principios de usabilidad, en el orden del temario (p. 38)', pasos: ['Facilidad de aprendizaje', 'Flexibilidad', 'Consistencia', 'Robustez', 'Recuperabilidad'] }]
     },
     2: {
-      vf: [
-        ['Los modelos mentales son a menudo parciales e inestables.', true, 'La persona no conoce el sistema por completo y sus ideas cambian.', 54],
-        ['Un modelo mental puede basarse en la superstición.', true, 'Son a menudo acientíficos.', 54],
-        ['Los errores aparecen cuando el sistema funciona de forma distinta al modelo mental.', true, 'Por ejemplo, un carrito que lleva directamente al pago.', 55],
-        ['La vista y el tacto son los sentidos con mayor incidencia en la IPO.', false, 'Son la vista y el oído; en menor grado, el tacto y el olfato.', 66],
-        ['El ojo es más sensible a los azules que a los verdes.', false, 'Es más sensible a verdes y amarillos, y menos a los azules.', 68],
-        ['La mayoría de los conos son sensibles al rojo.', true, 'Rojo 64 %, verde 32 % y azul 2 %.', 67],
-        ['El oído humano distingue sonidos entre 20 Hz y 15 KHz.', true, 'Es el rango que da el temario.', 81],
-        ['La memoria sensorial guarda la información durante minutos.', false, 'La guarda milésimas de segundo.', 90],
-        ['La memoria de trabajo puede mejorarse con entrenamiento.', true, 'Y su capacidad varía según la persona.', 97],
-        ['El acceso a la memoria a largo plazo es más rápido que a la de trabajo.', false, 'Es más lento: 0,1 s frente a 70 ms.', 109],
-        ['Es más fácil recordar elementos parecidos entre sí.', false, 'Los elementos similares son más difíciles de recordar.', 103],
-        ['Las frases concretas se recuerdan mejor que las abstractas.', true, 'Es una de las técnicas de memorización.', 112]
-      ],
       huecos: [
         ['La memoria sensorial del canal visual se llama ___.', ['icónica', 'ecoica', 'episódica'], 91],
         ['«Ayer me crucé con un extraño» es un recuerdo de la memoria ___.', ['episódica', 'semántica', 'procedimental'], 110],
@@ -96,25 +60,6 @@
         { titulo: 'Luminosidad de los colores, de más a menos (p. 71)', pasos: ['Blanco', 'Amarillo', 'Cian', 'Verde', 'Magenta', 'Rojo', 'Azul'] }]
     },
     3: {
-      vf: [
-        ['Las metáforas solo aparecen en la poesía.', false, 'Son parte del lenguaje y salen en las conversaciones cotidianas.', 121],
-        ['Las metáforas comunican conceptos abstractos de forma familiar.', true, 'Por eso son accesibles.', 119],
-        ['Ante una herramienta nueva tendemos a compararla con algo conocido.', true, 'Es el punto de partida de las metáforas verbales.', 122],
-        ['La tecla de retorno hace exactamente lo mismo en el ordenador y en la máquina de escribir.', false, 'En la máquina mueve el carro; en el ordenador, el puntero.', 124],
-        ['Las diferencias entre el objeto real y el virtual impiden construir un modelo mental.', false, 'Una vez asimiladas, el usuario construye uno nuevo.', 124],
-        ['Una metáfora visual puede ser desde una imagen pequeña hasta una pantalla completa.', true, 'Su tamaño varía.', 126],
-        ['La intuición es un razonamiento largo.', false, 'Es una cognición inmediata, sin inferencia ni razonamiento.', 129],
-        ['Todas las metáforas de un sistema deben integrarse en la metáfora global.', true, 'La global les da el marco.', 131],
-        ['Las carpetas virtuales pesan y hacen ruido, como las de papel.', false, 'Esas propiedades físicas están ausentes.', 137],
-        ['En el ordenador, un documento puede estar en dos carpetas a la vez.', true, 'Es una propiedad «mágica».', 137],
-        ['El escritorio no se puede combinar con otras metáforas.', false, 'Se combina con menús, ventanas, el rollo o cortar y pegar.', 138],
-        ['Las metáforas visuales deben diseñarse con una metodología.', true, 'Son cruciales en un sistema interactivo.', 141],
-        ['Para generar una metáfora conviene examinar cómo se hace la tarea de forma tradicional.', true, 'Se observan oficinas, fábricas o escuelas y sus herramientas.', 144],
-        ['Cualquier comparación sirve para una metáfora.', false, 'No todas valen: un final de proceso no debería ser un funeral.', 146],
-        ['El portapapeles es una metáfora pobre.', true, 'Solo guarda una cosa y no tiene historial.', 161],
-        ['La papelera permite recuperar lo que se depositó en ella.', true, 'Permite reciclar los objetos.', 158],
-        ['La relación entre las tijeras y el portapapeles se entiende sin aprenderla.', false, 'Ese enlace tiene que aprenderse.', 159]
-      ],
       huecos: [
         ['Las personas entienden las metáforas por ___.', ['intuición', 'repetición', 'deducción'], 129],
         ['La barra de desplazamiento es la metáfora de un ___.', ['rollo', 'ascensor', 'telón'], 138],
@@ -142,22 +87,6 @@
       ordenar: [{ titulo: 'Elementos de la biblioteca de imágenes, del mayor al menor (p. 153)', pasos: ['Estantería', 'Álbum', 'Hoja', 'Foto'] }]
     },
     4: {
-      vf: [
-        ['La interfaz determina en gran medida la impresión que da una aplicación.', true, 'El usuario se fija en cómo usarla.', 170],
-        ['La interfaz se debe plantear cuando el código está casi terminado.', false, 'Hay que tener una idea clara desde el principio.', 172],
-        ['En los sistemas interactivos no sirven las técnicas de Ingeniería del Software.', false, 'Se aplican modificando algunos aspectos.', 173],
-        ['El análisis de tareas permite predecir el rendimiento humano.', true, 'Y detectar problemas de uso.', 175],
-        ['Descomponer tareas es dividirlas en otras más simples.', true, 'Es uno de los tres métodos.', 181],
-        ['El análisis de relaciones entre entidades está orientado a objetos.', true, 'Se centra en actores, objetos, relaciones y acciones.', 181],
-        ['En GOMS, los objetivos describen lo que el usuario pretende conseguir.', true, 'Los operadores son las acciones básicas.', 185],
-        ['En GOMS solo hay un método para cada objetivo.', false, 'Existen alternativas: cerrar con el teclado o con el ratón.', 185],
-        ['Un sketch se hace a tamaño real y con los colores definitivos.', false, 'Son los primeros trazos en papel.', 191],
-        ['Al hacer un sketch hay que evitar equivocarse.', false, 'Lo mejor es experimentar sin miedo.', 193],
-        ['Un wireframe se centra en qué hace la pantalla, no en cómo se ve.', true, 'Asigna espacio y prioriza contenidos.', 194],
-        ['Un mockup suele ser navegable.', false, 'Generalmente es estático; el navegable es el prototipo.', 206],
-        ['En la creación de un prototipo intervienen diseño, cliente y desarrollo.', true, 'Los tres equipos participan.', 217],
-        ['Un prototipo es imprescindible en cualquier proyecto.', false, 'Puede obviarse en una web sencilla o un blog.', 216]
-      ],
       huecos: [
         ['Un sketch se hace con lápiz y ___.', ['papel', 'ratón', 'código'], 193],
         ['«Móvil primero» sigue el orden móvil, ___ y escritorio.', ['tableta', 'reloj', 'televisor'], 202],
@@ -185,20 +114,6 @@
       ordenar: []
     },
     5: {
-      vf: [
-        ['Un producto internacionalizado está preparado para usarse fuera del país donde se creó.', true, 'Es la definición de la introducción.', 226],
-        ['Localizar consiste en adaptar el software a una región o lengua concreta.', true, 'Se añaden componentes y se traduce el texto.', 230],
-        ['«Tan pronto como sea posible» significa lo mismo en todas las culturas.', false, 'En Estados Unidos es «inmediatamente»; en Latinoamérica puede ser este mes.', 235],
-        ['En la cultura occidental el blanco se asocia al luto.', false, 'Se asocia al matrimonio y al nacimiento; el luto es negro.', 238],
-        ['Los colores del semáforo se pueden dar por universales.', false, 'Ni siquiera esos se pueden asumir de forma generalizada.', 238],
-        ['Existen calendarios distintos del gregoriano.', true, 'Budista, islámico, chino o hebreo.', 239],
-        ['La ordenación alfabética funciona igual en todos los idiomas.', false, 'Es un tema complejo; la «ch» y la «ll» son un ejemplo ya superado.', 241],
-        ['La escritura cirílica se usa en ruso, búlgaro y serbio.', true, 'Y en lenguas de Asia central.', 246],
-        ['ASCII sirve para cualquier idioma.', false, 'Con 128 posiciones se queda corto.', 251],
-        ['Los caracteres de 0 a 31 de ASCII son letras mayúsculas.', false, 'Son especiales, normalmente de control.', 251],
-        ['Unicode mezcla sin problema caracteres alfabéticos, ideográficos y símbolos.', true, 'Los trata a todos de la misma manera.', 257],
-        ['La versión inglesa puede llenar la barra de estado.', false, 'Solo debe ocupar el 50 %, porque la traducción crece.', 276]
-      ],
       huecos: [
         ['Localización se abrevia ___.', ['L10n', 'i18n', 'U16'], 230],
         ['En Oriente, el rojo se asocia al ___.', ['matrimonio', 'luto', 'peligro'], 238],
@@ -228,19 +143,6 @@
         { titulo: 'Caracteres chinos, de menos a más (p. 247)', pasos: ['Mínimo para conversar', 'Conjunto estándar', 'Conjunto extendido'] }]
     },
     6: {
-      vf: [
-        ['Los controles deben tener un aspecto acorde con su función.', true, 'Y funcionar de acuerdo con su aspecto.', 289],
-        ['Una secuencia de puntos puede dar ritmo y dirección a la imagen.', true, 'Y ayuda a dirigir la visión.', 292],
-        ['La línea solo sirve para separar espacios.', false, 'También crea texturas, profundidad y movimiento.', 293],
-        ['Las formas básicas son el cuadrado, el triángulo y el círculo.', true, 'Sirven para definir y organizar el espacio.', 294],
-        ['El sistema sustractivo combina pigmentos y se usa en el papel.', true, 'Cian, magenta y amarillo.', 296],
-        ['La percepción del color es igual para todas las personas.', false, 'Es subjetiva y depende de factores culturales.', 297],
-        ['La zona izquierda de una composición admite más peso sin desequilibrarse.', true, 'Es más estable.', 303],
-        ['Existe una correspondencia exacta entre los modelos perceptuales y los de presentación.', false, 'No hay un mapeo uno a uno; para traducir está CIE.', 307],
-        ['Conviene cambiar el significado de un color de una pantalla a otra.', false, 'Hay que mantenerlo: es consistencia.', 310],
-        ['Un icono debe incluir todos los detalles del objeto.', false, 'Solo los imprescindibles.', 330],
-        ['Un buen diseño es solo cuestión de buen gusto.', false, 'Se basa en conocimientos sobre la percepción humana.', 349]
-      ],
       huecos: [
         ['Un mensaje de error se muestra en color ___.', ['rojo', 'amarillo', 'verde'], 313],
         ['La cantidad de luz que refleja un color es su ___.', ['luminosidad', 'saturación', 'tonalidad'], 296],
@@ -268,23 +170,6 @@
         { titulo: 'Secuencia espectral de Marcus (p. 317)', pasos: ['Rojo', 'Anaranjado', 'Amarillo', 'Verde', 'Azul', 'Añil', 'Violeta'] }]
     },
     7: {
-      vf: [
-        ['Una interacción multimodal usa varios canales a la vez.', true, 'Por ejemplo, voz y gestos.', 354],
-        ['La línea de órdenes ya no se usa.', false, 'Fue el primer estilo generalizado y sigue en uso.', 357],
-        ['Los menús suelen organizarse de forma jerárquica.', true, 'Y hay guías de estilo para diseñarlos.', 359],
-        ['Los menús desplegables evitan que el menú ocupe demasiado espacio.', true, 'Es la solución que da el temario.', 360],
-        ['El reconocimiento de voz continua exige pausas entre palabras.', false, 'Las pausas son para las palabras aisladas.', 361],
-        ['La síntesis por concatenación usa grabaciones de voz.', true, 'Su problema es la entonación.', 362],
-        ['El sonido debe guardar relación con lo que representa.', true, 'Es útil cuando los ojos están ocupados.', 367],
-        ['Con el lenguaje natural nunca hacen falta aclaraciones.', false, 'Pueden ser necesarios diálogos de aclaración.', 369],
-        ['Toda tarea se puede describir con objetos concretos en la manipulación directa.', false, 'Es uno de sus problemas: no todas se pueden.', 371],
-        ['En la interacción asistida el usuario dirige cada paso.', false, 'Coopera con el agente, que reduce su esfuerzo.', 373],
-        ['Un agente insiste en su solución aunque el usuario elija otra.', false, 'No insiste: se adapta al usuario.', 375],
-        ['La realidad virtual exige indicaciones sensoriales en tres dimensiones.', true, 'Junto a sensación de presencia e interacción natural.', 384],
-        ['La computación ubicua necesita ordenadores baratos y de bajo consumo.', true, 'Y una red que lo unifique todo.', 392],
-        ['La realidad aumentada lleva la información al mundo real.', true, 'La virtual mete al usuario en el ordenador.', 395],
-        ['En el futuro solo quedará un estilo de interacción.', false, 'Coexistirán prácticamente todos.', 406]
-      ],
       huecos: [
         ['El estilo que consiste en escribir «ls -la» es la línea de ___.', ['órdenes', 'menús', 'agentes'], 357],
         ['La síntesis de voz por reglas utiliza ___.', ['fonemas', 'grabaciones', 'iconos'], 362],
@@ -311,25 +196,6 @@
       ordenar: [{ titulo: 'Estilos de interacción, en el orden del temario', pasos: ['Línea de órdenes', 'Menús y navegación', 'Interacción mediante la voz', 'Manipulación directa', 'Interacción asistida'] }]
     },
     8: {
-      vf: [
-        ['La usabilidad universal busca que nadie quede limitado por sus diferencias.', true, 'Cualquier persona debería poder usar la interfaz sin problemas.', 410],
-        ['Conviene diseñar pensando solo en un grupo de población concreto.', false, 'Impone barreras innecesarias.', 410],
-        ['La edad está relacionada con las limitaciones funcionales.', true, 'Es una razón del mayor interés por la accesibilidad.', 411],
-        ['La mayoría de los desarrolladores cree que sus productos ya son universales.', true, 'Y por eso no se esfuerza más.', 416],
-        ['Las diferencias individuales en un grupo de 30 personas son mínimas.', false, 'Pueden llegar a un factor de 1:20.', 416],
-        ['Ninguna ley obliga a que los productos públicos sean accesibles.', false, 'Muchos gobiernos han fijado requisitos.', 417],
-        ['El diseño universal exige adaptar el producto a cada persona.', false, 'Debe servir sin adaptación ni diseño especializado.', 418],
-        ['El uso equitativo incluye que el precio sea razonable.', true, 'Para personas con diferentes habilidades.', 419],
-        ['Un producto solo es universal si resulta comercialmente practicable.', true, 'Forma parte de la definición.', 418],
-        ['El color puede ser la única señal de una conducta importante.', false, 'Nunca debe codificarse solo con color.', 426],
-        ['A una persona con visión reducida se le deben quitar todos los elementos gráficos.', false, 'Debe poder usarlos hasta donde le sea posible.', 432],
-        ['El ratón es el mejor dispositivo para una persona ciega.', false, 'Le es más útil el teclado.', 437],
-        ['Algunas personas controlan el ordenador con la voz, la cabeza o la boca.', true, 'Son sistemas alternativos de entrada.', 440],
-        ['El envejecimiento aumenta el interés por las discapacidades cognoscitivas.', true, 'También el aumento de las enfermedades degenerativas.', 442],
-        ['Una web accesible también ayuda con poco ancho de banda o con reflejos en la pantalla.', true, 'Beneficia en muchas situaciones.', 448],
-        ['La WAI pertenece a Microsoft.', false, 'La alberga el W3C.', 449],
-        ['Las herramientas de reparación ayudan a quien diseña.', true, 'Los filtros y transformadores ayudan a los usuarios.', 453]
-      ],
       huecos: [
         ['«El poder de la Web está en su ___».', ['universalidad', 'velocidad', 'belleza'], 447],
         ['La guía para el contenido web se llama ___.', ['WCAG', 'ATAG', 'UAAG'], 450],
@@ -357,24 +223,6 @@
         { titulo: 'Contenido de WCAG 2.1, de lo general a lo concreto (p. 451)', pasos: ['Principios', 'Directrices', 'Criterios de éxito', 'Técnicas y ejemplos'] }]
     },
     9: {
-      vf: [
-        ['En el diseño centrado en el usuario, este puede formar parte del equipo.', true, 'Se le implica tanto como sea posible.', 460],
-        ['Un sistema interactivo debe permitir alcanzar una meta en un dominio de aplicación.', true, 'Es su objetivo.', 461],
-        ['La satisfacción es un factor objetivo.', false, 'Es subjetivo: comodidad y actitud positiva.', 465],
-        ['La usabilidad deja de importar cuando el producto sale al mercado.', false, 'Hay que seguir preguntando a los usuarios.', 469],
-        ['La inspección la pueden hacer usuarios finales que conocen el dominio.', true, 'También especialistas y consultores.', 474],
-        ['El recorrido cognitivo es idóneo en la etapa de diseño.', true, 'Suele hacerse con un prototipo.', 479],
-        ['Una inspección de estándares solo revisa una parte de la interfaz.', false, 'Comprueba todos los puntos, de forma minuciosa.', 482],
-        ['En un grupo de discusión no hace falta moderador.', false, 'Lo modera un ingeniero de factores humanos.', 489],
-        ['Las entrevistas suelen ir de arriba a abajo.', true, 'De lo general a lo concreto.', 491],
-        ['La entrevista se improvisa por completo.', false, 'Se prepara con un conjunto de preguntas básicas.', 492],
-        ['El logging recoge datos de muchos usuarios de forma automática.', true, 'Por ejemplo, la frecuencia de los mensajes de error.', 499],
-        ['En la medida de prestaciones los participantes hacen tareas reales.', true, 'Y representan a usuarios reales.', 502],
-        ['«¿Comprará el producto?» es una medida de rendimiento.', false, 'Es subjetiva: predice el comportamiento.', 505],
-        ['El método del conductor se usa con usuarios inexpertos.', true, 'Descubre qué información necesitan.', 509],
-        ['La evaluación heurística tiene un coste alto.', false, 'Es la de coste bajo.', 514],
-        ['La evaluación puede hacerse en el laboratorio o en el puesto de trabajo.', true, 'Conviene la participación activa del usuario.', 515]
-      ],
       huecos: [
         ['Analizar la interfaz con principios reconocidos es la evaluación ___.', ['heurística', 'retrospectiva', 'constructiva'], 475],
         ['El cuestionario que recoge el perfil del participante es el ___.', ['pretest', 'postarea', 'postest'], 493],
@@ -405,22 +253,6 @@
         { titulo: 'Primeras cinco heurísticas de Nielsen (p. 476)', pasos: ['Estado visible', 'Lenguaje de los usuarios', 'Control y libertad', 'Consistencia y estándares', 'Prevención de errores'] }]
     },
     10: {
-      vf: [
-        ['Los diseñadores son expertos en las habilidades psicológicas de los usuarios.', false, 'No lo son; por eso necesitan principios consensuados.', 519],
-        ['Un principio indica el método exacto para lograr su objetivo.', false, 'Es abstracto y no especifica métodos.', 522],
-        ['Simpson aconseja dejar el control a los usuarios.', true, 'Y no cargar la memoria de trabajo.', 523],
-        ['Preece incluye reducir la carga cognitiva.', true, 'También estudiar a los usuarios y mantener la consistencia.', 524],
-        ['La consistencia interna se refiere a otras aplicaciones del sistema.', false, 'Eso es la externa; la interna es dentro de la aplicación.', 528],
-        ['El principio de evidencia de IBM pide objetos y controles visibles.', true, 'E intuitivos.', 534],
-        ['Una directriz es más específica que un principio.', true, 'Y requiere menos experiencia para interpretarla.', 542],
-        ['Los estándares facilitan una terminología común.', true, 'También el mantenimiento, la identidad y la formación.', 547],
-        ['Un estándar de iure se aprueba en pocos días.', false, 'El proceso es complejo y puede durar años.', 549],
-        ['El lenguaje C nació como estándar de facto.', true, 'ANSI C es su versión de iure.', 551],
-        ['Las guías comerciales las producen los fabricantes.', true, 'Suelen ser estándares de facto.', 557],
-        ['CDE es una interfaz gráfica para Windows.', false, 'Es para UNIX.', 565],
-        ['La apariencia gráfica propia de Java Swing se llama Metal.', true, 'También puede imitar a Motif, Windows o MacOS.', 567],
-        ['En CUA los usuarios controlan el diálogo.', true, 'Es uno de sus principios básicos.', 573]
-      ],
       huecos: [
         ['CUA son las siglas de Common User ___.', ['Access', 'Action', 'Agent'], 562],
         ['«Sensación de progreso y logro» es el principio de IBM de ___.', ['satisfacción', 'evidencia', 'afinidad'], 536],
@@ -451,7 +283,7 @@
   };
   for (const [t, b] of Object.entries(BATERIA)) {
     const p = PREGUNTAS_RAPIDAS[t], a = ACTIVIDADES[t];
-    p.vf.push(...b.vf); p.huecos.push(...b.huecos); p.intruso = b.intruso;
+    p.huecos.push(...b.huecos); p.intruso = b.intruso;
     for (const tipo of ['relacionar', 'clasificar', 'ordenar']) (a[tipo] ||= []).push(...b[tipo]);
   }
 })();
