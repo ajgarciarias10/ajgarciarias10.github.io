@@ -47,8 +47,8 @@ window.IPOStudy = (() => {
   };
   /* repeat = true: el test puede incluir preguntas ya acertadas, así que se puede repetir las veces que se quiera. */
   const eligible = (pool, failed = false, repeat = false) => pool.filter(q => {
-    // Sin página del temario no salen en tests nuevos (sí al corregir fallos antiguos).
-    if (q.pagina === null && !failed) return false;
+    // Sin página del temario no entran en el examen: no salen ni al corregir fallos antiguos.
+    if (q.pagina === null) return false;
     const result = data.answers[identity(q)];
     if (failed) return result?.correct === false;
     return repeat || !result || !result.correct;

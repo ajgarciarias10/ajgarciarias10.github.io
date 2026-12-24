@@ -66,7 +66,18 @@ test('una pregunta no se puntúa dos veces en la misma posición', () => {
 test('las preguntas de examen van al final, sin mover el progreso guardado, y siguen en el temario', () => {
   const { banco } = load();
   const primera = banco.findIndex(q => q.examen);
-  assert.equal(primera, 81); // si cambia, los identificadores guardados dejan de corresponder
+  assert.equal(banco[primera].id.split('-')[1], '81'); // si cambia, los identificadores guardados dejan de corresponder
   assert.ok(banco.slice(primera).every(q => q.examen && q.pagina));
   assert.ok(!banco.some(q => /user action|\bUAN\b/i.test(q.enunciado + q.respuesta)));
+});
+
+test('ninguna corta se sale del temario y retirar una no cambia los ids de las demás', () => {
+  const { banco } = load(), FIN = [48, 115, 166, 222, 284, 349, 406, 456, 515, 602];
+  for (const q of banco) {
+    const t = Number(q.tema);
+    assert.ok(q.pagina >= (t === 1 ? 16 : FIN[t - 2] + 1) && q.pagina <= FIN[t - 1], `${q.id} p. ${q.pagina}: ${q.enunciado}`);
+  }
+  assert.ok(!banco.some(q => /contraste exige|POUR/.test(q.enunciado)));
+  const ultima = banco.at(-1);
+  assert.equal(ultima.id, 'c9-97');
 });

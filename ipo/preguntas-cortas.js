@@ -200,9 +200,7 @@ const CORTAS_RAW = [
   [8, 419, 'Enumera los siete principios del diseño universal.',
     'Uso equitativo, flexibilidad en el uso, uso simple e intuitivo, información perceptible, tolerancia al error, bajo esfuerzo físico, y tamaño y espacio para el acceso y el uso.',
     [['equitativ'], ['flexib'], ['simple', 'intuitiv'], ['perceptible', 'informacion'], ['tolerancia', 'error'], ['esfuerzo'], ['espacio', 'tamano']]],
-  [8, null, 'Explica los cuatro principios de WCAG (POUR).',
-    'La información debe ser Perceptible, la interfaz Operable, el contenido Comprensible y el conjunto Robusto (compatible con distintos agentes de usuario y tecnologías de apoyo).',
-    [['perceptible'], ['operable'], ['comprensible'], ['robust']]],
+  null, // retirada: no sale en IPO2627.pdf. El hueco conserva los ids de las siguientes.
   [8, 426, 'Un gráfico distingue estados solo por el color. ¿Por qué es un problema y cómo se arregla?',
     'Las personas con deficiencias de visión del color (por ejemplo protanopia o deuteranopia) no pueden distinguirlos. Se arregla añadiendo texto o símbolos al color.',
     [['daltonismo', 'deficiencia', 'protanopia', 'deuteranopia', 'no distinguen', 'no pueden distinguir'], ['texto', 'simbolo', 'forma', 'ademas']]],
@@ -215,9 +213,7 @@ const CORTAS_RAW = [
   [8, 455, '¿Basta una herramienta automática para evaluar la accesibilidad de un sitio?',
     'No: las herramientas automáticas detectan solo parte de los problemas, así que hay que añadir revisión manual con ayudas (por ejemplo, navegación por teclado y lectores de pantalla).',
     [['no'], ['automatic', 'herramienta'], ['manual', 'revision']]],
-  [8, null, '¿Qué mínimos de contraste exige el nivel AA de WCAG?',
-    '4,5:1 para el texto normal y 3:1 para el texto grande.',
-    [['4,5', '4.5'], ['3:1', '3 '], ['normal'], ['grande']]],
+  null, // retirada: no sale en IPO2627.pdf. El hueco conserva los ids de las siguientes.
 
   /* ---------- Tema 9 ---------- */
   [9, 472, 'Cita los tres grandes grupos de métodos de evaluación de usabilidad y un ejemplo de cada uno.',
@@ -326,6 +322,8 @@ const CORTAS_RAW = [
     'Medidas de rendimiento: cuentan acciones y comportamientos que se ven, como el tiempo por tarea, el tiempo para recuperarse de errores, el número de iconos mal elegidos o las llamadas a la ayuda. Medidas subjetivas: percepciones, opiniones y juicios, como la facilidad de uso o de aprendizaje, las preferencias, la predicción de si comprará el producto y los comentarios espontáneos.',
     [['rendimiento'], ['tiempo'], ['errores', 'numero'], ['subjetiva'], ['opinion', 'percepcion', 'juicio'], ['facilidad', 'preferencia', 'comentario']], 'Enero 2020 · 2 puntos']
 ];
-const BANCO_CORTAS = CORTAS_RAW.map(([tema, pagina, enunciado, respuesta, claves, examen = ''], i) => ({
-  id: `c${tema}-${i}`, tema: String(tema), temaTitulo: TEMAS_CORTAS[tema], pagina, enunciado, respuesta, claves, examen
-}));
+const BANCO_CORTAS = CORTAS_RAW.flatMap((corta, i) => {
+  if (!corta) return [];
+  const [tema, pagina, enunciado, respuesta, claves, examen = ''] = corta;
+  return [{ id: `c${tema}-${i}`, tema: String(tema), temaTitulo: TEMAS_CORTAS[tema], pagina, enunciado, respuesta, claves, examen }];
+});

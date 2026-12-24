@@ -25,8 +25,13 @@ function nuevaRonda() {
 function sesion() {
   const s = C.data.session;
   if (!s || !Array.isArray(s.ids)) return null;
-  // Si cambió el banco, descarta la ronda guardada.
-  if (s.ids.some(id => !porId.has(id))) return null;
+  // Las preguntas retiradas del banco salen de la ronda sin perder el resto.
+  if (s.ids.some(id => !porId.has(id))) {
+    const quedan = s.ids.map((id, i) => [id, s.notas[i], i]).filter(([id]) => porId.has(id));
+    s.index = quedan.filter(([, , i]) => i < s.index).length;
+    s.ids = quedan.map(([id]) => id); s.notas = quedan.map(([, nota]) => nota);
+    if (!s.ids.length) return null;
+  }
   while (s.index < s.ids.length && s.notas[s.index] !== undefined) s.index++;
   if (s.ids.length && s.index >= s.ids.length) s.terminada = true;
   return s;

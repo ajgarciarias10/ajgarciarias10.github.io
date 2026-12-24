@@ -12,7 +12,7 @@ La barra tiene cuatro apartados: **Hoy** (`index.html`), **Temas** (`temas.html`
 
 ## Tests
 
-Los tests de los diez temas y el generador comparten el progreso (`ipo_tests_v1`). El banco contiene 832 preguntas de IPO (400 en `preguntas-extra.js`, 40 por tema); las 15 que no citan página del temario ya no salen en tests nuevos; cada test contiene como máximo 40 preguntas disponibles. Todos los temas se pueden abrir desde `temas.html` y desde el generador mixto. Las acertadas se excluyen de nuevos tests; las falladas pueden volver a aparecer hasta que se acierten. Si no hay 40 disponibles, se indica el tamaño real del test.
+Los tests de los diez temas y el generador comparten el progreso (`ipo_tests_v1`). El banco contiene 832 preguntas de IPO (400 en `preguntas-extra.js`, 40 por tema); las 15 que no citan página del temario ya no salen en ningún test; cada test contiene como máximo 40 preguntas disponibles. Todos los temas se pueden abrir desde `temas.html` y desde el generador mixto. Las acertadas se excluyen de nuevos tests; las falladas pueden volver a aparecer hasta que se acierten. Si no hay 40 disponibles, se indica el tamaño real del test.
 
 La sesión conserva las preguntas, el orden de las opciones, las respuestas y la posición. Cambiar de apartado o modo conserva una sesión independiente para cada filtro. El botón «Nuevo test» se habilita al terminar; los errores y los aciertos acumulados se conservan.
 

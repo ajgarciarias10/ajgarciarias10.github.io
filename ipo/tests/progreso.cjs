@@ -228,9 +228,9 @@ test('the extra questions cite the syllabus, do not give away the answer by leng
   assert.equal(local.length, 80);
   local.forEach(q => assert.ok(pool.some(g => app.identity(g) === app.identity({ ...q, tema: '4' }))));
 });
-test('questions without a syllabus page are left out of new tests but old failures can still be corrected', () => {
+test('questions without a syllabus page never come up, not even to correct an old failure', () => {
   const { app, pool } = load(), suelta = pool.find(q => q.pagina === null);
   assert.ok(!app.eligible(pool, false, true).includes(suelta));
   app.data.answers[app.identity(suelta)] = { correct: false, at: 1, tema: suelta.tema };
-  assert.ok(app.eligible(pool, true).includes(suelta));
+  assert.ok(!app.eligible(pool, true).includes(suelta));
 });
