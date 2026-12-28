@@ -152,7 +152,7 @@ const LECCIONES = {
       'Ausente es algo que el real tiene y el virtual no. Mágica es al revés.',
       'Carpetas dentro de carpetas no es magia.'] },
     { titulo: 'Cómo se crea una metáfora', paginas: [140, 148], puntos: [
-      'Fases: definición funcional, identificación de problemas del usuario, generación y evaluación.',
+      'Cinco fases: definición funcional, identificación de problemas del usuario, generación, evaluación y diseño de la metáfora.',
       'Definición funcional: qué puede hacer el sistema (requisitos) y qué puede hacer el usuario (tareas).',
       'Problemas: ver cómo usan funciones similares y enseñarles un prototipo.',
       'Generación: observar la manera tradicional. Son buenas candidatas las herramientas que hacen fácil lo que cuesta entender.',
@@ -160,9 +160,10 @@ const LECCIONES = {
       'Otra versión: identificar el tipo de comparación y estudiar el grado de ajuste.',
       'Errores: asociación inadecuada (vídeo para una impresora) y extensión no intuitiva (expulsar el disquete con la papelera).'],
       trampas: [
-      'El prototipo se enseña al identificar problemas, no al evaluar.'] },
-    { titulo: 'Diseño y ejemplos', paginas: [149, 166], puntos: [
-      'Clases y atributos se asocian a objetos familiares; procesos y algoritmos, a verbos de acción.',
+      'El prototipo se enseña al identificar problemas, no al evaluar.',
+      'El diseño es la última fase: primero se escoge la metáfora y después se diseña.'] },
+    { titulo: 'La fase de diseño y ejemplos', paginas: [149, 166], puntos: [
+      'Diseñar la metáfora es hacer asociaciones: clases y atributos con objetos familiares; procesos y algoritmos con verbos de acción.',
       'Objetos: libro, álbum, agenda, escritorio, biblioteca. Actividades: visita, exploración, viaje. Lugares: casa, plaza, museo, ciudad, isla.',
       'Biblioteca de imágenes: escoger objetos, darles imagen, escoger verbos y darles imagen.',
       'Papelera: permite reciclar. Tijeras: su enlace con el portapapeles hay que aprenderlo. Bote de pintura: llena un objeto de color.',

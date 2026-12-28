@@ -200,7 +200,10 @@ const CORTAS_RAW = [
   [8, 419, 'Enumera los siete principios del diseño universal.',
     'Uso equitativo, flexibilidad en el uso, uso simple e intuitivo, información perceptible, tolerancia al error, bajo esfuerzo físico, y tamaño y espacio para el acceso y el uso.',
     [['equitativ'], ['flexib'], ['simple', 'intuitiv'], ['perceptible', 'informacion'], ['tolerancia', 'error'], ['esfuerzo'], ['espacio', 'tamano']]],
-  null, // retirada: no sale en IPO2627.pdf. El hueco conserva los ids de las siguientes.
+  // Ocupa el hueco de una retirada: así no cambian los ids de las siguientes.
+  [3, 141, 'Enumera en orden las fases del diseño de una metáfora y explica qué se hace en cada una.',
+    '1) Definición funcional: entender qué puede hacer el sistema (requisitos) y qué puede hacer el usuario (tareas). 2) Identificación de problemas del usuario: ver qué le cuesta y enseñarle un prototipo. 3) Generación: observar la manera tradicional de trabajar para buscar candidatas. 4) Evaluación: escoger la más adecuada. 5) Diseño: asociar objetos familiares y verbos de acción y darles una imagen.',
+    [['definicion funcional', 'funcional'], ['problemas'], ['generacion', 'generar'], ['evaluacion', 'evaluar'], ['diseno', 'disenar']]],
   [8, 426, 'Un gráfico distingue estados solo por el color. ¿Por qué es un problema y cómo se arregla?',
     'Las personas con deficiencias de visión del color (por ejemplo protanopia o deuteranopia) no pueden distinguirlos. Se arregla añadiendo texto o símbolos al color.',
     [['daltonismo', 'deficiencia', 'protanopia', 'deuteranopia', 'no distinguen', 'no pueden distinguir'], ['texto', 'simbolo', 'forma', 'ademas']]],

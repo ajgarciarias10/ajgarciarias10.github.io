@@ -106,3 +106,10 @@ test('lessons cover every page of the topic in order and each section ends with 
     assert.equal(pagina - 1, FIN[t - 1], t);
   }
 });
+
+test('the five phases of creating a metaphor are listed completely and in order (p. 141)', () => {
+  const context = vm.createContext({}); vm.runInContext(load('actividades-datos.js') + load('lecciones-datos.js'), context);
+  const fases = vm.runInContext('ACTIVIDADES[3].ordenar', context).find(a => /Fases/.test(a.titulo)).pasos;
+  assert.equal(fases.join('|'), 'Definición funcional|Identificación de problemas del usuario|Generación de la metáfora|Evaluación de la metáfora|Diseño de la metáfora');
+  assert.match(vm.runInContext('LECCIONES[3]', context).flatMap(a => a.puntos).join(' '), /Cinco fases:[^.]*evaluación y diseño/);
+});

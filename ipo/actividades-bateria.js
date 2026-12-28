@@ -31,7 +31,7 @@
         { titulo: '¿Qué principio se incumple?', grupos: ['Consistencia', 'Recuperabilidad', 'Carga cognitiva'], items: [['«Aceptar» cambia de sitio en cada ventana', 0], ['No se puede deshacer un borrado', 1], ['Hay que saberse códigos de memoria', 2], ['Copiar tiene un atajo distinto en cada pantalla', 0], ['Un error obliga a empezar de cero', 1], ['Las órdenes son abreviaturas crípticas', 2]] }
       ],
       ordenar: [{ titulo: 'Los tres verbos de la definición de IPO (p. 19)', pasos: ['Diseño', 'Implementación', 'Evaluación'] },
-        { titulo: 'Principios de usabilidad, en el orden del temario (p. 38)', pasos: ['Facilidad de aprendizaje', 'Flexibilidad', 'Consistencia', 'Robustez', 'Recuperabilidad'] }]
+        { titulo: 'Principios de usabilidad, en el orden del temario (p. 38)', pasos: ['Facilidad de aprendizaje', 'Flexibilidad', 'Consistencia', 'Robustez', 'Recuperabilidad', 'Tiempo de respuesta', 'Adecuación de las tareas', 'Disminución de la carga cognitiva'] }]
     },
     2: {
       huecos: [
@@ -70,13 +70,13 @@
       ],
       intruso: [
         ['¿Cuál NO es una metáfora de objeto?', ['Viaje', 'Libro', 'Agenda', 'Álbum'], 'El viaje es una actividad.', 150],
-        ['¿Cuál NO es una fase del diseño de metáforas?', ['Venta de la metáfora', 'Definición funcional', 'Generación', 'Evaluación'], 'Falta la identificación de problemas del usuario.', 141],
+        ['¿Cuál NO es una fase del diseño de metáforas?', ['Venta de la metáfora', 'Definición funcional', 'Generación', 'Evaluación'], 'Son cinco: definición funcional, problemas del usuario, generación, evaluación y diseño.', 141],
         ['¿Cuál NO se usa para evaluar una metáfora?', ['Precio', 'Representabilidad', 'Extensibilidad', 'Aplicabilidad de la estructura'], 'También se valoran el volumen de estructura y la adaptación a la audiencia.', 145],
         ['¿Cuál NO puede hacer una carpeta de papel?', ['Ordenarse sola por el alfabeto', 'Guardar documentos', 'Abrirse', 'Moverse por la mesa'], 'Es una de las propiedades mágicas.', 137]
       ],
       relacionar: [
         { titulo: 'Metáfora y qué aporta', parejas: [['Papelera', 'Tirar y poder recuperar'], ['Tijeras', 'Separar un trozo de documento'], ['Bote de pintura', 'Llenar un objeto de color'], ['Portapapeles', 'Pasar información entre aplicaciones'], ['Correo', 'Enviar algo a un destinatario lejano']] },
-        { titulo: 'Fase y qué se hace en ella', parejas: [['Definición funcional', 'Entender qué se va a modelar'], ['Problemas del usuario', 'Ver qué le cuesta'], ['Generación', 'Buscar candidatas en el trabajo real'], ['Evaluación', 'Escoger la más adecuada']] },
+        { titulo: 'Fase y qué se hace en ella', parejas: [['Definición funcional', 'Entender qué se va a modelar'], ['Problemas del usuario', 'Ver qué le cuesta'], ['Generación', 'Buscar candidatas en el trabajo real'], ['Evaluación', 'Escoger la más adecuada'], ['Diseño', 'Asociar objetos familiares y verbos de acción']] },
         { titulo: 'Elemento de la interfaz y su origen', parejas: [['Barra de desplazamiento', 'Rollo de papiro'], ['Cortar y pegar', 'Diseño de páginas de imprenta'], ['Carpetas', 'Oficina'], ['Retorno', 'Máquina de escribir']] },
         { titulo: 'Criterio de evaluación y su pregunta', parejas: [['Representabilidad', '¿Es fácil de dibujar, oír y nombrar?'], ['Aplicabilidad', '¿Crea falsas expectativas?'], ['Adaptabilidad', '¿La entiende la audiencia?'], ['Volumen de estructura', '¿Cuánto aporta para comprender?']] }
       ],

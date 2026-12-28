@@ -65,7 +65,7 @@ const ACTIVIDADES = {
       ['«Navegar» por la web', 0], ['Una lupa para buscar', 1]] }],
     ordenar: [
       { titulo: 'Pasos para elegir las metáforas visuales de una interfaz (p. 152)', pasos: ['Escoger los objetos', 'Representar visualmente los objetos', 'Elegir los verbos de acción', 'Representar visualmente las acciones'] },
-      { titulo: 'Fases del diseño de metáforas (p. 141)', pasos: ['Definición funcional', 'Identificación de problemas del usuario', 'Generación de la metáfora', 'Evaluación de la metáfora'] }]
+      { titulo: 'Fases del diseño de metáforas (p. 141)', pasos: ['Definición funcional', 'Identificación de problemas del usuario', 'Generación de la metáfora', 'Evaluación de la metáfora', 'Diseño de la metáfora'] }]
   },
   4: {
     conceptos: [
