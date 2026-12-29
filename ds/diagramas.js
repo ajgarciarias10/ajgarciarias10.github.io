@@ -13,11 +13,12 @@ DS.dibujo = (() => {
   const VERBO = { asoc: 'conoce a', bi: 'se asocia con', her: 'hereda de', real: 'implementa', dep: 'depende de', comp: 'se compone de', agr: 'agrega' };
 
   /* clases: { id: [x, y, nombre, atributos, métodos, estereotipo] }; relaciones: [de, a, tipo, etiqueta, mult. de, mult. a, desvío].
+     El desvío es un número o la lista de puntos del recorrido. Tipo 'clase': une una clase de asociación con la relación 'a+b'.
      paquetes: [[x, y, ancho, alto, nombre]] se pintan por detrás. */
   function clases({ clases, rel = [], paquetes = [] }) {
-    const caja = {}, out = [], capa = [], texto = [];
+    const caja = {}, lineas = [], medio = {}, out = [], capa = [], texto = [];
     for (const [id, [x, y, nombre, atr = [], met = [], est]] of Object.entries(clases)) {
-      const w = Math.max(86, ...[nombre, est ? `«${est}»` : ''].map(t => ancho(t, 8) + 18), ...[...atr, ...met].map(t => ancho(t, 6.2) + 16)), cab = est ? 40 : 28;
+      const w = Math.max(86, ...[nombre, est ? `«${est}»` : ''].map(t => ancho(t, 8) + 18), ...[...atr, ...met].map(t => ancho(t, 6.5) + 16)), cab = est ? 40 : 28;
       const h = cab + (atr.length ? atr.length * 16 + 8 : 0) + (met.length ? met.length * 16 + 8 : 0);
       caja[id] = { x, y, w, h, nombre };
       let s = `<rect x="${x}" y="${y}" width="${r(w)}" height="${h}" class="dg-caja"/>`;
@@ -31,16 +32,24 @@ DS.dibujo = (() => {
     let W = Math.max(...Object.values(caja).map(c => c.x + c.w), ...paquetes.map(p => p[0] + p[2])), H = Math.max(...Object.values(caja).map(c => c.y + c.h), ...paquetes.map(p => p[1] + p[3]));
     for (const [x, y, w, h, nombre] of paquetes) capa.push(`<path d="M${x} ${y + 20}V${y}h${r(ancho(nombre, 7.9) + 18)}v20" class="dg-paq"/><rect x="${x}" y="${y + 20}" width="${w}" height="${h - 20}" class="dg-paq"/><text x="${x + 9}" y="${y + 15}" class="dg-nombre">${esc(nombre)}</text>`);
     for (const [de, a, tipo, etq = '', m1 = '', m2 = '', d = 0] of rel) {
-      const A = caja[de], B = caja[a];
+      const A = caja[de];
+      if (tipo === 'clase') {
+        const [mx, my] = medio[a], dentroX = mx > A.x && mx < A.x + A.w, q = dentroX ? [mx, my < A.y ? A.y : A.y + A.h] : [mx < A.x ? A.x : A.x + A.w, Math.min(Math.max(my, A.y + 8), A.y + A.h - 8)];
+        capa.push(`<path d="M${r(q[0])} ${r(q[1])}L${r(mx)} ${r(my)}" class="dg-l dg-disc"/>`); lineas.push({ de, a: null, p: [q, [mx, my]] });
+        texto.push(`${A.nombre} es la clase de asociación entre ${a.split('+').map(id => caja[id].nombre).join(' y ')}.`); continue;
+      }
+      const B = caja[a];
       const x0 = Math.max(A.x, B.x), x1 = Math.min(A.x + A.w, B.x + B.w), y0 = Math.max(A.y, B.y), y1 = Math.min(A.y + A.h, B.y + B.h);
       let p, lx, ly, vertical;
-      if (de === a) { const x = A.x + A.w, y = A.y + 12; p = [[x, y], [x + 26, y], [x + 26, y + 26], [x, y + 26]]; lx = x + 30; ly = y + 17; W = Math.max(W, lx + ancho(etq, 6) + 6); }
+      if (Array.isArray(d)) { p = d; const [q, z] = d.length > 2 ? [d[1], d[2]] : d; vertical = q[0] === z[0]; lx = vertical ? q[0] + 7 : (q[0] + z[0]) / 2; ly = vertical ? (q[1] + z[1]) / 2 + 4 : q[1] - 6; }
+      else if (de === a) { const x = A.x + A.w, y = A.y + 12; p = [[x, y], [x + 26, y], [x + 26, y + 26], [x, y + 26]]; lx = x + 30; ly = y + 17; W = Math.max(W, lx + ancho(etq, 6) + 6); }
       else if (x1 - x0 > 12) { const x = (x0 + x1) / 2 + d, baja = A.y < B.y; p = [[x, baja ? A.y + A.h : A.y], [x, baja ? B.y : B.y + B.h]]; lx = x + 7; ly = (p[0][1] + p[1][1]) / 2 + 4; vertical = true; }
       else if (y1 - y0 > 8) { const y = (y0 + y1) / 2 + d, der = A.x < B.x; p = [[der ? A.x + A.w : A.x, y], [der ? B.x : B.x + B.w, y]]; lx = (p[0][0] + p[1][0]) / 2; ly = y - 6; }
       else { // en Z: sale de un borde horizontal, cruza por el hueco entre filas y entra en vertical
         const baja = A.y < B.y, xa = A.x + A.w / 2 + d, xb = B.x + B.w / 2 + d, ya = baja ? A.y + A.h : A.y, yb = baja ? B.y : B.y + B.h, ym = (ya + yb) / 2;
         p = [[xa, ya], [xa, ym], [xb, ym], [xb, yb]]; lx = (xa + xb) / 2; ly = ym - 5;
       }
+      lineas.push({ de, a, p, tipo }); { const [q, z] = p.length > 2 ? [p[1], p[2]] : p; medio[`${de}+${a}`] = [(q[0] + z[0]) / 2, (q[1] + z[1]) / 2]; }
       const punta = { asoc: ' marker-end="url(#f)"', bi: '', her: ' marker-end="url(#t)"', real: ' marker-end="url(#t)"', dep: ' marker-end="url(#f)"', comp: ' marker-start="url(#c)" marker-end="url(#f)"', agr: ' marker-start="url(#a)" marker-end="url(#f)"' }[tipo];
       capa.push(`<path d="M${p.map(q => `${r(q[0])} ${r(q[1])}`).join('L')}" class="dg-l${tipo === 'real' || tipo === 'dep' ? ' dg-disc' : ''}"${punta}/>`);
       const anc = vertical || de === a ? 'start' : 'middle';
@@ -51,7 +60,7 @@ DS.dibujo = (() => {
     }
     for (const p of paquetes) texto.unshift(`Paquete ${p[4]}: ${Object.values(caja).filter(c => c.x >= p[0] && c.x < p[0] + p[2] && c.y >= p[1] && c.y < p[1] + p[3]).map(c => c.nombre).join(', ') || 'agrupa los paquetes de dentro'}.`);
     const t = texto.join(' ');
-    return { svg: lienzo(W + 8, H + 8, capa.join('') + out.join(''), t), texto: t };
+    return { svg: lienzo(W + 8, H + 8, capa.join('') + out.join(''), t), texto: t, caja, lineas };
   }
 
   /* objetos: [[id, 'nombre']]; el que empieza por «@» es un actor.
@@ -97,10 +106,31 @@ DS.dibujo = (() => {
     const t = texto.join(' ');
     return { svg: lienzo(W, y + 8, vidas + out.join(''), t), texto: t };
   }
-  const figura = (d, titulo) => { const { svg, texto } = d.objetos ? secuencia(d) : clases(d); return `<figure class="dg"><div class="dg-caja-scroll" tabindex="0" role="group" aria-label="${esc(titulo)}">${svg}</div><figcaption><span>${esc(titulo)}</span><button type="button" class="secondary" data-ampliar>Ampliar</button></figcaption><details><summary>Leer el diagrama en texto</summary><p>${esc(texto)}</p></details></figure>`; };
+  /* boceto: { ventana, filas: [[etiqueta, tipo, ejemplo]], botones: [] }. Tipos: texto, lista, dato, tabla. */
+  function boceto({ ventana, filas, botones }) {
+    const W = 400; let y = 46; const out = [];
+    const NOMBRE = { texto: 'campo de texto', lista: 'lista desplegable', dato: 'dato que muestra el sistema', tabla: 'tabla' };
+    for (const [etq, tipo, ej = ''] of filas) {
+      if (tipo === 'tabla') {
+        const f = ej.split('|'); out.push(`<text x="18" y="${y + 14}" class="dg-t">${esc(etq)}</text>`); y += 22;
+        f.forEach((l, i) => out.push(`<rect x="18" y="${y + i * 22}" width="${W - 36}" height="22" class="${i ? 'dg-caja' : 'dg-paq'}"/><text x="26" y="${y + 15 + i * 22}" class="dg-t">${esc(l)}</text>`));
+        y += f.length * 22 + 14; continue;
+      }
+      out.push(`<text x="18" y="${y + 17}" class="dg-t">${esc(etq)}</text>`);
+      if (tipo === 'dato') out.push(`<text x="150" y="${y + 17}" class="dg-nombre">${esc(ej)}</text>`);
+      else out.push(`<rect x="150" y="${y}" width="${W - 168}" height="26" class="dg-caja"/><text x="158" y="${y + 17}" class="dg-t">${esc(ej)}</text>${tipo === 'lista' ? `<path d="M${W - 34} ${y + 10}l5 6l5 -6" class="dg-l"/>` : ''}`);
+      y += 36;
+    }
+    let x = W - 18; const pie = y + 8;
+    for (const b of [...botones].reverse()) { const w = ancho(b, 7) + 26; x -= w; out.push(`<rect x="${r(x)}" y="${pie}" width="${r(w)}" height="30" rx="6" class="dg-paq"/><text x="${r(x + w / 2)}" y="${pie + 19}" text-anchor="middle" class="dg-nombre">${esc(b)}</text>`); x -= 10; }
+    const H = pie + 44, t = `Ventana «${ventana}». ${filas.map(f => `${f[0]}: ${NOMBRE[f[1]]}${f[2] ? `, por ejemplo ${f[2].replaceAll('|', '; ')}` : ''}.`).join(' ')} Botones: ${botones.join(', ')}.`;
+    return { svg: lienzo(W, H, `<rect x="0" y="0" width="${W}" height="${H}" class="dg-caja"/><rect x="0" y="0" width="${W}" height="30" class="dg-paq"/><text x="12" y="20" class="dg-nombre">${esc(ventana)}</text>${out.join('')}`, t), texto: t };
+  }
+  const pintar = d => d.objetos ? secuencia(d) : d.ventana ? boceto(d) : clases(d);
+  const figura = (d, titulo) => { const { svg, texto } = pintar(d); return `<figure class="dg"><div class="dg-caja-scroll" tabindex="0" role="group" aria-label="${esc(titulo)}">${svg}</div><figcaption><span>${esc(titulo)}</span><button type="button" class="secondary" data-ampliar>Ampliar</button></figcaption><details><summary>Leer el diagrama en texto</summary><p>${esc(texto)}</p></details></figure>`; };
 
   /* Ampliar: ventana propia con zoom. La página de detrás no se mueve. */
-  document.addEventListener('click', e => {
+  if (typeof document !== 'undefined') document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-ampliar]');
     if (!b) return;
     const fig = b.closest('.dg'), d = document.createElement('dialog');
@@ -114,5 +144,5 @@ DS.dibujo = (() => {
     d.querySelector('[data-cerrar]').onclick = () => d.close();
     d.onclose = () => { d.remove(); b.focus(); };
   });
-  return { clases, secuencia, figura };
+  return { pintar, figura };
 })();

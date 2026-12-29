@@ -89,3 +89,12 @@ test('las tarjetas nuevas se dosifican y lo rápido fallado sale primero', () =>
   const despues = R.rapidas('vf', ['T2.1']); assert.equal(despues[0].id, q[3].id); assert.equal(despues.at(-1).id, q[4].id);
   assert.ok(R.rapidas('huecos', DS.IDS_TODOS).every(x => x.opciones.filter(o => o.ok).length === 1));
 });
+test('simulacro completo con los enunciados reales: 5 de teoría y 5 de problemas', () => {
+  const { ctx, DS } = cargar(['preguntas-banco.js', 'cortas-datos.js', 'problemas-datos.js', 'test-logica.js', 'examen-logica.js']), X = DS.examen, problema = id => ctx.DS_PROBLEMAS.find(p => p.id === id);
+  for (const e of ctx.DS_ENUNCIADOS) {
+    const a = X.nuevo({ banco: ctx.DS_TEST, cortas: ctx.DS_CORTAS, enunciados: [e], completo: true });
+    assert.equal(a.minutos, 120); a.test.forEach(x => { x.r = 0; }); a.cortas.forEach(x => { x.nota = 1; }); a.problemas.forEach(x => { x.hechos = problema(x.id).criterios.map((_, i) => i); x.justificado = true; });
+    let r = X.resumen(a, problema); assert.equal(r.total, 10); assert.equal(r.max, 10);
+    a.problemas[0].justificado = false; r = X.resumen(a, problema); assert.equal(r.total, 8, 'sin justificar no puntúa');
+  }
+});

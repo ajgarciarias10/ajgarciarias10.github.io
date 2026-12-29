@@ -6,7 +6,7 @@
   var SECCIONES = [
     { href: 'index.html', label: 'Hoy', paginas: [] },
     { href: 'temas.html', label: 'Temas', paginas: [['temas.html', 'Por temas'], ['test.html', 'Test'], ['memorizar.html', 'Memorizar'], ['patrones.html', 'Patrones']] },
-    { href: 'examen.html', label: 'Examen', paginas: [['examen.html', 'Simulacro'], ['cortas.html', 'Cortas']] },
+    { href: 'examen.html', label: 'Examen', paginas: [['examen.html', 'Simulacro'], ['cortas.html', 'Cortas'], ['problemas.html', 'Problemas']] },
     { href: 'progreso.html', label: 'Progreso', paginas: [] }
   ];
   function pintar() {
@@ -30,6 +30,8 @@
       document.documentElement.setAttribute('data-theme', otro);
       try { localStorage.setItem('theme', otro); } catch (e) { /* vale para esta página */ }
     });
+    var medir = function () { document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); };
+    window.addEventListener('resize', medir); medir();
     var alBajar = function () { nav.classList.toggle('is-scrolled', window.scrollY > 8); };
     window.addEventListener('scroll', alBajar, { passive: true }); alBajar();
   }

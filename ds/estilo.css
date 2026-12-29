@@ -672,7 +672,7 @@ button.opcion.es-mal { border: 2px dashed var(--danger); background: var(--dange
 .notas button[aria-pressed="true"] { border: 2px solid var(--brand); background: var(--brand-soft); }
 .modelo { padding: 14px 16px; margin: 14px 0; border-radius: var(--radius-md); background: var(--surface-muted); line-height: 1.65; }
 .escrito { white-space: pre-wrap; overflow-wrap: anywhere; }
-.ex-barra { position: sticky; top: 58px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 18px; margin-bottom: 20px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); }
+.ex-barra { position: sticky; top: calc(var(--nav-h, 58px) + 6px); z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 18px; margin-bottom: 20px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); }
 .ex-reloj { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ex-reloj.poco { color: var(--danger); }
 .ex-barra button { padding: 8px 16px; }
@@ -690,6 +690,9 @@ button.opcion.es-mal { border: 2px dashed var(--danger); background: var(--dange
   .site-links a { font-size: 0.86rem; }
   .site-otro { padding: 5px 9px; }
   .site-sub { padding: 0 16px 8px; }
+  .ex-barra { flex-wrap: nowrap; gap: 10px; padding: 8px 12px; }
+  .ex-barra .muted { font-size: 0.82rem; }
+  .ex-reloj { font-size: 1.1rem; }
   .card { padding: 18px; }
   .lista { padding: 2px 16px; }
   .lista li { grid-template-columns: 30px minmax(0, 1fr); }

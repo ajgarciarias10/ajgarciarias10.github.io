@@ -1,6 +1,6 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), cargar = require('./cargar.cjs');
-const { ctx, DS } = cargar(['preguntas-banco.js', 'cortas-datos.js', 'tarjetas-datos.js', 'rapidas-datos.js', 'patrones-datos.js']);
+const { ctx, DS } = cargar(['preguntas-banco.js', 'cortas-datos.js', 'tarjetas-datos.js', 'rapidas-datos.js', 'patrones-datos.js', 'diagramas.js', 'problemas-datos.js', 'problemas-vista.js']);
 const cita = (tema, p, que) => assert.ok(DS.fuente(tema, p).existe, `${que}: la página ${p} no existe en ${tema}`);
 
 test('cada pregunta de test cita su página y tiene tres opciones distintas', () => {
@@ -47,4 +47,41 @@ test('patrones: 9 GRASP, 6 GoF y el resto del catálogo hasta 23', () => {
   ctx.DS_OTROS_GOF.forEach(p => cita('T2.1', p[3], p[0]));
   for (const s of ctx.DS_SITUACIONES) { cita('T2.1', s.p, s.id); assert.equal(new Set(s.o).size, 3, s.id); }
   assert.equal(new Set(ctx.DS_SITUACIONES.map(s => s.id)).size, ctx.DS_SITUACIONES.length);
+});
+test('problemas: los tres exámenes y los ejercicios, con pistas, solución y criterios que suman', () => {
+  const P = ctx.DS_PROBLEMAS, de = new Map(P.map(p => [p.id, p])); assert.equal(de.size, P.length);
+  assert.deepEqual([...ctx.DS_ENUNCIADOS.map(e => e.id)], ['e2024', 'e2025', 'e2026']);
+  for (const e of ctx.DS_ENUNCIADOS) { assert.deepEqual([...e.simulacro.map(id => de.get(id).puntos)], [2, 2, 1], e.id); assert.ok(e.simulacro.every(id => !de.get(id).fuera && de.get(id).enunciado === e.id)); }
+  assert.ok(de.get('x26-3').fuera && de.get('x26-3').puntos === 0, 'la base de datos no cuenta');
+  for (const p of P.filter(x => !x.fuera)) {
+    assert.ok(p.pistas.length >= 2 && p.criterios.length >= 3 && p.solucion.decisiones.length >= 3, p.id);
+    assert.ok(Math.abs(p.criterios.reduce((n, c) => n + c[0], 0) - p.puntos) < 1e-9, `${p.id}: los criterios no suman`);
+    if (p.t) cita(p.t, p.p, p.id); assert.ok(p.apoyo.length, p.id); p.apoyo.forEach(x => cita('', x, p.id));
+    assert.match(DS.solucion(p), /Solución propuesta/);
+  }
+});
+test('todos los diagramas se dibujan, con descripción y sin relaciones rotas', () => {
+  const D = [...ctx.DS_PATRONES.map(p => [p.id, p.dibujo]), ...ctx.DS_ENUNCIADOS.flatMap(e => e.dibujos), ...ctx.DS_PROBLEMAS.flatMap(p => [...(p.dado || []), ...(p.solucion?.dibujos || [])])];
+  assert.ok(D.length > 50);
+  for (const [n, d] of D) {
+    if (d.clases) for (const [a, b] of d.rel) assert.ok(d.clases[a] && b.split('+').every(x => d.clases[x]), `${n}: ${a}-${b}`);
+    if (d.objetos) { const o = new Set(d.objetos.map(x => x[0])); let abiertas = 0; for (const m of d.mensajes) { if (['loop', 'alt', 'opt'].includes(m[0])) abiertas++; else if (m[0] === 'fin') abiertas--; else if (!['else', 'nota'].includes(m[0])) assert.ok(o.has(m[0]) && o.has(m[1]), `${n}: ${m}`); } assert.equal(abiertas, 0, n); }
+    const { svg, texto } = DS.dibujo.pintar(d); assert.doesNotMatch(svg, /NaN|undefined/, n); assert.ok(texto.length > 30, n);
+  }
+});
+test('en los diagramas de clases nada se pisa: ni cajas entre sí, ni líneas sobre cajas o sobre otras líneas', () => {
+  const D = [...ctx.DS_PATRONES.map(p => [p.id, p.dibujo]), ...ctx.DS_ENUNCIADOS.flatMap(e => e.dibujos.map(d => [`${e.id} ${d[0]}`, d[1]])), ...ctx.DS_PROBLEMAS.flatMap(p => [...(p.dado || []), ...(p.solucion?.dibujos || [])].map(d => [`${p.id} ${d[0]}`, d[1]]))].filter(x => x[1].clases);
+  const mal = [];
+  for (const [n, d] of D) {
+    const { caja, lineas } = DS.dibujo.pintar(d), C = Object.entries(caja), seg = [];
+    C.forEach(([i, a], k) => { for (const [j, b] of C.slice(k + 1)) if (a.x < b.x + b.w + 4 && b.x < a.x + a.w + 4 && a.y < b.y + b.h + 4 && b.y < a.y + a.h + 4) mal.push(`${n}: ${i} pisa ${j}`); });
+    for (const l of lineas) l.p.slice(1).forEach((q, k) => {
+      const o = l.p[k], x0 = Math.min(o[0], q[0]), x1 = Math.max(o[0], q[0]), y0 = Math.min(o[1], q[1]), y1 = Math.max(o[1], q[1]);
+      for (const [i, c] of C) if (Array.from({ length: 99 }, (_, n) => [o[0] + (q[0] - o[0]) * (n + 1) / 100, o[1] + (q[1] - o[1]) * (n + 1) / 100]).some(([x, y]) => x > c.x + 1 && x < c.x + c.w - 1 && y > c.y + 1 && y < c.y + c.h - 1)) mal.push(`${n}: ${l.de}-${l.a} cruza ${i}`);
+      seg.push({ l, x0, x1, y0, y1 });
+    });
+    for (const l of lineas) for (const [q, id] of [[l.p[0], l.de], [l.p.at(-1), l.a]]) if (id) { const c = caja[id]; if (q[0] < c.x - 1 || q[0] > c.x + c.w + 1 || q[1] < c.y - 1 || q[1] > c.y + c.h + 1) mal.push(`${n}: ${l.de}-${l.a} no toca ${id}`); }
+    seg.forEach((a, k) => { for (const b of seg.slice(k + 1)) { if (a.l === b.l || (['her', 'real'].includes(a.l.tipo) && a.l.a === b.l.a)) continue; const v = a.x0 === a.x1 && b.x0 === b.x1 && Math.abs(a.x0 - b.x0) < 5 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 3, h = a.y0 === a.y1 && b.y0 === b.y1 && Math.abs(a.y0 - b.y0) < 5 && Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 3; if (v || h) mal.push(`${n}: ${a.l.de}-${a.l.a} sobre ${b.l.de}-${b.l.a}`); } });
+  }
+  assert.deepEqual([...new Set(mal)], []);
 });
