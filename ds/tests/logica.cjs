@@ -73,3 +73,19 @@ test('todas las páginas enlazan ficheros que existen', () => {
     for (const [, r] of s.matchAll(/'([a-z]+\.html)[?']/g)) if (f !== 'academia-logica.js') assert.ok(fs.existsSync(path.join(cargar.dir, r)), `${f} → ${r}`);
   }
 });
+test('repetición espaciada: 1, 3, 7, 14 y 30 días', () => {
+  const { ctx, DS } = cargar(['tarjetas-datos.js', 'rapidas-datos.js', 'repaso-logica.js']), R = DS.repaso, id = `T1.1|${ctx.DS_TARJETAS['T1.1'][0][0]}`, de = () => R.datos().tarjetas[id];
+  let hoy = '2026-12-30'; const saltos = [];
+  for (let i = 0; i < 6; i++) { R.puntuar(id, 2, hoy); saltos.push(DS.diasHasta(de().toca, hoy)); hoy = de().toca; }
+  assert.deepEqual(saltos, [1, 3, 7, 14, 30, 30]);
+  const antes = { ...de() }; R.puntuar(id, 2, DS.sumar(antes.toca, -1)); assert.equal(de().toca, antes.toca, 'repetir antes de tiempo no la sube');
+  R.puntuar(id, 1, hoy); assert.equal(de().toca, DS.sumar(hoy, 1)); R.puntuar(id, 0, hoy); assert.equal(de().toca, hoy);
+  assert.equal(R.estado(['T1.1'], hoy).pendientes.length, 1); assert.equal(DS.sumar('2026-12-31', 1), '2027-01-01');
+});
+test('las tarjetas nuevas se dosifican y lo rápido fallado sale primero', () => {
+  const { DS } = cargar(['tarjetas-datos.js', 'rapidas-datos.js', 'repaso-logica.js']), R = DS.repaso, hoy = '2027-01-02';
+  R.tarjetas(['T1.1']).slice(0, 4).forEach(c => R.puntuar(c.id, 2, hoy)); assert.equal(R.estado(DS.IDS, hoy).nuevas.length, R.NUEVAS - 4); assert.equal(R.estado(DS.IDS, '2027-01-03').nuevas.length, R.NUEVAS);
+  const q = R.rapidas('vf', ['T2.1']); R.responder(q[3].id, false); R.responder(q[4].id, true);
+  const despues = R.rapidas('vf', ['T2.1']); assert.equal(despues[0].id, q[3].id); assert.equal(despues.at(-1).id, q[4].id);
+  assert.ok(R.rapidas('huecos', DS.IDS_TODOS).every(x => x.opciones.filter(o => o.ok).length === 1));
+});

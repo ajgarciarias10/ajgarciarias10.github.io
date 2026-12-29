@@ -5,7 +5,7 @@
   document.documentElement.setAttribute('data-theme', guardado || 'dark');
   var SECCIONES = [
     { href: 'index.html', label: 'Hoy', paginas: [] },
-    { href: 'temas.html', label: 'Temas', paginas: [['temas.html', 'Por temas'], ['test.html', 'Test']] },
+    { href: 'temas.html', label: 'Temas', paginas: [['temas.html', 'Por temas'], ['test.html', 'Test'], ['memorizar.html', 'Memorizar'], ['patrones.html', 'Patrones']] },
     { href: 'examen.html', label: 'Examen', paginas: [['examen.html', 'Simulacro'], ['cortas.html', 'Cortas']] },
     { href: 'progreso.html', label: 'Progreso', paginas: [] }
   ];

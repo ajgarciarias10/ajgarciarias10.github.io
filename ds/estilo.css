@@ -701,3 +701,51 @@ button.opcion.es-mal { border: 2px dashed var(--danger); background: var(--dange
   th, td { padding: 8px 9px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Diagramas */
+.dg { margin: 16px 0; overflow: visible; }
+.dg-caja-scroll { overflow-x: auto; padding: 14px; }
+.dg-caja-scroll:focus-visible { outline: 2px solid var(--brand); }
+.dg svg { display: block; margin: 0 auto; max-width: none; }
+.dg figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dg figcaption button { padding: 6px 14px; font-size: 0.82rem; flex: none; }
+.dg details { padding: 0 14px 10px; font-size: 0.88rem; color: var(--text-secondary); }
+.dg-visor { width: calc(100vw - 16px); height: calc(100dvh - 16px); max-width: none; max-height: none; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--text-primary); }
+.dg-visor[open] { display: flex; flex-direction: column; }
+.dg-barra { display: flex; gap: 8px; padding: 8px; border-bottom: 1px solid var(--border); }
+.dg-barra button { min-width: 46px; min-height: 42px; }
+.dg-barra [data-cerrar] { margin-left: auto; }
+.dg-lienzo { flex: 1; overflow: auto; padding: 12px; overscroll-behavior: contain; }
+.dg-lienzo svg { display: block; max-width: none; margin: 0 auto; }
+.dg-caja { fill: var(--surface); stroke: var(--text-secondary); }
+.dg-l { fill: none; stroke: var(--text-secondary); stroke-width: 1.3; }
+.dg-gorda { stroke: var(--danger); stroke-width: 2.4; }
+.dg-disc { stroke-dasharray: 6 4; }
+.dg-vida { stroke-dasharray: 3 5; }
+.dg-hueco { fill: var(--surface); stroke: var(--text-secondary); }
+.dg-lleno { fill: var(--text-secondary); stroke: var(--text-secondary); }
+.dg-paq { fill: var(--brand-soft); stroke: var(--brand-border); }
+.dg-marco { fill: none; stroke: var(--brand); }
+.dg text { stroke: none; }
+.dg-t, .dg-etq, .dg-nombre, .dg-est { font-family: var(--font-sans); font-size: 12px; fill: var(--text-primary); stroke: none; }
+.dg-t { font-size: 11.5px; }
+.dg-estatico { text-decoration: underline; }
+.dg-etq, .dg-est { font-size: 11px; fill: var(--brand); }
+.dg-nombre { font-size: 12.5px; font-weight: 600; }
+
+/* Memorizar y patrones */
+.tarjeta { min-height: 190px; }
+.respuesta { font-size: 1.08rem; line-height: 1.6; padding-top: 14px; border-top: 1px solid var(--border); }
+.dudas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.dudas button { flex-direction: column; gap: 2px; min-height: 58px; padding: 8px 4px; border-radius: var(--radius-md); background: transparent; color: var(--text-primary); border-color: var(--border-strong); }
+.dudas small { font-weight: 400; }
+.modos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 16px 0; }
+button.modo { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 16px; text-align: left; color: var(--text-primary); background: var(--surface-card); border: 1px solid var(--border-strong); border-radius: var(--radius-md); }
+button.modo span { font-size: 0.86rem; font-weight: 400; color: var(--text-secondary); }
+button.modo:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--text-primary); }
+.patron { border-bottom: 1px solid var(--border); scroll-margin-top: 100px; }
+.patron > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 0; }
+.patron > summary strong { font-size: 1.05rem; }
+.patron > summary span { color: var(--text-secondary); font-size: 0.92rem; }
+.ficha dt { margin-top: 12px; font-weight: 600; }
+.ficha dd { margin: 2px 0 0; color: var(--text-secondary); }
