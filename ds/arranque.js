@@ -7,6 +7,9 @@
     p.textContent = texto;
   };
   window.addEventListener('ds-aviso', e => avisar(e.detail));
+  // Si la cuenta tarda en responder, que no parezca que la página está vacía.
+  const espera = document.createElement('p'); espera.className = 'muted'; espera.setAttribute('role', 'status');
+  const reloj = setTimeout(() => { document.querySelector('main').append(espera); espera.textContent = 'Cargando tu progreso…'; }, 400);
   try {
     await window.DSCuentaLista;
     await Promise.all([...document.querySelectorAll('script[data-ds]')].map(hueco => new Promise((bien, mal) => {
@@ -16,4 +19,5 @@
       document.body.append(s);
     })));
   } catch (e) { avisar(e.message); }
+  finally { clearTimeout(reloj); espera.remove(); }
 })();

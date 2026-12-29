@@ -768,3 +768,9 @@ button.modo:hover { background: var(--brand-soft); border-color: var(--brand); c
 .leccion .aviso ul { margin: 0; padding-left: 18px; }
 .leccion .aviso li { margin: 8px 0; }
 .leccion .aviso p { margin: 0; }
+
+/* Cuenta */
+.cuenta h2 { margin-top: 0; }
+.cuenta [data-email] { overflow-wrap: anywhere; }
+.cuenta.es-aviso { border-color: var(--warning); }
+.cuenta [data-nota] { margin: 14px 0 0; font-size: 0.9rem; }

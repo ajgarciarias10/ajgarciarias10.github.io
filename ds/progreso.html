@@ -5,13 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Progreso · DS Study Lab</title>
   <script src="nav.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore-compat.js"></script>
+  <script src="cuenta-config.js"></script>
+  <script src="cuenta-datos.js"></script>
+  <script src="cuenta-firebase.js"></script>
+  <script src="cuenta.js"></script>
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <main>
   <header id="cabecera"><h1>Progreso</h1></header>
   <section id="progreso" aria-label="Resultados"></section>
-  <section class="card"><h2>Copia de seguridad</h2><p>Tu progreso solo está en este navegador. Guarda una copia para llevarla a otro sitio o por si se borra.</p>
+  <section class="card"><h2>Copia de seguridad</h2><p>Sin cuenta, tu progreso solo está en este navegador. Guarda una copia para llevarla a otro sitio o por si se borra.</p>
     <div class="actions"><button type="button" id="exportar">Exportar copia</button><label class="button secondary">Importar copia<input type="file" id="importar" accept="application/json,.json" class="sr-only"></label></div>
     <p id="copia-estado" role="status"></p></section>
   <footer>Universidad de Jaén · Diseño de Software 2026–27. Apuntes propios para estudiar a partir del material de la asignatura; no es material oficial.</footer>
