@@ -47,7 +47,7 @@ Se conservan los 163 `id`. Todas las preguntas llevan ya su página.
 ### Estado
 
 Hechos los cinco pasos. 263 preguntas de test (33 o más por tema), 46 cortas,
-61 apartados de lección, 24 situaciones de patrones y los tres exámenes
+62 apartados de lección, 24 situaciones de patrones y los tres exámenes
 resueltos como propuesta. Prácticas se queda con 6 de test y 2 cortas: no es
 uno de los siete temas y no tiene lección.
 
