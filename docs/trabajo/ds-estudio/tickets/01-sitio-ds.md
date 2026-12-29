@@ -43,3 +43,26 @@ Se conservan los 163 `id`. Todas las preguntas llevan ya su página.
 - `t32-03`: la explicación citaba el mecanismo de las prácticas como si fuera del tema.
 - `t21-29`: se completa la explicación con creación perezosa e hilos.
 - `c-02`: el modelo se amplía con el wireflow, que es con lo que se confunde.
+
+### Estado
+
+Hechos los cinco pasos. 263 preguntas de test (33 o más por tema), 46 cortas,
+61 apartados de lección, 24 situaciones de patrones y los tres exámenes
+resueltos como propuesta. Prácticas se queda con 6 de test y 2 cortas: no es
+uno de los siete temas y no tiene lección.
+
+### Decisiones
+
+- Nota mínima del test: 0. El encargo no lo dice.
+- `ds/README.md` va en inglés, como pide `AGENTS.md`; el de `ipo/` está en español.
+- En el simulacro con el enunciado de 2026, el ejercicio 3 (base de datos, fuera
+  de temario) se sustituye por un boceto de interfaz propio, marcado como tal.
+- Sin resolver por pedir buscar bibliografía o webs: T1.1 p. 32, T2.1 p. 108 y T3.2 p. 43.
+- La regla de los años bisiestos (T4.1 p. 57) no está en las diapositivas; la solución la da como suposición.
+- El temario se contradice en dos puntos y la lección lo avisa: los ejes del
+  diagrama de secuencia (T1.2 p. 23) y si un Singleton admite subclases (T2.1 pp. 77 y 78).
+
+### Sin verificar
+
+- Entrar con Google de verdad y guardar en Firestore: probado con un Firebase simulado.
+- Las soluciones no las ha revisado el profesor.

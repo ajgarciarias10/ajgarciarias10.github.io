@@ -10,4 +10,4 @@ Trabajo abierto ahora mismo. Un enlace por ticket; el detalle vive en
 | [06. Actualizar capturas F1 y presentar Registro de Permisos](trabajo/portfolio-veracidad/tickets/06-actualizar-capturas-y-registro-permisos.md) | En revisión | `feature/portfolio-permisos-f1-capturas` |
 | [07. Menú de desarrollos activos](trabajo/portfolio-veracidad/tickets/07-menu-desarrollos-activos.md) | Publicado | `feature/active-projects-menu` |
 | [08. Rehacer el asistente de terminal](trabajo/portfolio-veracidad/tickets/08-asistente-de-terminal.md) | Publicado | `feature/active-projects-menu` |
-| [01. Sitio de estudio de Diseño de Software](trabajo/ds-estudio/tickets/01-sitio-ds.md) | En curso | `feature/ds-estudio` |
+| [01. Sitio de estudio de Diseño de Software](trabajo/ds-estudio/tickets/01-sitio-ds.md) | En revisión | `feature/ds-estudio` |
