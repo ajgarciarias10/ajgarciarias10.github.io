@@ -20,6 +20,8 @@
         activeTitle: 'active projects',
         study: 'study IPO',
         studyDesc: 'HCI tests and review',
+        studyDs: 'study DS',
+        studyDsDesc: 'Software design tests and problems',
         f1Desc: 'F1 league and live auctions',
         cleverDesc: 'Workouts and meals',
         contact: 'contact'
@@ -229,6 +231,8 @@
         activeTitle: 'desarrollos activos',
         study: 'estudio IPO',
         studyDesc: 'Tests y repaso de IPO',
+        studyDs: 'estudio DS',
+        studyDsDesc: 'Tests y problemas de Diseño de Software',
         f1Desc: 'Liga de F1 y subastas en directo',
         cleverDesc: 'Entrenos y comidas',
         contact: 'contacto'
