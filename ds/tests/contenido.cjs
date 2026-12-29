@@ -1,7 +1,9 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), cargar = require('./cargar.cjs');
-const { ctx, DS } = cargar(['preguntas-banco.js', 'cortas-datos.js', 'tarjetas-datos.js', 'rapidas-datos.js', 'patrones-datos.js', 'diagramas.js', 'problemas-datos.js', 'problemas-vista.js']);
+const { ctx, DS } = cargar(['preguntas-banco.js', 'preguntas-extra.js', 'lecciones-datos.js', 'cortas-datos.js', 'tarjetas-datos.js', 'rapidas-datos.js', 'patrones-datos.js', 'diagramas.js', 'problemas-datos.js', 'problemas-vista.js']);
 const cita = (tema, p, que) => assert.ok(DS.fuente(tema, p).existe, `${que}: la página ${p} no existe en ${tema}`);
+
+const DE_LECCION = Object.entries(ctx.DS_LECCIONES).flatMap(([t, l]) => l.flatMap(a => (a.dibujos || []).map(([n, d]) => [`${t} ${n}`, d])));
 
 test('cada pregunta de test cita su página y tiene tres opciones distintas', () => {
   for (const q of ctx.DS_TEST) {
@@ -13,6 +15,25 @@ test('cada pregunta de test cita su página y tiene tres opciones distintas', ()
 test('la correcta no se reconoce por ser la más larga', () => {
   const larga = ctx.DS_TEST.filter(q => q.o[0].length > Math.max(q.o[1].length, q.o[2].length)).length;
   assert.ok(larga / ctx.DS_TEST.length < 0.4, `${larga} de ${ctx.DS_TEST.length}`);
+});
+test('cada tema llega a 30 preguntas de test y 5 cortas, sin que la larga delate la correcta', () => {
+  for (const t of DS.IDS) {
+    const q = ctx.DS_TEST.filter(x => x.t === t), larga = q.filter(x => x.o[0].length > Math.max(x.o[1].length, x.o[2].length)).length;
+    assert.ok(q.length >= 30, `${t}: ${q.length} de test`); assert.ok(larga / q.length < 0.45, `${t}: ${larga} de ${q.length}`);
+    assert.equal(new Set(q.map(x => x.q)).size, q.length, t);
+    assert.ok(ctx.DS_CORTAS.filter(x => x.t === t).length >= 5, t);
+  }
+});
+test('los siete temas tienen lección: cada idea cita su página y cada apartado se comprueba', () => {
+  assert.deepEqual(Object.keys(ctx.DS_LECCIONES).sort(), [...DS.IDS].sort());
+  for (const t of DS.IDS) for (const a of ctx.DS_LECCIONES[t]) {
+    const donde = `${t} · ${a.titulo}`;
+    assert.ok(a.ideas.length >= 2 && a.ojo.length >= 1 && a.test.length >= 1, donde);
+    for (const x of [...a.ideas, ...a.ojo]) { assert.equal(x.length, 3, donde); cita(t, x[2], donde); }
+    if (a.tabla) { cita(t, a.tabla.p, donde); a.tabla.filas.forEach(f => assert.equal(f.length, a.tabla.cab.length, donde)); }
+    for (const id of a.test) assert.equal(ctx.DS_TEST.find(q => q.id === id)?.t, t, `${donde}: ${id}`);
+    for (const id of a.patrones || []) assert.ok(ctx.DS_PATRONES.some(p => p.id === id), `${donde}: ${id}`);
+  }
 });
 test('las cortas citan página, tienen modelo y al menos tres ideas', () => {
   for (const q of ctx.DS_CORTAS) { cita(q.t, q.p, q.id); assert.ok(q.r.length > 80 && q.k.length >= 3, q.id); }
@@ -61,7 +82,7 @@ test('problemas: los tres exámenes y los ejercicios, con pistas, solución y cr
   }
 });
 test('todos los diagramas se dibujan, con descripción y sin relaciones rotas', () => {
-  const D = [...ctx.DS_PATRONES.map(p => [p.id, p.dibujo]), ...ctx.DS_ENUNCIADOS.flatMap(e => e.dibujos), ...ctx.DS_PROBLEMAS.flatMap(p => [...(p.dado || []), ...(p.solucion?.dibujos || [])])];
+  const D = [...ctx.DS_PATRONES.map(p => [p.id, p.dibujo]), ...DE_LECCION, ...ctx.DS_ENUNCIADOS.flatMap(e => e.dibujos), ...ctx.DS_PROBLEMAS.flatMap(p => [...(p.dado || []), ...(p.solucion?.dibujos || [])])];
   assert.ok(D.length > 50);
   for (const [n, d] of D) {
     if (d.clases) for (const [a, b] of d.rel) assert.ok(d.clases[a] && b.split('+').every(x => d.clases[x]), `${n}: ${a}-${b}`);
@@ -70,7 +91,7 @@ test('todos los diagramas se dibujan, con descripción y sin relaciones rotas', 
   }
 });
 test('en los diagramas de clases nada se pisa: ni cajas entre sí, ni líneas sobre cajas o sobre otras líneas', () => {
-  const D = [...ctx.DS_PATRONES.map(p => [p.id, p.dibujo]), ...ctx.DS_ENUNCIADOS.flatMap(e => e.dibujos.map(d => [`${e.id} ${d[0]}`, d[1]])), ...ctx.DS_PROBLEMAS.flatMap(p => [...(p.dado || []), ...(p.solucion?.dibujos || [])].map(d => [`${p.id} ${d[0]}`, d[1]]))].filter(x => x[1].clases);
+  const D = [...ctx.DS_PATRONES.map(p => [p.id, p.dibujo]), ...DE_LECCION, ...ctx.DS_ENUNCIADOS.flatMap(e => e.dibujos.map(d => [`${e.id} ${d[0]}`, d[1]])), ...ctx.DS_PROBLEMAS.flatMap(p => [...(p.dado || []), ...(p.solucion?.dibujos || [])].map(d => [`${p.id} ${d[0]}`, d[1]]))].filter(x => x[1].clases);
   const mal = [];
   for (const [n, d] of D) {
     const { caja, lineas } = DS.dibujo.pintar(d), C = Object.entries(caja), seg = [];
