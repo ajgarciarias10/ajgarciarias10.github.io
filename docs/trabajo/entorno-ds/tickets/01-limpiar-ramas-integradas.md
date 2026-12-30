@@ -1,0 +1,55 @@
+# 01. Limpiar ramas integradas y preparar colaboración aislada para DS
+
+- **Rama de salida:** `origin/main`
+- **Rama de trabajo:** `fix/ds-branch-cleanup`
+- **Ficheros en propiedad:**
+  - `docs/BACKLOG.md`
+  - `docs/trabajo/entorno-ds/tickets/01-limpiar-ramas-integradas.md`
+- **No tocar:** Ramas con commits no integrados; cambios locales de cualquier worktree; `main`; código de DS y del portfolio.
+- **Agente y modelo:** GitHub Copilot, Auto.
+- **Terminado cuando:** Se retiren solo las ramas remotas cuya punta ya esté integrada en `main`, se conserven las ramas con trabajo único y quede registrado el procedimiento para aislar el acceso DS, incluida la información necesaria para invitar a la colaboradora.
+
+## Contexto
+
+El dueño pidió reducir las ramas generadas y preparar una forma de colaboración
+en la página de Diseño de Software (DS) sin dar acceso de escritura al portfolio
+personal. GitHub concede permisos de escritura al repositorio completo, no a
+carpetas. El contenido DS actual vive en `ds/` dentro del repositorio público
+del portfolio.
+
+## Qué hacer
+
+- Eliminar únicamente ramas remotas sin PR abierto cuya punta sea ancestro de
+  `main`.
+- Conservar las ramas con commits no integrados y todos los worktrees locales,
+  incluidos los de DS y los cambios pendientes de F1.
+- Documentar que el aislamiento efectivo requiere un repositorio separado y
+  que se necesita el usuario de GitHub de la amiga antes de invitarla.
+
+## Reglas que aplican
+
+Aplican `AGENTS.md` y `docs/agents/procedimiento.md`: ticket obligatorio, rama
+propia, no borrar trabajo ajeno, no integrar ni desplegar desde esta tarea.
+
+## Comentarios
+
+Se retiraron 15 ramas remotas con puntas integradas en `main`. Se conservaron
+las tres ramas restantes (`ajgarciarias10/exit-session-request`,
+`docs/clean-obsolete-branches` y `fix/portfolio-foodex-accuracy`) porque sus
+cambios no están integrados. No se borró ningún worktree ni rama local.
+
+GitHub no ofrece permisos de escritura por carpeta: dar acceso al repositorio
+del portfolio permitiría modificar cualquier ruta. Para aislar DS hace falta
+un repositorio independiente; se necesita el nombre de usuario de GitHub de la
+amiga antes de concederle acceso.
+
+## Informe
+
+TASK: Retirar ramas remotas integradas y documentar el acceso aislado a DS.
+BRANCH: `fix/ds-branch-cleanup`
+COMMIT: pendiente
+FILES CHANGED: `docs/BACKLOG.md`, `docs/trabajo/entorno-ds/tickets/01-limpiar-ramas-integradas.md`
+TESTS: `node --test tool/agent-guard.test.mjs`; referencias remotas comprobadas contra `main` antes de borrarlas.
+BLOCKERS OR FINDINGS: GitHub no admite permisos de escritura por carpeta; falta el usuario de GitHub de la amiga para invitarla al repositorio aislado.
+WHAT I DID NOT DO: No borré ramas con commits no integrados, ramas locales ni worktrees.
+NOT VERIFIED: No se ha creado el repositorio separado ni se ha comprobado una página DS alojada desde él.
