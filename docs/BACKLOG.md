@@ -13,4 +13,4 @@ Trabajo abierto ahora mismo. Un enlace por ticket; el detalle vive en
 | [01. Sitio de estudio de Diseño de Software](trabajo/ds-estudio/tickets/01-sitio-ds.md) | Publicado | `feature/ds-estudio` |
 | [01. Que IPO cargue sin esperas ni saltos](trabajo/ipo-carga/tickets/01-carga-sin-esperas.md) | Publicado | `feature/ipo-carga` |
 | [01. Lecciones completas, láminas, casos, guías y vídeos](trabajo/ds-casos/tickets/01-lecciones-laminas-casos-y-guias.md) | Publicado | `feature/ds-casos` |
-| [01. Limpiar ramas integradas y preparar colaboración aislada para DS](trabajo/entorno-ds/tickets/01-limpiar-ramas-integradas.md) | Bloqueado: falta usuario de GitHub | `fix/ds-branch-cleanup` |
+| [01. Limpiar ramas integradas y preparar colaboración aislada para DS](trabajo/entorno-ds/tickets/01-limpiar-ramas-integradas.md) | En revisión | `fix/ds-branch-cleanup` |

@@ -45,17 +45,17 @@ worktree: `feature/ipo-academia`, `feature/ipo-examen`,
 No se borró ningún worktree ni rama local activa.
 
 GitHub no ofrece permisos de escritura por carpeta: dar acceso al repositorio
-del portfolio permitiría modificar cualquier ruta. Para aislar DS hace falta
-un repositorio independiente; se necesita el nombre de usuario de GitHub de la
-amiga antes de concederle acceso.
+del portfolio permitiría modificar cualquier ruta. Se creó el repositorio
+independiente `ajgarciarias10/ds` y se envió a `acc00255` una invitación con
+permiso de escritura solo ahí. La invitación está pendiente de aceptación.
 
 ## Informe
 
 TASK: Retirar ramas remotas integradas y documentar el acceso aislado a DS.
 BRANCH: `fix/ds-branch-cleanup`
-COMMIT: `c4408e1`
+COMMIT: `c4408e1`, `5cb0eef`
 FILES CHANGED: `docs/BACKLOG.md`, `docs/trabajo/entorno-ds/tickets/01-limpiar-ramas-integradas.md`
 TESTS: `node --test tool/agent-guard.test.mjs`; referencias remotas comprobadas contra `main` antes de borrarlas.
-BLOCKERS OR FINDINGS: GitHub no admite permisos de escritura por carpeta; falta el usuario de GitHub de la amiga para invitarla al repositorio aislado.
-WHAT I DID NOT DO: No borré ramas con commits no integrados, ramas locales ni worktrees.
+BLOCKERS OR FINDINGS: GitHub no admite permisos de escritura por carpeta; la invitación a `acc00255` en el repositorio aislado está pendiente de aceptación.
+WHAT I DID NOT DO: No borré ramas con commits no integrados ni worktrees; conservé todas las ramas locales activas en sus worktrees.
 NOT VERIFIED: No se ha creado el repositorio separado ni se ha comprobado una página DS alojada desde él.
