@@ -50,7 +50,7 @@ tests/*.cjs` pasó (45 pruebas).
 
 TASK: Crear una copia aislada del sitio DS y ofrecer acceso solo a ese repo.
 BRANCH: `feature/ds-isolated-workspace`
-COMMIT: pendiente
+COMMIT: `ee67761`
 FILES CHANGED: `docs/BACKLOG.md`, `docs/trabajo/entorno-ds/tickets/02-repositorio-ds-aislado.md`
 TESTS: `node --test tests/*.cjs` — 45 pruebas pasan; el árbol de `ajgarciarias10/ds` coincide con los 60 archivos del subárbol `ds/`; Pages responde HTTP 200.
 BLOCKERS OR FINDINGS: La invitación de escritura para `acc00255` está pendiente de aceptación.
