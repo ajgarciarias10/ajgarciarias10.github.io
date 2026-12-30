@@ -12,4 +12,4 @@ Trabajo abierto ahora mismo. Un enlace por ticket; el detalle vive en
 | [08. Rehacer el asistente de terminal](trabajo/portfolio-veracidad/tickets/08-asistente-de-terminal.md) | Publicado | `feature/active-projects-menu` |
 | [01. Sitio de estudio de Diseño de Software](trabajo/ds-estudio/tickets/01-sitio-ds.md) | Publicado | `feature/ds-estudio` |
 | [01. Que IPO cargue sin esperas ni saltos](trabajo/ipo-carga/tickets/01-carga-sin-esperas.md) | Publicado | `feature/ipo-carga` |
-| [01. Lecciones completas, láminas, casos, guías y vídeos](trabajo/ds-casos/tickets/01-lecciones-laminas-casos-y-guias.md) | En revisión | `feature/ds-casos` |
+| [01. Lecciones completas, láminas, casos, guías y vídeos](trabajo/ds-casos/tickets/01-lecciones-laminas-casos-y-guias.md) | Publicado | `feature/ds-casos` |
