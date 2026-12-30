@@ -47,7 +47,7 @@ amiga antes de concederle acceso.
 
 TASK: Retirar ramas remotas integradas y documentar el acceso aislado a DS.
 BRANCH: `fix/ds-branch-cleanup`
-COMMIT: pendiente
+COMMIT: `c4408e1`
 FILES CHANGED: `docs/BACKLOG.md`, `docs/trabajo/entorno-ds/tickets/01-limpiar-ramas-integradas.md`
 TESTS: `node --test tool/agent-guard.test.mjs`; referencias remotas comprobadas contra `main` antes de borrarlas.
 BLOCKERS OR FINDINGS: GitHub no admite permisos de escritura por carpeta; falta el usuario de GitHub de la amiga para invitarla al repositorio aislado.
