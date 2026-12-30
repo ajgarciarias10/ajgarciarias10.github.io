@@ -53,6 +53,6 @@
   const sitio = document.getElementById('tests');
   if (sitio) sitio.append(panel); else document.querySelector('main > header').after(panel);
   render();
-  window.addEventListener('pageshow', render);
+  window.addEventListener('pageshow', e => { if (e.persisted) render(); });
   window.addEventListener('ipo-progress', render);
 })();

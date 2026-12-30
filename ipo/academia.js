@@ -8,7 +8,7 @@
   const TIPOS = { hoy: 'Repaso de hoy', practica: 'Práctica', fondo: 'Repaso a fondo', simulacro: 'Simulacro V/F', intruso: '¿Cuál sobra?', tarjetas: 'Tarjetas', escribir: 'Escribir', vf: 'Verdadero o falso', huecos: 'Completar', relacionar: 'Relacionar', clasificar: 'Clasificar', ordenar: 'Ordenar' };
 
   function hoy() {
-    const h = A.hoy(), { racha } = A.actividad(), temas = A.TEMAS.map(t => A.tema(t)), primera = !A.actividad().dias.size && !Object.keys(M.data.cards).length;
+    const d = A.cargar(), h = A.hoy(d), { racha, dias } = A.actividad(d), temas = A.TEMAS.map(t => A.tema(t, d)), primera = !dias.size && !Object.keys(M.data.cards).length;
     const cta = h.ahora || h.paso, fecha = FECHA_LARGA.format(new Date());
     $('hoy').innerHTML = `<p class="muted ac-fecha">${esc(fecha[0].toUpperCase() + fecha.slice(1))}${racha > 1 ? ` · ${racha} días seguidos estudiando` : ''}</p>
       <h1>${h.ahora ? 'Tu clase de hoy' : 'Clase de hoy terminada'}</h1>
@@ -20,7 +20,8 @@
   }
 
   function listaTemas() {
-    $('temas').innerHTML = `<ol class="ac-temas">${A.TEMAS.map(n => A.tema(n)).map(t => `<li><a class="card" href="temas.html?tema=${t.tema}">${marca(t.superado, t.tema)}<div><h2>${esc(t.titulo)}</h2>
+    const d = A.cargar();
+    $('temas').innerHTML = `<ol class="ac-temas">${A.TEMAS.map(n => A.tema(n, d)).map(t => `<li><a class="card" href="temas.html?tema=${t.tema}">${marca(t.superado, t.tema)}<div><h2>${esc(t.titulo)}</h2>
       <p>${t.superado ? 'Tema superado' : t.avance ? `Sigue: ${esc(t.siguiente.titulo.toLowerCase())}` : 'Sin empezar'} · ${t.hechos} de ${t.pasos.length} pasos</p></div>${barra(t.avance, `Avance del tema ${t.tema}`)}</a></li>`).join('')}</ol>`;
   }
   function detalleTema(n) {

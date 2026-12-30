@@ -14,6 +14,7 @@ const shuffle = values => {
 const isGlobal = typeof BANCO_GLOBAL !== 'undefined';
 const QUESTIONS = isGlobal ? BANCO_GLOBAL.map(q => ({ ...q, bloque: q.bloqueIndex }))
   : BANCO.map(q => ({ ...q, tema: TEMA }));
+const BY_ID = new Map(QUESTIONS.map(q => [IPOStudy.identity(q), q]));
 let activeScope = 'all';
 let activeTema = isGlobal ? (new URLSearchParams(location.search).get('tema') || 'all') : TEMA;
 if (isGlobal && activeTema !== 'all' && !QUESTIONS.some(q => String(q.tema) === activeTema)) activeTema = 'all';
@@ -91,7 +92,7 @@ function openSession(fresh = false) {
 }
 function syncSession() {
   sessionHistory = session.responses.map((answer, i) => {
-    const question = QUESTIONS.find(q => IPOStudy.identity(q) === session.ids[i]);
+    const question = BY_ID.get(session.ids[i]);
     const option = question?.opciones?.[answer];
     return question && option && { question, order: session.orders?.[i] || [], answer, isCorrect: option.correcta };
   }).filter(Boolean).reverse();
@@ -100,7 +101,7 @@ function syncSession() {
   streak = 0;
   for (const entry of sessionHistory) { if (!entry.isCorrect) break; streak++; }
   failedIds = new Set(IPOStudy.eligible(getMatchingPool(), true).map(q => q.id ?? q.globalId));
-  currentQuestion = QUESTIONS.find(q => IPOStudy.identity(q) === session.ids[session.index]);
+  currentQuestion = BY_ID.get(session.ids[session.index]);
   currentOrder = Array.isArray(session.orders?.[session.index]) ? session.orders[session.index] : [];
   currentAnswer = session.responses[session.index] ?? null;
   if (currentQuestion && currentAnswer !== null && !currentQuestion.opciones[currentAnswer]) {
@@ -140,7 +141,7 @@ function exportCurrentTestJSON() {
     nota: session ? Number(((countCorrect / (session.ids.length || 1)) * 10).toFixed(1)) : 0,
     completado: Boolean(session?.completed),
     preguntas: session ? session.ids.map((id, i) => {
-      const q = QUESTIONS.find(item => IPOStudy.identity(item) === id);
+      const q = BY_ID.get(id);
       const resp = session.responses[i];
       return {
         enunciado: q ? q.enunciado : id,

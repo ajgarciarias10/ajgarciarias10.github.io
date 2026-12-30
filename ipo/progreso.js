@@ -11,7 +11,13 @@ window.IPOStudy = (() => {
     data = { version: 1, answers: {}, sessions: {}, weeks: {} };
   }
   data.history ||= [];
-  const identity = q => JSON.stringify([String(q.tema), q.enunciado]);
+  // Se consulta miles de veces por página: calcularla una sola vez por pregunta.
+  const identities = new WeakMap();
+  const identity = q => {
+    let id = identities.get(q);
+    if (id === undefined) identities.set(q, id = JSON.stringify([String(q.tema), q.enunciado]));
+    return id;
+  };
   const week = (d = new Date()) => {
     const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate());
     monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
@@ -69,7 +75,7 @@ window.IPOStudy = (() => {
       existing.orders = existing.orders.slice(0, existing.ids.length);
       if (!Number.isInteger(existing.index)) existing.index = existing.responses.length;
       existing.completed = Boolean(existing.completed);
-      const known = new Set(pool.map(identity));
+      const known = new Map(pool.map(q => [identity(q), q]));
       for (let i = existing.ids.length - 1; i >= 0; i--) {
         if (!known.has(existing.ids[i])) {
           existing.ids.splice(i, 1); existing.orders.splice(i, 1);
@@ -77,7 +83,7 @@ window.IPOStudy = (() => {
         }
       }
       existing.ids.forEach((id, i) => {
-        const question = pool.find(q => identity(q) === id);
+        const question = known.get(id);
         const order = existing.orders[i];
         if (!Array.isArray(order) || order.length !== question.opciones.length || new Set(order).size !== question.opciones.length || order.some(n => !Number.isInteger(n) || n < 0 || n >= question.opciones.length)) {
           existing.orders[i] = shuffle(question.opciones.map((_, n) => n));
