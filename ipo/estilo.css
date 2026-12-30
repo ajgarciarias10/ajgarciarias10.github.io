@@ -683,6 +683,9 @@ img { max-width: 100%; }
 }
 .pill-tab:hover { background: var(--surface-hover); color: var(--text-primary) !important; }
 .pill-tab.active { background: var(--brand-soft); color: var(--brand) !important; }
+.temas-mezcla { margin-bottom: 8px; }
+.temas-mezcla .pill-tab { min-height: 40px; }
+.temas-mezcla .pill-tab[aria-pressed="true"]::before { content: '✓ '; }
 
 .question-card { padding: 30px; }
 .question-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

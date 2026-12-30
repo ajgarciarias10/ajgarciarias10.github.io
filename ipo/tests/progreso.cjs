@@ -234,3 +234,47 @@ test('questions without a syllabus page never come up, not even to correct an ol
   app.data.answers[app.identity(suelta)] = { correct: false, at: 1, tema: suelta.tema };
   assert.ok(!app.eligible(pool, true).includes(suelta));
 });
+test('the mixed test combines the chosen topics, remembers them and keeps storage bounded', () => {
+  const html = fs.readFileSync(path.join(root, 'generador.html'), 'utf8');
+  const store = new Map();
+  function boot(search = '') {
+    const elements = new Map();
+    const element = () => ({ classList: { add() {}, remove() {}, toggle() {} }, focus() {}, before() {}, after() {},
+      setAttribute() {}, textContent: '', innerHTML: '', children: [], hidden: false,
+      parentElement: { classList: { add() {}, remove() {}, toggle() {} } } });
+    [...html.matchAll(/id="([^"]+)"/g)].forEach(m => elements.set(m[1], element()));
+    ['test-progress', 'test-save', 'test-status'].forEach(id => elements.set(id, element()));
+    const document = { documentElement: { dataset: {} }, getElementById: id => elements.get(id) || null,
+      querySelector: element, querySelectorAll: () => [], createElement: element, activeElement: { tagName: 'BODY' } };
+    const context = vm.createContext({ document, location: { search, pathname: '/' }, history: { replaceState() {} },
+      URLSearchParams, Date, Math, JSON, Set, Event,
+      localStorage: { getItem: k => store.get(k) || null, setItem: (k, v) => store.set(k, v) } });
+    context.window = context; context.addEventListener = () => {}; context.dispatchEvent = () => {};
+    [...html.matchAll(/data-ipo-script="([^"]+)"/g)].map(m => m[1]).filter(f => !f.startsWith('cuenta'))
+      .forEach(f => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), context));
+    return code => vm.runInContext(code, context);
+  }
+  const themes = '[...new Set(session.ids.map(id => JSON.parse(id)[0]))].sort((a, b) => a - b).join()';
+  let run = boot();
+  assert.equal(run('activeTema'), 'all');
+  ['7', '2', '5'].forEach(t => run(`toggleTema('${t}')`));
+  assert.equal(run('activeTema'), '2,5,7');
+  assert.equal(run('session.ids.length'), 40);
+  assert.ok(run(themes).split(',').every(t => ['2', '5', '7'].includes(t)));
+  // Solo queda guardada la mezcla abierta, no las intermedias.
+  assert.equal(run(`Object.keys(IPOStudy.data.sessions).filter(k => JSON.parse(k)[1].includes(',')).length`), 1);
+  run('handleAnswer(0)');
+  const first = run('session.ids[0]');
+  run(`toggleTema('9')`); run(`toggleTema('9')`);
+  assert.equal(run('session.ids[0]'), first, 'an unfinished mix is resumed');
+  assert.equal(run('session.responses.length'), 1);
+  run = boot();
+  assert.equal(run('activeTema'), '2,5,7', 'the selection survives a reload');
+  assert.equal(run('session.ids[0]'), first);
+  run(`toggleTema('2'); toggleTema('5'); toggleTema('7')`);
+  assert.equal(run('activeTema'), 'all', 'removing the last topic goes back to all');
+  assert.equal(boot('?tema=8,3,99')('activeTema'), '3,8');
+  assert.equal(boot('?tema=all')('activeTema'), 'all');
+  run = boot(); run(`toggleTema('4')`);
+  assert.equal(boot('?fallos=1')('activeTema'), 'all', 'pending errors cover every topic');
+});

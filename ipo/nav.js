@@ -29,7 +29,7 @@
   }
   /* Tema al que pertenece la página, para poder volver a él. */
   function temaDe(pagina) {
-    var n = (pagina.match(/^tema-(\d+)\.html$/) || location.search.match(/[?&]tema=(\d+)/) || [])[1];
+    var n = (pagina.match(/^tema-(\d+)\.html$/) || location.search.match(/[?&]tema=(\d+)(?=&|$)/) || [])[1];
     var tipo = pagina === 'problemas.html' && (location.search.match(/[?&]tipo=(\w+)/) || [])[1];
     return n || { tareas: 4, fallos: 6, recorrido: 9 }[tipo] || null;
   }
@@ -48,7 +48,8 @@
     }).join('');
     var tema = temaDe(current), sub = '';
     if (tema) sub = current === 'temas.html' ? '<a href="temas.html">← Todos los temas</a>' : '<a href="temas.html?tema=' + tema + '">← Tema ' + tema + '</a>';
-    else if (seccion) sub = seccion.paginas.map(function (p) {
+    if (tema) sub += '<a href="generador.html"' + (current === 'generador.html' ? ' class="is-active" aria-current="page"' : '') + '>Test mezclado</a>';
+    if (!tema && seccion) sub = seccion.paginas.map(function (p) {
       return '<a href="' + p[0] + '"' + (p[0] === current ? ' class="is-active" aria-current="page"' : '') + '>' + p[1] + '</a>';
     }).join('');
 

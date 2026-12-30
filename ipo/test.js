@@ -16,9 +16,18 @@ const QUESTIONS = isGlobal ? BANCO_GLOBAL.map(q => ({ ...q, bloque: q.bloqueInde
   : BANCO.map(q => ({ ...q, tema: TEMA }));
 const BY_ID = new Map(QUESTIONS.map(q => [IPOStudy.identity(q), q]));
 let activeScope = 'all';
-let activeTema = isGlobal ? (new URLSearchParams(location.search).get('tema') || 'all') : TEMA;
-if (isGlobal && activeTema !== 'all' && !QUESTIONS.some(q => String(q.tema) === activeTema)) activeTema = 'all';
+IPOStudy.data.settings ||= {};
+const TEMAS_BANCO = [...new Set(QUESTIONS.map(q => String(q.tema)))].sort((a, b) => a - b);
+// 'all', un tema ('3') o varios ordenados ('2,5,7'): así la misma mezcla es siempre la misma sesión.
+function normalizeTemas(value) {
+  const wanted = String(value || '').split(',').map(t => t.trim());
+  const chosen = TEMAS_BANCO.filter(t => wanted.includes(t));
+  return !chosen.length || chosen.length === TEMAS_BANCO.length ? 'all' : chosen.join(',');
+}
 let onlyFailed = new URLSearchParams(location.search).get('fallos') === '1';
+// El repaso de fallos enlaza sin tema y cuenta los de todos: ahí no se aplica la última selección.
+let activeTema = isGlobal ? normalizeTemas(new URLSearchParams(location.search).get('tema')
+  || (onlyFailed ? 'all' : IPOStudy.data.settings.temas)) : TEMA;
 let correctionIds = null; // identities of the questions being corrected (null = normal test)
 const correctionKey = isGlobal ? 'global' : TEMA;
 let currentQuestion = null;
@@ -31,17 +40,33 @@ let failedIds = new Set();
 let sessionHistory = [];
 let session;
 // Modo repetible (por defecto): los tests incluyen también las preguntas ya acertadas.
-IPOStudy.data.settings ||= {};
 let repeatMode = IPOStudy.data.settings.repeat !== false;
 const labelBlock = q => isGlobal ? q.bloqueNombre : BLOQUES[q.bloque];
 function getMatchingPool() {
   if (correctionIds) return QUESTIONS.filter(q => correctionIds.has(IPOStudy.identity(q)));
-  return QUESTIONS.filter(q => (activeTema === 'all' || String(q.tema) === activeTema) &&
+  const temas = activeTema.split(',');
+  return QUESTIONS.filter(q => (activeTema === 'all' || temas.includes(String(q.tema))) &&
     (activeScope === 'all' || q.bloque === Number(activeScope)));
 }
 function sessionKey() {
   const corr = correctionIds ? [...correctionIds].sort().join('|') : null;
   return JSON.stringify([isGlobal ? 'global' : TEMA, activeTema, activeScope, onlyFailed, corr, repeatMode ? 'repetible' : 'sin-acertadas']);
+}
+// Marca o desmarca un tema. Desde «Todo», empieza una mezcla nueva con ese tema.
+function toggleTema(tema) {
+  const now = activeTema === 'all' ? [] : activeTema.split(',');
+  changeTemas(tema === 'all' ? 'all' : (now.includes(tema) ? now.filter(t => t !== tema) : [...now, tema]).join(','));
+}
+function changeTemas(value) {
+  // Una mezcla solo se conserva a medias: guardar cada combinación llenaría el progreso.
+  const inProgress = session.responses.length > 0 && !session.completed;
+  if (activeTema.includes(',') && !inProgress) delete IPOStudy.data.sessions[sessionKey()];
+  leaveCorrection();
+  activeTema = normalizeTemas(value);
+  IPOStudy.data.settings.temas = activeTema;
+  if (location.search) history.replaceState(null, '', location.pathname);
+  openSession();
+  IPOStudy.save();
 }
 function pendingFailures() {
   if (!session) return [];
@@ -215,7 +240,17 @@ function renderProgress() {
     }
   }
   renderSaveStatus();
-  document.querySelectorAll('.pill-tab').forEach(t => t.classList.toggle('active', t.dataset.tema === activeTema));
+  document.querySelectorAll('.pill-tab').forEach(t => {
+    const on = t.dataset.tema === activeTema || activeTema.split(',').includes(t.dataset.tema);
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-pressed', on);
+  });
+  if ($('temas-elegidos')) {
+    const temas = activeTema.split(','), total = getMatchingPool().filter(q => q.pagina !== null).length;
+    $('temas-elegidos').textContent = activeTema === 'all' ? 'Ahora: todos los temas.'
+      : temas.length === 1 ? `Ahora: solo el tema ${temas[0]}. Toca otro para mezclarlo.`
+      : `Ahora: temas ${temas.slice(0, -1).join(', ')} y ${temas.at(-1)}${correctionIds ? ', corrigiendo fallos' : ` · ${total} preguntas`}.`;
+  }
 }
 
 let renderedKey = null, renderedAnswer = null;
@@ -396,13 +431,13 @@ document.querySelectorAll('.pill-tab').forEach(tab => {
   const available = theme === 'all' || QUESTIONS.some(q => String(q.tema) === theme);
   tab.hidden = !available;
   if (available && theme === 'all') {
-    const count = QUESTIONS.length;
+    const count = QUESTIONS.filter(q => q.pagina !== null).length;
     tab.textContent = `Todo (${count})`;
   } else if (available && /^\d+$/.test(theme)) {
-    const count = QUESTIONS.filter(q => String(q.tema) === theme).length;
+    const count = QUESTIONS.filter(q => q.pagina !== null && String(q.tema) === theme).length;
     tab.textContent = `Tema ${theme} (${count})`;
   }
-  if (available) tab.onclick = () => { leaveCorrection(); activeTema = theme; openSession(); };
+  if (available) tab.onclick = () => toggleTema(theme);
 });
 window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;

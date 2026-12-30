@@ -18,13 +18,13 @@
 <body>
 <main>
   <header>
-    <h1>Practicar</h1>
-    <p class="lead">Elige un tema y empieza. Las preguntas se centran en aplicar y relacionar conceptos.</p>
+    <h1>Test mezclado</h1>
+    <p class="lead">Toca los temas que quieras mezclar. Vuelve a tocar uno para quitarlo.</p>
   </header>
 
   <!-- Píldoras de filtrado por tema -->
-  <nav class="pill-tabs" aria-label="Seleccionar tema">
-      <button class="pill-tab active" data-tema="all">Mezcladas</button>
+  <div class="pill-tabs temas-mezcla" role="group" aria-label="Temas que se mezclan">
+      <button class="pill-tab active" data-tema="all">Todo</button>
     <button class="pill-tab" data-tema="1">Tema 1</button>
     <button class="pill-tab" data-tema="2">Tema 2</button>
     <button class="pill-tab" data-tema="3">Tema 3</button>
@@ -35,7 +35,8 @@
     <button class="pill-tab" data-tema="8" hidden>Tema 8</button>
     <button class="pill-tab" data-tema="9" hidden>Tema 9</button>
     <button class="pill-tab" data-tema="10" hidden>Tema 10</button>
-  </nav>
+  </div>
+  <p id="temas-elegidos" class="muted" role="status"></p>
 
   <!-- Barra de control y estadísticas en vivo -->
   <div class="gen-bar">
