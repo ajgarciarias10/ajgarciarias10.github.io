@@ -4,7 +4,7 @@
    restauración y conflictos con dos dispositivos. */
 window.crearCuentaDS = ({ api, storage, domains, notify = () => {}, schedule = setTimeout, cancel = clearTimeout }) => {
   // Las mismas que DS.almacen.CLAVES: aquí todavía no se ha cargado (lo comprueba una prueba).
-  const keys = ['ds_tests_v1', 'ds_cortas_v1', 'ds_memoria_v1', 'ds_lecciones_v1', 'ds_problemas_v1', 'ds_examen_v1'];
+  const keys = ['ds_tests_v1', 'ds_cortas_v1', 'ds_memoria_v1', 'ds_lecciones_v1', 'ds_problemas_v1', 'ds_casos_v1', 'ds_examen_v1'];
   const MAX_PENDING = 10, RETRY_MS = [5000, 15000, 30000, 60000];
   const STALE = 'El progreso cambió en otra pestaña. Recarga esta página para continuar con la versión más reciente.';
   const emptyCache = () => ({ revision: '', pending: [], values: {}, dirty: false });

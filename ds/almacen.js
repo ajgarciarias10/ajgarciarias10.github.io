@@ -8,6 +8,7 @@ DS.almacen = (() => {
     ds_memoria_v1: () => ({ version: 1, tarjetas: {}, rapidas: {}, historial: [] }),
     ds_lecciones_v1: () => ({ version: 1, temas: {} }),
     ds_problemas_v1: () => ({ version: 1, problemas: {} }),
+    ds_casos_v1: () => ({ version: 1, casos: {} }),
     ds_examen_v1: () => ({ version: 1, actual: null, historial: [] })
   };
   const CLAVES = Object.keys(INICIAL), cache = {}, danadas = new Set();

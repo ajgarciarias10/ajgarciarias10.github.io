@@ -8,7 +8,7 @@ DS.academia = (() => {
     const cortas = Object.values(leer('ds_cortas_v1').respuestas).filter(r => r.t === t && r.nota >= 0.5).length;
     if (window.DS_LECCIONES?.[t]) {
       const l = leer('ds_lecciones_v1').temas[t], n = DS_LECCIONES[t].length;
-      lista.push({ id: 'leccion', titulo: 'Estudiar la lección', href: url('leccion.html', t), hecho: Boolean(l?.hecha), avance: (l?.paso || 0) / n, detalle: l?.hecha ? 'Lección terminada' : `${l?.paso || 0} de ${n} apartados` });
+      lista.push({ id: 'leccion', titulo: 'Estudiar la lección', href: url('leccion.html', t), hecho: (l?.paso || 0) >= n, avance: (l?.paso || 0) / n, detalle: (l?.paso || 0) >= n ? 'Lección terminada' : `${l?.paso || 0} de ${n} apartados` });
     }
     if (window.DS_TARJETAS?.[t]) {
       const c = DS.repaso.tarjetas([t]), v = c.filter(x => leer('ds_memoria_v1').tarjetas[x.id]).length;
@@ -31,6 +31,10 @@ DS.academia = (() => {
     }
     const paso = DS.IDS.map(tema).find(t => !t.superado)?.siguiente;
     if (paso) lista.push({ titulo: `${paso.titulo} · ${paso.tema}`, detalle: paso.detalle, href: paso.href, hecho: false });
+    // Un caso práctico cuando ya se han estudiado sus temas.
+    const casos = leer('ds_casos_v1').casos, leida = t => pasos(t).find(p => p.id === 'leccion')?.hecho;
+    const caso = (window.DS_CASOS || []).find(c => casos[c.id] && !casos[c.id].hecho && casos[c.id].paso) || (window.DS_CASOS || []).find(c => !casos[c.id]?.hecho && c.temas.every(leida));
+    if (caso) lista.push({ titulo: `Caso práctico: ${caso.titulo}`, detalle: caso.corto, href: `casos.html?id=${caso.id}`, hecho: false });
     const mal = Object.values(leer('ds_tests_v1').respuestas).filter(r => r.ok === false).length;
     if (mal >= META.fallos) lista.push({ titulo: 'Corregir preguntas falladas', detalle: `Tienes ${mal} pendientes`, href: 'test.html?fallos=1', hecho: false });
     const ex = leer('ds_examen_v1'), dias = DS.diasHasta(DS.EXAMEN);

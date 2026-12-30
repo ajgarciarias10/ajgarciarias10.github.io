@@ -774,3 +774,34 @@ button.modo:hover { background: var(--brand-soft); border-color: var(--brand); c
 .cuenta [data-email] { overflow-wrap: anywhere; }
 .cuenta.es-aviso { border-color: var(--warning); }
 .cuenta [data-nota] { margin: 14px 0 0; font-size: 0.9rem; }
+
+/* Láminas, guías, casos y vídeos */
+.lam-cita { display: inline; min-height: 0; padding: 3px 2px; border: 0; background: none; box-shadow: none; color: var(--brand); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lam-cita:hover { background: none; color: var(--brand-hover); }
+.laminas { margin: 20px 0; }
+.laminas h3 { margin: 0 0 8px; font-size: 1rem; }
+.lam-tira { display: flex; gap: 12px; overflow-x: auto; padding: 4px 4px 12px; }
+.lam-tira button { flex: none; display: grid; gap: 6px; width: 252px; padding: 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-muted); color: var(--text-secondary); font-size: 0.82rem; font-weight: 500; }
+.lam-tira img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border-radius: 4px; }
+.lam-visor img { display: block; height: auto; margin: 0 auto; background: #fff; }
+.lam-pie { margin: 0; padding: 6px 12px; font-size: 0.9rem; color: var(--text-secondary); }
+.guia, .guia-mini, .migas { list-style: none; padding: 0; }
+.guia-paso h2 { margin-top: 0; }
+.guia-paso h3, #detector h3 { margin: 16px 0 4px; font-size: 0.95rem; }
+.guia-paso .modelo { margin: 4px 0; }
+.guia-paso ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+.guia-mini li + li { border-top: 1px solid var(--border); }
+.guia-mini summary { min-height: 46px; display: flex; align-items: center; cursor: pointer; font-weight: 500; }
+.guia-mini p { margin: 0 0 12px; }
+.migas { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; font-size: 0.9rem; }
+.migas li + li::before { content: '›'; margin-right: 6px; color: var(--text-muted); }
+button.opcion.opcion-lisa { display: block; }
+.leccion pre { overflow-x: auto; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-muted); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.6; }
+.leccion pre code { padding: 0; background: none; border: 0; font: inherit; }
+.leccion pre:focus-visible { outline: 2px solid var(--brand); }
+.video { margin: 0; padding: 12px 0; border-top: 1px solid var(--border); }
+.video small { display: block; margin-top: 2px; }
+.video-marco { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-md); margin-bottom: 14px; }
+.guia-paso .cita { white-space: normal; }
+.guia-mini summary::before { content: '+'; width: 20px; color: var(--brand); font-weight: 600; }
+.guia-mini details[open] summary::before { content: '−'; }

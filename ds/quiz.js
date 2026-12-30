@@ -1,7 +1,8 @@
 'use strict';
 /* Preguntas de elegir una opción. La usan los tests, las lecciones, Memorizar y Patrones.
    Al contestar solo cambia la propia pregunta: la página no se vuelve a pintar ni salta.
-   preguntas: [{ texto, opciones: [{ texto, ok, valor }], porque, cita, etiqueta }] */
+   preguntas: [{ texto, opciones: [{ texto, ok, valor, porque }], porque, cita, etiqueta, extra }]
+   El porqué puede ser de la pregunta o de cada opción. extra: HTML que se enseña al contestar. */
 DS.quiz = (el, { preguntas, inicio = 0, alResponder = () => {}, alAcabar, textoFin = 'Ver resultado' }) => {
   const esc = DS.esc, LETRAS = 'ABCDEF';
   let i = inicio, respondida = false;
@@ -26,8 +27,8 @@ DS.quiz = (el, { preguntas, inicio = 0, alResponder = () => {}, alAcabar, textoF
     alResponder(i, q.opciones[n], q);
     const ultima = i === preguntas.length - 1, pie = el.querySelector('.q-pie');
     el.querySelector('progress').value = i + 1;
-    pie.innerHTML = `<div class="aviso ${ok ? 'es-ok' : 'es-mal'}"><strong>${ok ? 'Bien.' : 'No.'}</strong> ${esc(q.porque)} <span class="cita">${esc(q.cita)}</span></div><button type="button">${ultima ? esc(textoFin) : 'Siguiente'}</button>`;
-    const sig = pie.querySelector('button');
+    pie.innerHTML = `<div class="aviso ${ok ? 'es-ok' : 'es-mal'}"><strong>${ok ? 'Bien.' : 'No.'}</strong> ${esc(q.opciones[n].porque || q.porque)} <span class="cita">${esc(q.cita)}</span></div><button type="button">${ultima ? esc(textoFin) : 'Siguiente'}</button>${q.extra || ''}`;
+    const sig = pie.querySelector(':scope > button');
     sig.onclick = () => { if (ultima) alAcabar(); else { i++; pintar(true); } };
     sig.focus({ preventScroll: true });
     if (sig.getBoundingClientRect().bottom > innerHeight) sig.scrollIntoView({ block: 'end' });

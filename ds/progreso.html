@@ -21,18 +21,23 @@
   <section class="card"><h2>Copia de seguridad</h2><p>Sin cuenta, tu progreso solo está en este navegador. Guarda una copia para llevarla a otro sitio o por si se borra.</p>
     <div class="actions"><button type="button" id="exportar">Exportar copia</button><label class="button secondary">Importar copia<input type="file" id="importar" accept="application/json,.json" class="sr-only"></label></div>
     <p id="copia-estado" role="status"></p></section>
+  <section class="card" id="laminas"><h2>Láminas del temario</h2><p>Carga tu archivo <code>laminas.dsfotos</code> y verás las diapositivas junto a cada explicación. Se guardan solo en este navegador: no se suben a la cuenta ni a la web. Hazlo una vez en cada dispositivo.</p>
+    <p data-hay></p><div class="actions"><label class="button">Cargar láminas<input type="file" accept=".dsfotos" class="sr-only"></label><button type="button" class="secondary" data-borrar hidden>Quitar láminas</button></div>
+    <p role="status"></p></section>
   <footer>Universidad de Jaén · Diseño de Software 2026–27. Apuntes propios para estudiar a partir del material de la asignatura; no es material oficial.</footer>
   <noscript><p class="card">Activa JavaScript para estudiar aquí.</p></noscript>
 </main>
 <script type="text/plain" data-ds="curso.js"></script>
 <script type="text/plain" data-ds="nucleo.js"></script>
 <script type="text/plain" data-ds="almacen.js"></script>
+<script type="text/plain" data-ds="laminas.js"></script>
 <script type="text/plain" data-ds="preguntas-banco.js"></script>
 <script type="text/plain" data-ds="preguntas-extra.js"></script>
 <script type="text/plain" data-ds="cortas-datos.js"></script>
 <script type="text/plain" data-ds="tarjetas-datos.js"></script>
 <script type="text/plain" data-ds="repaso-logica.js"></script>
 <script type="text/plain" data-ds="lecciones-datos.js"></script>
+<script type="text/plain" data-ds="casos-datos.js"></script>
 <script type="text/plain" data-ds="academia-logica.js"></script>
 <script type="text/plain" data-ds="academia.js"></script>
 <script src="arranque.js"></script>

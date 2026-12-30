@@ -98,3 +98,16 @@ test('simulacro completo con los enunciados reales: 5 de teoría y 5 de problema
     a.problemas[0].justificado = false; r = X.resumen(a, problema); assert.equal(r.total, 8, 'sin justificar no puntúa');
   }
 });
+test('un caso práctico entra en Hoy cuando sus temas están leídos, y sale al terminarlo', () => {
+  const { ctx, DS } = cargar(['preguntas-banco.js', 'preguntas-extra.js', 'cortas-datos.js', 'lecciones-datos.js', 'casos-datos.js', 'academia-logica.js']), hay = () => DS.academia.hoy().lista.find(x => x.titulo.startsWith('Caso práctico'));
+  assert.equal(hay(), undefined);
+  DS.almacen.leer('ds_lecciones_v1').temas['T1.2'] = { paso: ctx.DS_LECCIONES['T1.2'].length, vistos: [], hecha: true };
+  assert.equal(hay().href, 'casos.html?id=gimnasio');
+  DS.almacen.leer('ds_casos_v1').casos.gimnasio = { hecho: true, paso: 6 }; assert.equal(hay(), undefined);
+  DS.almacen.leer('ds_casos_v1').casos.cine = { hecho: false, paso: 2 }; assert.equal(hay().href, 'casos.html?id=cine', 'lo empezado va primero');
+});
+test('si una lección crece, deja de contar como terminada hasta ver lo nuevo', () => {
+  const { ctx, DS } = cargar(['preguntas-banco.js', 'preguntas-extra.js', 'cortas-datos.js', 'lecciones-datos.js', 'academia-logica.js']), n = ctx.DS_LECCIONES['T2.1'].length;
+  DS.almacen.leer('ds_lecciones_v1').temas['T2.1'] = { paso: n - 1, hecha: true, vistos: [] };
+  const l = DS.academia.pasos('T2.1')[0]; assert.equal(l.hecho, false); assert.equal(l.detalle, `${n - 1} de ${n} apartados`);
+});

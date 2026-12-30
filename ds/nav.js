@@ -6,7 +6,7 @@
   var SECCIONES = [
     { href: 'index.html', label: 'Hoy', paginas: [] },
     { href: 'temas.html', label: 'Temas', otras: ['leccion.html'], paginas: [['temas.html', 'Por temas'], ['test.html', 'Test'], ['memorizar.html', 'Memorizar'], ['patrones.html', 'Patrones']] },
-    { href: 'examen.html', label: 'Examen', paginas: [['examen.html', 'Simulacro'], ['cortas.html', 'Cortas'], ['problemas.html', 'Problemas']] },
+    { href: 'examen.html', label: 'Examen', paginas: [['examen.html', 'Simulacro'], ['problemas.html', 'Problemas'], ['guias.html', 'Guías'], ['casos.html', 'Casos'], ['cortas.html', 'Cortas']] },
     { href: 'progreso.html', label: 'Progreso', paginas: [] }
   ];
   function pintar() {

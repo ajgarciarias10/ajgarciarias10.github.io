@@ -1,11 +1,6 @@
 'use strict';
 /* Problemas. Las soluciones son propuestas propias. criterios: [puntos, qué hay que tener]; suman los puntos del ejercicio.
    apoyo: páginas del material en las que se basa la solución. */
-window.DS_GUIAS = [
-{ titulo: 'Diagrama de clases de diseño', pasos: ['Marca los límites: los actores quedan fuera y no son clases.', 'Quédate con los conceptos que tengan responsabilidad y añade tipos.', 'Transforma las relaciones: 1 a * en composición o colección, * a * y clases de asociación en una clase intermedia.', 'Pon navegabilidad: solo hacia donde se envían mensajes.', 'Añade quien gestiona cada colección: catálogos y registros.', 'Aplica MVC: un paquete para el modelo y uno por pareja vista-controlador de cada tipo de usuario.', 'Escribe suposiciones, decisiones y patrones.'] },
-{ titulo: 'Diagrama de secuencia', pasos: ['Dibuja antes el diagrama de secuencia del sistema: qué pide el actor y qué recibe.', 'Actor, vista, controlador. La vista no habla con el modelo para cambiarlo.', 'El controlador delega. Pregunta quién tiene la información (Experto).', 'Al crear un objeto, di quién y por qué (Creador), o usa una factoría si es complejo.', 'Un servicio externo va detrás de un adaptador.', 'Marca alternativas y bucles con sus cajas.', 'Comprueba la visibilidad: nadie envía un mensaje a quien no conoce.', 'Justifica cada patrón con una frase: qué problema había y qué evita.'] },
-{ titulo: 'Boceto de interfaz y su clase', pasos: ['Recorre el caso de uso y anota qué escribe el usuario, qué elige y qué lee.', 'Un campo por dato que escribe; una lista si elige entre los que ya existen.', 'Incluye las acciones: confirmar, cancelar y buscar si hace falta.', 'Escribe la clase: un atributo privado por elemento (Label, TextField, Button).', 'Añade el controlador como atributo y una operación por acción.', 'Explica qué dato no pides y por qué.'] }
-];
 window.DS_ENUNCIADOS = [
 { id: 'e2024', nombre: 'Enero de 2024 · Gestión de ventas', titulo: 'Gestión de ventas', simulacro: ['x24-1', 'x24-2', 'x24-3'],
   texto: ['Un sistema gestiona las ventas de una empresa. El análisis ha dado este modelo de dominio parcial. Hay un solo tipo de usuario: el gestor.'],

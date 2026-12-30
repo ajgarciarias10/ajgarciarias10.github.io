@@ -117,7 +117,59 @@ window.DS_LECCIONES = {
   ['Cuándo no.', 'No se aplican de forma indiscriminada: la flexibilidad suele complicar el diseño o encarecer el desarrollo. Solo si hace falta.', 99]],
   ojo: [['Nombres del contexto, no del patrón.', 'No pongas «ConcreteStrategyA» en el examen: pon «DescuentoPorcentaje» y explica que es una estrategia.', 98]],
   uso: 'Una buena justificación tiene tres partes: qué problema hay en este enunciado, qué patrón lo resuelve y qué ganas o qué alternativa descartas.',
-  test: ['t21-47', 't21-18', 't21-19', 't21-20'] }
+  test: ['t21-47', 't21-18', 't21-19', 't21-20'] },
+{ titulo: 'Los nueve GRASP con el punto de venta', ideas: [
+  ['Diseñar con patrones.', 'Se parte de soluciones ya probadas por otros. Evita reinventar la rueda.', 9],
+  ['Las dos familias del tema.', 'GRASP reparte responsabilidades; GoF es el catálogo de Gamma, Helm, Johnson y Vlissides.', 16],
+  ['Para qué se reutilizan.', 'Guardan la experiencia de otros diseños y ayudan a elegir entre alternativas. Los expertos no empiezan cada problema de cero.', 18],
+  ['Qué es GRASP.', 'Patrones generales de Larman para asignar responsabilidades, es decir, para decidir qué clase hace cada cosa.', 19],
+  ['Experto: el total.', 'La venta conoce sus líneas, cada línea su cantidad y la especificación el precio.', 23],
+  ['Beneficio de Experto.', 'Mantiene el encapsulamiento y reparte el comportamiento. No conviene si estropea acoplamiento o cohesión.', 25],
+  ['Quién crea la línea.', 'Mira el dominio: la venta contiene líneas. Contener es una de las condiciones de Creador.', 27],
+  ['Creador: la línea de venta.', 'El registro pide crearLínea(cantidad) y la venta la crea, porque la contiene.', 28],
+  ['El pago, mal.', 'Si el registro crea el pago y se lo pasa a la venta, queda unido a las dos clases.', 32],
+  ['Fachada o caso de uso.', 'Un único Registro atiende todo, o un manejador para ventas y otro para devoluciones.', 43],
+  ['Controlador entre dos capas.', 'La ventana envía introducirArtículo al registro, y este pide crear la línea a la venta.', 45]],
+  tabla: { cab: ['Patrón', 'En una frase'], p: 21, filas: [['Experto', 'Lo hace quien tiene la información'], ['Creador', 'Decide quién crea cada objeto'], ['Alta cohesión', 'Responsabilidades relacionadas'], ['Bajo acoplamiento', 'Clases más independientes'], ['Controlador', 'Quién recibe los eventos de entrada'], ['Polimorfismo', 'El comportamiento cambia con el tipo'], ['Indirección', 'Un objeto intermedio'], ['Fabricación pura', 'Una clase inventada y muy cohesiva'], ['Variaciones protegidas', 'Un objeto directo trata con el inestable']] },
+  dibujos: [['Peor: el registro crea el pago', { objetos: [['r', ':Registro'], ['p', 'p:Pago'], ['v', ':Venta']], mensajes: [['r', 'p', 'create()', 'c'], ['r', 'v', 'añadirPago(p)']] }],
+    ['De la ventana al dominio, pasando por el controlador', { objetos: [['c', '@Cajero'], ['j', ':VentanaVenta'], ['r', ':Registro'], ['v', ':Venta']], mensajes: [['c', 'j', 'pulsa'], ['j', 'r', 'introducirArtículo(id, cant)'], ['r', 'v', 'crearLínea(espec, cant)']] }]],
+  ojo: [['Creador no manda solo.', 'El registro también podría crear el pago. Bajo acoplamiento y Alta cohesión desempatan a favor de la venta.', 31],
+    ['Mismo ejemplo, dos argumentos.', 'Con el pago, Bajo acoplamiento habla de dependencias y Alta cohesión de no cargar al registro.', 36]],
+  test: ['t21-11', 't21-09', 't21-08'] },
+{ titulo: 'Servicios externos: cuatro GRASP a la vez', ideas: [
+  ['Polimorfismo: impuestos.', 'Hay varios calculadores externos. Una interfaz común con getImpuestos(venta) y un adaptador por cada uno.', 48],
+  ['Cuándo pensar en él.', 'Cuando la alternativa sería un condicional según el tipo.', 47],
+  ['Fabricación pura: guardar.', 'Una clase inventada que solo inserta y actualiza objetos. Así la venta no pierde cohesión y la clase se reutiliza.', 51],
+  ['Indirección: el adaptador.', 'La venta habla con el adaptador y es él quien se comunica con el sistema externo.', 53],
+  ['Con GoF pasa lo mismo.', 'El adaptador de los ejemplos de Polimorfismo e Indirección es, en realidad, el patrón Adaptador.', 67],
+  ['Qué resuelve.', 'Clases con interfaces incompatibles se comunican a través de la interfaz que espera el cliente.', 68]],
+  dibujos: [['Un adaptador por calculador externo', { clases: { v: [0, 10, 'Venta', [], ['getTotal()']], i: [220, 0, 'IAdaptadorImpuestos', [], ['getImpuestos(venta)'], 'interface'], a: [130, 150, 'AdaptadorTaxMaster', [], ['getImpuestos(venta)']], b: [330, 150, 'AdaptadorTaxPro', [], ['getImpuestos(venta)']] }, rel: [['v', 'i', 'asoc'], ['a', 'i', 'real'], ['b', 'i', 'real']] }]],
+  ojo: [['Un objeto, varios patrones.', 'El adaptador es a la vez Polimorfismo, Indirección, Fabricación pura y Variaciones protegidas. No tienes que elegir uno: di qué aporta cada uno.', 69]],
+  uso: 'En cuanto el enunciado nombre una pasarela, una API o un sistema externo, piensa en un adaptador detrás de una interfaz tuya.',
+  patrones: ['adaptador'], test: ['t21-38', 't21-14', 't21-15'] },
+{ titulo: 'Qué GoF usar según el problema', ideas: [
+  ['Por propósito.', 'De creación, estructurales y de comportamiento. Sirve para situarlos.', 59],
+  ['Por aplicabilidad.', 'Parte del problema que tienes. Es la clasificación que más ayuda en un ejercicio.', 64],
+  ['Se relacionan entre sí.', 'Constructor crea compuestos, Factoría abstracta usa Método de fabricación y suele ser instancia única.', 65],
+  ['Los seis que se desarrollan.', 'Adaptador, Factoría, Singleton, Estrategia, Objeto compuesto y Observador.', 66]],
+  tabla: { cab: ['Si el problema es…', 'Candidatos'], p: 64, filas: [['Crear sin decir la clase', 'Factoría, Método de fabricación, Prototipo'], ['Depender de tareas específicas', 'Orden, Cadena de responsabilidad'], ['Depender del hardware o del software', 'Factoría, Puente'], ['Depender de un algoritmo', 'Estrategia, Método plantilla, Constructor'], ['Alto acoplamiento', 'Fachada, Mediador, Observador'], ['No poder cambiar una clase', 'Adaptador, Decorador, Visitante']] },
+  ojo: [['Candidato no es respuesta.', 'La tabla da varios por problema. Decide mirando el objetivo y las consecuencias de cada uno.', 97]],
+  uso: 'Tienes el recorrido con preguntas en Guías, «¿Qué patrón uso?».',
+  test: ['t21-22', 't21-43', 't21-27'] },
+{ titulo: 'Observador y Estrategia por dentro', ideas: [
+  ['Estrategia, tres papeles.', 'El contexto guarda una estrategia, la interfaz define la operación y cada clase concreta trae un algoritmo.', 81],
+  ['Compuesto, el ejemplo.', 'Línea y Rectángulo se dibujan solos. FiguraCompuesta se dibuja pidiéndoselo a sus hijos.', 85],
+  ['Observador, los papeles.', 'El sujeto guarda la lista de observadores y tiene suscribir, anular y notificar. Cada observador tiene actualizar.', 88],
+  ['Cuándo sirve.', 'Un cambio obliga a cambiar otros objetos y no sabes cuáles, o quieres avisar sin suponer quiénes son.', 89],
+  ['El caso de la ventana.', 'La ventana debe enseñar el total nuevo, pero la venta, que es modelo, no puede llamarla.', 91],
+  ['Escenario 1: suscribirse.', 'La ventana recibe la venta al iniciarse y se añade a su lista.', 93],
+  ['Escenario 2: publicar.', 'Al cambiar el total, la venta recorre su lista y avisa a cada suscriptor.', 94],
+  ['Escenario 3: recibir.', 'La ventana comprueba qué propiedad cambió y pone el valor en su campo de texto.', 95],
+  ['En código.', 'Suscribir es añadir a la lista. Publicar es recorrerla llamando a la misma operación.', 92]],
+  dibujos: [['Figuras simples y compuestas', { clases: { f: [150, 0, 'Figura', [], ['dibujar()'], 'abstract'], l: [0, 130, 'Línea', [], ['dibujar()']], r: [120, 130, 'Rectángulo', [], ['dibujar()']], c: [260, 130, 'FiguraCompuesta', [], ['dibujar()', 'add(Figura)', 'remove(Figura)', 'getHijo(int)']] }, rel: [['l', 'f', 'her'], ['r', 'f', 'her'], ['c', 'f', 'her'], ['c', 'f', 'agr', 'hijos', '', '*', [[350, 130], [350, 30], [249, 30]]]] }],
+    ['Suscribirse, publicar y recibir', { objetos: [['w', ':Ventana'], ['v', ':Venta'], ['l', 'suscriptores:Lista']], mensajes: [['nota', '1. Suscripción'], ['w', 'v', 'suscribir(ventana)'], ['v', 'l', 'add(ventana)'], ['nota', '2. Publicación'], ['v', 'v', 'setTotal(total)'], ['v', 'v', 'publicar("total", total)'], ['loop', 'cada suscriptor'], ['v', 'w', 'onCambio("total", total)'], ['fin'], ['nota', '3. Recepción'], ['w', 'w', 'texto.setText(total)']] }]],
+  ojo: [['Estrategia y Observador llevan una interfaz, pero al revés.', 'En Estrategia, el contexto pide un trabajo a una implementación. En Observador, el emisor avisa a muchas y no espera nada.', 88]],
+  test: ['t21-36', 't21-33', 't21-34'] }
 ],
 'T2.2': [
 { titulo: 'Qué se hace en el diseño de objetos', ideas: [
@@ -199,7 +251,36 @@ window.DS_LECCIONES = {
   ojo: [['Dependencia no es una asociación débil cualquiera.', 'El Registro depende de la Especificación porque la recibe y la pasa, pero no la guarda.', 60]],
   dibujos: [['Asociación navegable frente a dependencia', { clases: { r: [0, 40, 'Registro', [], ['introducirArtículo(id, n)']], v: [320, 0, 'Venta', [], ['crearLínea(esp, n)']], e: [320, 110, 'Especificación', ['descripción', 'precio'], []] }, rel: [['r', 'v', 'asoc', 'ventaActual', '', '1'], ['r', 'e', 'dep']] }]],
   uso: 'Es fácil perder puntos aquí: pon flechas y multiplicidades en todas las asociaciones y usa dependencias para lo que solo llega como parámetro.',
-  test: ['t22-08', 't22-09', 't22-32', 't22-33', 't22-34'] }
+  test: ['t22-08', 't22-09', 't22-32', 't22-33', 't22-34'] },
+{ titulo: 'El procedimiento completo, en orden', ideas: [
+  ['Punto de partida.', 'El modelo inicial de clases de diseño, del tema 1.2.', 15],
+  ['Primero, las interacciones.', 'Una por operación del sistema, aplicando GRASP y GoF.', 15],
+  ['Después, el diagrama de clases.', 'Se añade lo que ha salido: clases, relaciones, métodos y atributos.', 15],
+  ['Ejemplo de responsabilidad.', 'Venta es responsable de crear pagos. Lo cumple con realizarPago(), que llama al constructor.', 13],
+  ['Una operación, paso a paso.', 'En crearNuevaVenta: elegir el controlador, crear la venta y crear su colección vacía de líneas.', 22],
+  ['Quién crea la venta.', 'El registro, que es quien la va a registrar.', 24],
+  ['En introducirArtículo.', 'Se elige el controlador, se busca la especificación, se crea la línea y se añade a la venta.', 28],
+  ['En realizarPago con contabilidad.', 'El registro habla con la interfaz del adaptador. El adaptador concreto traduce al sistema externo.', 31],
+  ['La factoría.', 'Una clase inventada crea los adaptadores y lee de fuera cuál toca.', 33],
+  ['El singleton, en UML.', 'Un 1 en la esquina de la clase y los miembros estáticos subrayados.', 35],
+  ['La estrategia también se fabrica.', 'Una factoría de estrategias de precios devuelve la que esté configurada.', 41]],
+  ojo: [['En serie solo para aprender.', 'El tema los separa por motivos didácticos. En la práctica se hacen a la vez.', 15]],
+  test: ['t22-03', 't22-24', 't22-12'] },
+{ titulo: 'La tienda completa, paso a paso', ideas: [
+  ['Paso 0: modelo inicial.', 'Siete clases con sus atributos, sin métodos ni tipos.', 53],
+  ['Se ordena el trabajo.', 'Interacciones hechas, ahora se recorren para completar las clases.', 52],
+  ['Paso 1: métodos.', 'Registro envía crearLíneaDeVenta(cantidad) a Venta, así que el método es de Venta.', 54],
+  ['Resultado del paso 1.', 'Registro recibe los eventos del sistema; Venta y Línea, sus cálculos; Catálogo, la búsqueda.', 55],
+  ['Paso 2: tipos.', 'Se añaden a atributos, parámetros y retornos: getSubtotal(): Dinero.', 56],
+  ['Paso 3: relaciones y navegabilidad.', 'Registro apunta a la venta actual. La flecha va en un sentido porque Venta no le envía mensajes.', 57],
+  ['Paso 4: todas las asociaciones.', 'La tienda usa el catálogo y guarda las ventas completadas. Cada línea se describe con una especificación.', 59],
+  ['El arranque también cuenta.', 'Tienda crea el catálogo, que carga sus especificaciones, y luego el registro, pasándole el catálogo. Por eso Registro ya lo conoce.', 58],
+  ['Paso 5: dependencias.', 'Registro usa la especificación sin guardarla: flecha discontinua.', 60]],
+  dibujos: [['Diagrama de clases de diseño de la tienda', { clases: { t: [0, 0, 'Tienda', ['dirección: Dirección', 'nombre: Texto'], ['añadirVenta(v: Venta)']], c: [300, 0, 'CatálogoDeProductos', [], ['getEspecificación(id)']], e: [590, 0, 'EspecificaciónDelProducto', ['descripción: Texto', 'precio: Dinero', 'artículoID: ArtículoID'], []], r: [0, 190, 'Registro', [], ['crearNuevaVenta()', 'introducirArtículo(id, cant)', 'finalizarVenta()', 'realizarPago(dinero)']], v: [300, 190, 'Venta', ['fecha: Fecha', 'hora: Hora', 'esCompleta: Boolean'], ['crearLíneaDeVenta(e, cant)', 'seHaCompletado()', 'realizarPago(dinero)', 'getTotal(): Dinero']], l: [590, 190, 'LíneaDeVenta', ['cantidad: Integer'], ['getSubtotal(): Dinero']], p: [300, 420, 'Pago', ['cantidad: Dinero'], []] }, rel: [['t', 'c', 'asoc', 'utiliza', '1', '1'], ['c', 'e', 'comp', 'contiene', '1', '1..*'], ['t', 'r', 'asoc', 'alberga', '1', '1', -40], ['r', 'c', 'asoc', 'busca en', '', '1', [[170, 190], [170, 140], [370, 140], [370, 52]]], ['r', 'v', 'asoc', 'venta actual', '1', '1', 30], ['v', 'l', 'comp', 'contiene', '1', '1..*'], ['l', 'e', 'asoc', 'descrita por', '*', '1'], ['v', 'p', 'comp', 'pagada con', '1', '1']] }]],
+  ojo: [['El método es de quien recibe el mensaje.', 'Si Registro envía getTotal() a Venta, getTotal() va en Venta y no en Registro.', 46],
+    ['El atributo ventaActual no se repite.', 'La asociación navegable ya lo indica.', 57]],
+  uso: 'Para revisar tu diagrama, coge cada mensaje de la secuencia y busca su método en la clase que lo recibe. Si no está, falta.',
+  test: ['t22-14', 't22-33', 't22-34'] }
 ],
 'T1.2': [
 { titulo: 'Modelar y UML', ideas: [
@@ -291,7 +372,41 @@ window.DS_LECCIONES = {
   ojo: [['Lo que no soportan los lenguajes OO habituales.', 'Las muchos a muchos, las bidireccionales y las clases de asociación. Por eso hay que transformarlas.', 70]],
   dibujos: [['De clase de asociación…', { clases: { e: [0, 0, 'Empresa', [], []], p: [260, 0, 'Persona', [], []], t: [125, 80, 'Trabajo', ['sueldo'], []] }, rel: [['e', 'p', 'bi', '', '*', '*'], ['t', 'e+p', 'clase']] }], ['…a clase normal', { clases: { e: [0, 0, 'Empresa', [], []], t: [180, 0, 'Trabajo', ['sueldo'], []], p: [360, 0, 'Persona', [], []] }, rel: [['e', 't', 'comp', '', '1', '*'], ['t', 'p', 'asoc', '', '*', '1']] }]],
   uso: 'Cayó como pregunta corta en 2026 (la clase de asociación) y aparece en los modelos de dominio de los problemas. Nombra la transformación que haces en cada relación.',
-  test: ['t12-13', 't12-14', 't12-15', 't12-16', 't12-17', 't12-18', 't12-37'] }
+  test: ['t12-13', 't12-14', 't12-15', 't12-16', 't12-17', 't12-18', 't12-37'] },
+{ titulo: 'Leer los diagramas: un ejemplo de cada', ideas: [
+  ['De clases.', 'Un pedido es de un cliente, que puede ser empresa o particular. El pedido tiene líneas y cada línea es de un producto. A una empresa la puede llevar un empleado.', 12],
+  ['Por qué paquetes.', 'A partir de cierto tamaño hay demasiados elementos. Se agrupan los relacionados según un criterio.', 15],
+  ['Un elemento, un paquete.', 'Se define en uno solo, pero otro puede usarlo escribiendo Paquete::Clase.', 19],
+  ['Paquetes dentro de paquetes.', 'Un Dominio puede contener Elementos Básicos y Ventas, y Ventas depende de Elementos Básicos.', 21],
+  ['Alternativas en una secuencia.', 'La caja alt parte en dos: si el coste cabe en el presupuesto, se crea el anuncio; si no, se crea una petición.', 28],
+  ['Comunicación, lo mínimo.', 'Objetos, enlaces entre ellos y mensajes numerados sobre los enlaces.', 30],
+  ['Mensaje condicional.', 'La condición va entre corchetes: 1: [nueva venta] create(). Lo que provoca ese mensaje se numera 1.1.', 33],
+  ['Mensaje a una colección.', 'Se envía al conjunto, no a cada elemento: 1: s := tamaño() : int.', 35],
+  ['Componentes.', 'Lleva componentes, interfaces y relaciones. También admite paquetes, subsistemas e instancias.', 37]],
+  dibujos: [['Pedido y cliente, en clases', { clases: { p: [0, 0, 'Pedido', ['precio: Dinero'], ['entregar()', 'cerrar()']], c: [230, 0, 'Cliente', ['nombre: String'], ['tipo(): String']], l: [0, 160, 'LíneaPedido', ['cantidad: Integer'], []], e: [190, 160, 'Empresa', ['crédito'], ['facturar()']], n: [340, 160, 'Personal', ['tarjeta'], []], r: [0, 280, 'Producto', [], []], m: [190, 290, 'Empleado', [], []] }, rel: [['p', 'c', 'asoc', '', '*', '1'], ['p', 'l', 'comp', 'líneas', '1', '*'], ['e', 'c', 'her'], ['n', 'c', 'her'], ['l', 'r', 'asoc', '', '*', '1'], ['e', 'm', 'asoc', 'ventas', '*', '0..1']] }],
+    ['Alternativa con caja alt', { objetos: [['g', ':GestorCampañas'], ['c', ':Campaña'], ['a', ':Anuncio'], ['p', ':Petición']], mensajes: [['g', 'c', 'añadirAnuncio()'], ['alt', 'coste <= presupuesto'], ['c', 'a', 'create()', 'c'], ['else', 'si no'], ['c', 'p', 'create()', 'c'], ['fin']] }]],
+  ojo: [['Colección no es iteración.', 'Un mensaje a la colección se envía una vez. Para enviarlo a cada elemento se pone * tras el número.', 34]],
+  test: ['t12-29', 't12-11', 't12-27'] },
+{ titulo: 'Qué viene del análisis y qué añade el diseño', ideas: [
+  ['Mismos diagramas, más detalle.', 'Con UML la transición es suave: se añaden detalles de implantación y se cuida la arquitectura y las interfaces.', 43],
+  ['Del análisis llega el dominio.', 'Clases conceptuales del mundo real y sus asociaciones.', 46],
+  ['Llegan los casos de uso.', 'Pasos entre actores y sistema para lograr un objetivo. Un actor, persona o sistema externo, toma decisiones.', 47],
+  ['Y las secuencias del sistema.', 'Desarrollan los escenarios principales. El sistema es una caja cerrada.', 48],
+  ['La clase de diseño se especifica.', 'Atributos con tipo y métodos con parámetros: calificar(asignatura, año, nota: float).', 50],
+  ['Las relaciones se mejoran.', 'Herencia, paso a agregación o composición, multiplicidades, bidireccionales y clases de asociación.', 62]],
+  dibujos: [['El mismo concepto antes y después', { clases: { a: [0, 0, 'Alumno (dominio)', ['dni', 'expediente', 'nombre'], []], d: [220, 0, 'Alumno (diseño)', ['dni: char[10]', 'expediente: int', 'nombre: char[50]'], ['alta()', 'calificar(asig, año: int, nota: float)', 'matricular(cursos, año: int)']] }, rel: [['a', 'd', 'dep', 'refina']] }]],
+  ojo: [['Secuencia del sistema no es secuencia de diseño.', 'La del sistema es de análisis y solo tiene actores y el sistema. La de diseño abre la caja y muestra objetos.', 48]],
+  uso: 'Si te dan el dominio y la secuencia del sistema, de la primera salen las clases y de la segunda las operaciones que recibirá tu controlador.',
+  test: ['t12-32', 't12-36', 't12-22'] },
+{ titulo: 'Punto de venta: concepto a concepto', ideas: [
+  ['Se parte del dominio completo.', 'Once conceptos: algunos serán clases y otros no llegan al diseño.', 54],
+  ['Los que quedan.', 'Tienda, Registro, Catálogo, Especificación, Venta, Línea de venta y Pago.', 57],
+  ['Lo dudoso se mira de uno en uno.', 'Catálogo y Registro no tienen atributos, pero parecen útiles para la solución.', 59],
+  ['Lo eliminado arrastra sus relaciones.', 'Al quitar una clase se borran las asociaciones que tenía.', 60]],
+  tabla: { cab: ['Concepto', '¿Pasa?', 'Por qué'], p: 56, filas: [['Encargado, Cajero, Cliente', 'No', 'Son actores: quedan fuera del sistema'], ['Tienda, Venta, Línea, Pago, Especificación', 'Sí', 'Tienen atributos: candidatas claras'], ['Catálogo, Registro', 'Sí', 'Sin atributos, pero útiles en la solución'], ['Artículo', 'No', 'Objeto físico: no añade nada a su especificación']] },
+  ojo: [['No tener atributos no descarta.', 'Catálogo no tiene ninguno y se queda, porque hará falta alguien que busque productos.', 59]],
+  uso: 'Copia esta tabla en el examen con tus conceptos: concepto, sí o no y el motivo. Es la justificación que piden.',
+  test: ['t12-20', 't12-33', 't12-03'] }
 ],
 'T3.2': [
 { titulo: 'Lo que capas y particiones no resuelven', ideas: [
@@ -353,7 +468,17 @@ window.DS_LECCIONES = {
   ['MVPVM.', 'Presentador más VistaModelo. El presentador recibe las peticiones HTTP y genera el HTML con una plantilla. La VistaModelo guarda datos sin procesar.', 37]],
   tabla: { cab: ['', 'Quién actualiza la vista', '¿La vista conoce el modelo?'], p: 35, filas: [['MVC', 'La vista, al recibir el aviso', 'Sí, le pide datos'], ['MVP', 'El presentador', 'No'], ['MVVM', 'La VistaModelo, por vinculación', 'No: va por la VistaModelo']] },
   ojo: [['MVP y MVVM.', 'En MVP, el presentador da la orden de actualizar. En MVVM, la vinculación lo hace sola.', 36]],
-  test: ['t32-07', 't32-08', 't32-09', 't32-30', 't32-31', 't32-32', 't32-33'] }
+  test: ['t32-07', 't32-08', 't32-09', 't32-30', 't32-31', 't32-32', 't32-33'] },
+{ titulo: 'MVC con dos vistas del mismo modelo', ideas: [
+  ['Tres aportaciones.', 'Separa el núcleo de la interfaz, parte la interfaz en vista y controlador, y propaga los cambios a las otras vistas.', 14],
+  ['Accesos.', 'Cada controlador accede al modelo y a su vista. Cada vista lee del modelo.', 14],
+  ['Propagación.', 'El modelo avisa a todas las vistas a través de una interfaz, sin saber cuáles son.', 17],
+  ['Por qué hay variantes.', 'MVC es tan usado que han aparecido versiones. Lo que hay que saber es cómo funciona cada una y en qué se diferencia.', 33]],
+  tabla: { cab: ['', 'MVC', 'MVP', 'MVVM'], p: 35, filas: [['¿La vista lee del modelo?', 'Sí', 'No: es pasiva', 'No: se vincula a la VistaModelo'], ['¿Quién actualiza la vista?', 'Ella, al recibir el aviso', 'El presentador', 'La vinculación de datos'], ['Intermediario', 'Controlador', 'Un presentador por vista', 'Una VistaModelo por vista']] },
+  dibujos: [['Dos parejas y un solo modelo', { clases: { va: [0, 0, 'VistaA', [], ['actualizar()']], vb: [330, 0, 'VistaB', [], ['actualizar()']], m: [165, 90, 'Modelo', [], ['notificar()']], ca: [0, 190, 'ControladorA', [], []], cb: [310, 190, 'ControladorB', [], []] }, rel: [['ca', 'va', 'asoc', '', '', '', -20], ['cb', 'vb', 'asoc', '', '', '', 20], ['ca', 'm', 'asoc', '', '', '', [[114, 200], [185, 200], [185, 142]]], ['cb', 'm', 'asoc', '', '', '', [[310, 200], [240, 200], [240, 142]]], ['va', 'm', 'asoc', 'lee', '', '', [[95, 20], [185, 20], [185, 90]]], ['vb', 'm', 'asoc', 'lee', '', '', [[330, 20], [240, 20], [240, 90]]]] }]],
+  ojo: [['Un modelo, no uno por vista.', 'Si duplicas el modelo vuelves al problema de las capas y particiones: la misma funcionalidad repetida.', 9]],
+  uso: 'Con dos tipos de usuario dibuja dos parejas y un solo paquete Modelo. La guía «Montar un MVC» lo hace paso a paso.',
+  test: ['t32-34', 't32-19', 't32-07'] }
 ],
 'T1.1': [
 { titulo: 'Qué es diseñar', ideas: [
@@ -419,7 +544,14 @@ window.DS_LECCIONES = {
   ['YAGNI: no lo vas a necesitar.', 'No se añade nada para un futuro imaginario. Es un principio básico de las metodologías ágiles.', 30]],
   ojo: [['KISS o YAGNI.', 'KISS trata de cómo resuelves lo que hay que hacer. YAGNI, de no hacer lo que todavía no hace falta.', 30],
     ['YAGNI es una sola directriz.', 'El tema lo contrasta con SOLID, que es un conjunto de reglas.', 30]],
-  test: ['t11-12', 't11-13', 't11-35', 't11-36'] }
+  test: ['t11-12', 't11-13', 't11-35', 't11-36'] },
+{ titulo: 'Mapa del tema: siete conceptos y cuatro pilares', ideas: [
+  ['Siete conceptos.', 'Abstracción, arquitectura, patrones, modularidad, ocultamiento de información, independencia funcional y clases de diseño. Valen para muchas metodologías.', 17],
+  ['Cuatro principios.', 'SOLID, DRY, KISS y YAGNI. El tema los llama pilares para un buen diseñador.', 26],
+  ['Cómo encajan.', 'Los conceptos dicen qué debe tener un diseño; los principios, cómo decidir cuando dudas entre dos.', 26]],
+  tabla: { cab: ['Si te preguntan por…', 'Contesta con'], p: 17, filas: [['Quedarse con lo esencial', 'Abstracción'], ['Estructura global del sistema', 'Arquitectura'], ['Solución probada a un problema conocido', 'Patrones'], ['Dividir en partes manejables', 'Modularidad'], ['Que cada parte no enseñe sus detalles', 'Ocultamiento de información'], ['Alta cohesión y bajo acoplamiento', 'Independencia funcional'], ['Refinar las clases del análisis', 'Clases de diseño']] },
+  ojo: [['Concepto no es principio.', 'Si piden los principios, la lista es SOLID, DRY, KISS y YAGNI. La modularidad está en la otra lista.', 26]],
+  test: ['t11-20', 't11-26', 't11-13'] }
 ],
 'T3.1': [
 { titulo: 'Qué es el diseño arquitectónico', ideas: [
@@ -484,7 +616,18 @@ window.DS_LECCIONES = {
   ['El ejemplo de los vuelos.', 'Las mismas clases se organizan primero por afinidad y después por capas.', 38]],
   ojo: [['Las mismas clases admiten varias organizaciones.', 'No hay una única correcta. Lo que cuenta es decir qué criterio sigues y ser coherente.', 35]],
   uso: 'En el problema 1 del examen se pide MVC: un paquete de modelo y uno de vista y controlador por cada tipo de usuario, como en la práctica 4.1.',
-  test: ['t31-32'] }
+  test: ['t31-32'] },
+{ titulo: 'Reservas de vuelos: tres maneras de organizarlo', ideas: [
+  ['Alcance.', 'El estilo transforma el diseño de todo el sistema. El patrón cubre un aspecto concreto dentro de la arquitectura.', 13],
+  ['Las clases.', 'Usuario, con Cliente y Administrador como subclases. Reserva une un cliente y un vuelo, y tiene su pago.', 36],
+  ['Por subsistemas.', 'Usuarios, Reservas, Vuelo y Persistencia: cada paquete junta lo que trata de lo mismo.', 37],
+  ['Por capas.', 'Presentación, Negocio y Persistencia: las mismas clases, repartidas por nivel de abstracción.', 38],
+  ['Por qué cambia el dibujo.', 'La organización en paquetes depende también de la arquitectura elegida, no solo de qué clases se parecen.', 35]],
+  dibujos: [['Por subsistemas', { paquetes: [[0, 0, 300, 180, 'Usuarios'], [330, 0, 130, 180, 'Reservas'], [490, 0, 120, 180, 'Vuelo']], clases: { u: [100, 35, 'Usuario', [], []], c: [15, 125, 'Cliente', [], []], a: [150, 125, 'Administrador', [], []], r: [350, 125, 'Reserva', [], []], p: [350, 45, 'Pago', [], []], v: [510, 125, 'Vuelo', [], []] }, rel: [['c', 'u', 'her'], ['a', 'u', 'her'], ['r', 'p', 'comp'], ['r', 'v', 'asoc']] }],
+    ['Por capas', { paquetes: [[0, 0, 390, 80, 'Presentación'], [0, 110, 390, 80, 'Negocio'], [0, 220, 390, 80, 'Persistencia']], clases: { u: [15, 35, 'Usuario', [], []], c: [130, 35, 'Cliente', [], []], a: [245, 35, 'Administrador', [], []], r: [15, 145, 'Reserva', [], []], p: [130, 145, 'Pago', [], []], v: [245, 145, 'Vuelo', [], []], b: [15, 255, 'AccesoBBDD', [], []] }, rel: [['u', 'r', 'dep'], ['r', 'b', 'dep']] }]],
+  ojo: [['Mismas clases, distinta respuesta.', 'Antes de agrupar mira qué arquitectura te piden. Un reparto bueno por subsistemas no vale si pedían capas.', 35]],
+  uso: 'Di siempre el criterio en una frase: «agrupo por nivel de abstracción porque se pide una arquitectura en capas».',
+  test: ['t31-01', 't31-32', 't31-10'] }
 ],
 'T4.1': [
 { titulo: 'Qué es TDD', ideas: [
@@ -555,6 +698,29 @@ window.DS_LECCIONES = {
   ['Refactorizar hasta la fórmula.', 'El 2 se escribe como 1 + 1. Cada 1 se cambia por una llamada: fib(n-1) + fib(n-2). Al final se ajusta el caso n = 1.', 54]],
   ojo: [['La fórmula sale del código, no se copia.', 'El ejemplo muestra cómo la refactorización lleva a la solución general.', 55]],
   uso: 'Intenta igual los años bisiestos (p. 57): una lista de pruebas, y en cada una rojo, verde y refactorizar. Está resuelto en Problemas.',
-  test: ['t41-34', 't41-35'] }
+  test: ['t41-34', 't41-35'] },
+{ titulo: 'Más refactorizaciones con nombre', ideas: [
+  ['Extraer.', 'Un método, cuando un trozo de código tiene sentido propio. Una clase, cuando otra hace el trabajo de dos.', 29],
+  ['Encapsular.', 'Un campo o una colección: se accede a través de métodos y no directamente.', 29],
+  ['Condicionales.', 'Unir varias condiciones en una expresión, o sacar fuera lo que se repite en todas las ramas.', 29],
+  ['Relaciones.', 'Pasar una asociación de bidireccional a unidireccional, o al contrario. Cambiar una referencia por un valor.', 29],
+  ['Ocultar la delegación.', 'Que el cliente pida las cosas a un objeto, sin saber en quién delega.', 29],
+  ['Otras.', 'Añadir un parámetro o convertir una construcción dinámica en estática.', 29]],
+  ojo: [['Muchas son reversibles.', 'Unas veces conviene un sentido y otras el contrario. No hay una versión buena para siempre.', 29]],
+  test: ['t41-08', 't41-25', 't41-11'] },
+{ titulo: 'El ciclo y Fibonacci, en código', ideas: [
+  ['Lema.', 'Código limpio que funciona: solo se escribe código si falla una prueba, y se quita la duplicación.', 38],
+  ['Condiciones técnicas.', 'Se diseña mientras se programa, el desarrollador escribe las pruebas, se compila rápido y hay bajo acoplamiento.', 38],
+  ['La lista de pruebas.', 'Describe los requisitos sin ambigüedad. Los pasos pequeños ayudan a encontrar pronto el error.', 39],
+  ['El bucle.', 'Escribir la prueba, arreglar lo que no compila, verla fallar, programar, pasar todas, refactorizar y pasar todas otra vez.', 42],
+  ['Se trabaja por escenarios.', '«Queremos que el sistema sea capaz de…». Aquí, dar la serie 0, 1, 1, 2, 3, 5, 8, 13.', 45],
+  ['Se aplica lo mismo en cada vuelta.', 'Prueba, fallo, cambio pequeño, todo en verde, limpiar.', 44],
+  ['Primera prueba.', 'fib(0) debe dar 0. Está en rojo porque fib no existe.', 46],
+  ['Segunda prueba.', 'fib(1) debe dar 1. Se añade al mismo método de prueba, porque otro separado no aporta.', 48],
+  ['La prueba que obliga a avanzar.', 'fib(3) debe dar 2 y falla. Es bueno tener un error: da una razón para escribir código.', 52]],
+  codigo: [['Green de fib(0): simulación', 'int fib(int n) {\n  return 0;\n}', 47], ['Green de fib(1): caso especial', 'int fib(int n) {\n  if (n == 0) return 0;\n  return 1;\n}', 49], ['Refactor de las pruebas: tabla de casos', 'int casos[][] = {{0, 0}, {1, 1}};\nfor (int i = 0; i < casos.length; i++)\n  assertEquals(casos[i][1], fib(casos[i][0]));', 50], ['Green de fib(3): otro caso especial', 'int fib(int n) {\n  if (n == 0) return 0;\n  if (n <= 2) return 1;\n  return 2;\n}', 53], ['Refactor: ¿de dónde sale el 2?', 'return 1 + 1;\nreturn fib(n - 1) + 1;\nreturn fib(n - 1) + fib(n - 2);', 54], ['Resultado', 'int fib(int n) {\n  if (n == 0) return 0;\n  if (n == 1) return 1;\n  return fib(n - 1) + fib(n - 2);\n}', 55]],
+  ojo: [['fib(2) no cambia el código.', 'Pasa a la primera. Aun así se queda en la tabla, porque protege lo que venga después.', 51]],
+  uso: 'Si te piden TDD, escribe tres columnas: prueba que falla, código mínimo y qué limpias. Con la solución final sola no se ve el proceso.',
+  test: ['t41-34', 't41-35', 't41-30'] }
 ]
 };

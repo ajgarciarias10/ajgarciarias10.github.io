@@ -26,9 +26,10 @@
     history.replaceState(null, '', `leccion.html?tema=${encodeURIComponent(t)}&ap=${i + 1}`);
     zona.innerHTML = `<details class="indice"><summary>Apartado ${i + 1} de ${L.length} <span class="muted">· ver todos</span></summary><ol>${L.map((x, n) => `<li><button type="button" class="enlace" data-ir="${n}"${n === i ? ' aria-current="step"' : ''}>${esc(x.titulo)}</button>${visto(n) ? ' <span class="muted">✓ hecho</span>' : ''}</li>`).join('')}</ol></details>
       <article class="leccion"><h2 tabindex="-1">${esc(a.titulo)}</h2><ul class="ideas">${a.ideas.map(punto).join('')}</ul>
-      ${a.tabla ? tabla(a.tabla) : ''}${(a.dibujos || []).map(([n, d]) => DS.dibujo.figura(d, n)).join('')}
+      ${a.tabla ? tabla(a.tabla) : ''}${(a.codigo || []).map(([n, x, p]) => `<h3>${esc(n)}</h3><pre tabindex="0" aria-label="Código: ${esc(n)}"><code>${esc(x)}</code></pre><p>${cita(p)}</p>`).join('')}${(a.dibujos || []).map(([n, d]) => DS.dibujo.figura(d, n)).join('')}
       ${fichas.map(p => `${DS.dibujo.figura(p.dibujo, `${p.nombre}: ${p.pie.charAt(0).toLowerCase()}${p.pie.slice(1)}`)}<p><a href="patrones.html#${p.id}">Ver la ficha de ${esc(p.nombre)}</a></p>`).join('')}
       <section class="aviso es-ojo"><h3>No confundas</h3><ul>${a.ojo.map(punto).join('')}</ul></section>
+      ${DS.laminas.tira('Láminas de este apartado', [...a.ideas, ...a.ojo, ...(a.codigo || [])].map(x => [t, x[2]]).concat(a.tabla ? [[t, a.tabla.p]] : []))}
       ${a.uso ? `<section class="aviso"><h3>En el examen</h3><p>${esc(a.uso)}</p></section>` : ''}</article>
       <section id="comprobar" class="q-ancla"><button type="button" id="empezar" class="grande button">Comprobar: ${DS.plural(a.test.length, 'pregunta', 'preguntas')}</button></section>`;
     zona.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => abrir(Number(b.dataset.ir), true); });

@@ -21,7 +21,7 @@
       document.title = `${id} · DS Study Lab`;
       $('cabecera').innerHTML = `<a href="temas.html" class="volver">← Todos los temas</a><p class="eyebrow">${id === DS.PRACTICAS ? 'Aparte del temario' : `${id} · ${t.paginas} páginas`}</p><h1>${esc(t.titulo)}</h1>`;
       $('temas').innerHTML = `<ol class="card lista">${t.pasos.map((p, i) => `<li class="${p === t.siguiente ? 'es-ahora' : ''}">${marca(p.hecho, i + 1)}<div><strong>${esc(p.titulo)}</strong><p>${esc(p.detalle)}</p></div><a ${p === t.siguiente ? 'class="button" ' : ''}href="${esc(p.href)}" aria-label="${p.hecho ? 'Repetir' : 'Empezar'}: ${esc(p.titulo)}">${p.hecho ? 'Repetir' : p.avance ? 'Continuar' : 'Empezar'}</a></li>`).join('')}</ol>
-        ${t.superado ? `<p class="aviso es-ok"><strong>Tema superado.</strong>${otro ? ` <a href="${url(otro)}">Ir a ${otro}</a>` : ''}</p>` : ''}`;
+        ${t.superado ? `<p class="aviso es-ok"><strong>Tema superado.</strong>${otro ? ` <a href="${url(otro)}">Ir a ${otro}</a>` : ''}</p>` : ''}${id === DS.PRACTICAS ? '' : `<h2>Aplicarlo</h2><ul class="mapa">${DS_CASOS.filter(c => c.temas.includes(id)).map(c => `<li><a href="casos.html?id=${c.id}"><span>Caso</span><span>${esc(c.titulo)}<small class="muted">${esc(c.corto)}</small></span><span>${DS.almacen.leer('ds_casos_v1').casos[c.id]?.hecho ? '✓ Hecho' : 'Abrir'}</span></a></li>`).join('')}<li><a href="problemas.html?tema=${id}"><span>Problemas</span><span>Ejercicios del tema<small class="muted">Cada uno con su guía paso a paso</small></span><span>Abrir</span></a></li></ul>`}`;
     }
   }
   if ($('progreso')) {
