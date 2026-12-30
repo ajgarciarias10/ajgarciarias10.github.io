@@ -59,7 +59,7 @@ test('expired authorization rejects, so no false confirmation is shown', async (
 test('page bootstrap waits for account restoration before loading study scripts in order', async () => {
   let resolveReady; const seen = [], placeholders = ['curso.js', 'progreso.js'].map(file => ({ dataset: { ipoScript: file }, after(script) { seen.push(script.src); script.onload(); } }));
   const ready = new Promise(resolve => { resolveReady = resolve; });
-  const ctx = vm.createContext({ window: { IPOAccountReady: ready, IPOAccount: { conflict: false } },
+  const ctx = vm.createContext({ setTimeout, clearTimeout, window: { IPOAccountReady: ready, IPOAccount: { conflict: false } },
     document: { querySelectorAll: () => placeholders, createElement: () => ({}), querySelector: () => ({ after() {} }) } });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'cuenta-arranque.js'), 'utf8'), ctx);
   assert.equal(seen.length, 0); resolveReady(); await new Promise(resolve => setImmediate(resolve)); assert.deepEqual(seen, ['curso.js', 'progreso.js']);

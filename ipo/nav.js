@@ -8,6 +8,15 @@
   // El modo oscuro (espacial) es el predeterminado.
   document.documentElement.setAttribute('data-theme', stored || 'dark');
 
+  // Mientras llega el contenido el navegador mantiene la página anterior, en vez de
+  // enseñar esta a medias. Con un tope, por si la red va lenta.
+  var raiz = document.documentElement;
+  raiz.classList.add('cargando');
+  setTimeout(function () { raiz.classList.remove('cargando'); }, 400);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!document.querySelector('script[data-ipo-script]')) raiz.classList.remove('cargando');
+  });
+
   // Cuatro apartados; las páginas de cada uno salen en una segunda fila.
   var SECCIONES = [
     { href: 'index.html', label: 'Hoy', paginas: [] },

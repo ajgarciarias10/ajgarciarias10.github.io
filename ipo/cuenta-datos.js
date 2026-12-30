@@ -1,7 +1,7 @@
 'use strict';
 /* Independiente del DOM y del proveedor de transporte, para probar aislamiento,
    restauración y conflictos con dos dispositivos. */
-window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, schedule = setTimeout, cancel = clearTimeout }) => {
+window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, interacted = () => true, schedule = setTimeout, cancel = clearTimeout }) => {
   const keys = ['ipo_tests_v1', 'ipo_competencias_v1', 'ipo_conceptos_v1',
     'ipo_uja_progress_v2', 'ipo_tema_profesor_override', 'ipo_calendario_v2',
     'ipo_cal_sync_v1', 'ipo_plan_estudio_v1', 'ipo_recordatorios_v1', 'ipo_cortas_v1', 'ipo_memoria_v1', 'ipo_examen_v1'];
@@ -14,6 +14,9 @@ window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, schedule = 
   // almacenamiento ya no coincide, otra pestaña guardó algo más reciente.
   let lastRaw = null, stale = false, localOK = true;
   const seen = new Map();
+  // Entre startCached() y verify() se estudia con la copia local sin enviar nada.
+  // edited: el estudiante ya ha guardado algo suyo en ese rato.
+  let verifying = false, edited = false, cleanAtStart = false;
   let status = 'Comprobando tu cuenta…';
   const announce = text => { status = text; notify(); };
   const permitted = email => domains.includes('*') || domains.includes(String(email || '').toLowerCase().split('@')[1]);
@@ -99,6 +102,50 @@ window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, schedule = 
     }
     if (cache.dirty && !conflict) queue();
   }
+  /* Empieza con la copia local de la última cuenta, sin esperar a la red.
+     Devuelve false si no hay copia: entonces toca start(). */
+  function startCached(identity) {
+    user = { id: identity.sub, email: identity.email };
+    if (!loadCache()) { user = null; return false; }
+    ready = verifying = true; edited = false; cleanAtStart = !cache.dirty;
+    announce(cache.dirty ? 'Hay cambios locales pendientes de sincronizar.' : 'Progreso guardado en este navegador.');
+    return true;
+  }
+  /* Comprueba sesión y nube después de startCached(). Devuelve 'reload' si lo que
+     se ve ya no vale: es otra cuenta, o hay progreso más reciente. */
+  async function verify(identity) {
+    if (!identity || identity.sub !== user.id || !identity.email_verified || !permitted(identity.email)) return 'reload';
+    user.email = identity.email;
+    let remote = null;
+    try { remote = await cloud(); } catch (_) {}
+    const done = () => { verifying = false; if (cache.dirty && !conflict && !stale) queue(); return 'ok'; };
+    // Otra pestaña guardó mientras tanto: su copia es la buena.
+    if (checkStale()) { verifying = false; return edited ? 'ok' : 'reload'; }
+    if (!remote) {
+      announce('Sin conexión con Firebase. Usando tu copia local; los cambios quedan pendientes.');
+      return done();
+    }
+    const remoteValues = clean(remote.values), equal = same(cache.values, remoteValues);
+    if (!remote.revision && Object.keys(cache.values).length) {
+      cache.revision = ''; cache.dirty = true; writes++; persist();
+      return done();
+    }
+    if (!remote.conflict && equal) {
+      cache = { revision: remote.revision, pending: [], values: remoteValues, dirty: false };
+      persist(); announceSaved('Progreso guardado en Firebase.');
+      return done();
+    }
+    if (!remote.conflict && [cache.revision, ...cache.pending].includes(remote.revision)) return done();
+    if (!remote.conflict && cleanAtStart && !edited) {
+      // Solo hay cambios de otro dispositivo; lo que la página guardó al abrirse no cuenta.
+      cache = { revision: remote.revision, pending: [], values: remoteValues, dirty: false };
+      persist();
+      if (localOK) { verifying = false; return 'reload'; }
+    }
+    conflict = true; verifying = false;
+    announce('Hay cambios en otro dispositivo. Tu copia local se conserva: descárgala antes de recuperar el progreso guardado.');
+    return 'ok';
+  }
   function write(key, value) {
     checkReady(); checkKey(key);
     const next = value === null ? null : String(value);
@@ -112,6 +159,7 @@ window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, schedule = 
     if ((cache.values[key] ?? null) === next) return;
     if (next === null) delete cache.values[key]; else cache.values[key] = next;
     cache.dirty = true; writes++; retries = 0;
+    if (verifying && interacted()) edited = true;
     persist();
     queue();
     announceSaved('Cambios pendientes de sincronizar…');
@@ -126,7 +174,7 @@ window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, schedule = 
   async function flush() {
     if (inflight) await inflight;
     if (inflight) return inflight;
-    if (!ready || !user || !cache.dirty || conflict || checkStale()) return;
+    if (verifying || !ready || !user || !cache.dirty || conflict || checkStale()) return;
     inflight = send();
     try { await inflight; } finally { inflight = null; }
     if (cache.dirty && !conflict && !stale && !retries) queue();
@@ -193,7 +241,7 @@ window.crearCuentaIPO = ({ api, storage, domains, notify = () => {}, schedule = 
     if (user) storage.removeItem(cacheKey());
     user = null; ready = false; cache = emptyCache();
   }
-  return { keys, start, flush, restoreCloud, importGuest, logout, permitted, checkStale,
+  return { keys, start, startCached, verify, flush, restoreCloud, importGuest, logout, permitted, checkStale,
     storage: { getItem: read,
       setItem: write, removeItem: key => write(key, null) },
     snapshot: () => ({ version: 1, values: ready && !user ? guestValues() : { ...cache.values }, revision: cache.revision }),
