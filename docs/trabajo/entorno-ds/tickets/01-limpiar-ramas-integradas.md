@@ -21,6 +21,8 @@ del portfolio.
 
 - Eliminar únicamente ramas remotas sin PR abierto cuya punta sea ancestro de
   `main`.
+- Eliminar también ramas locales integradas que no estén activas en un
+  worktree.
 - Conservar las ramas con commits no integrados y todos los worktrees locales,
   incluidos los de DS y los cambios pendientes de F1.
 - Documentar que el aislamiento efectivo requiere un repositorio separado y
@@ -33,10 +35,14 @@ propia, no borrar trabajo ajeno, no integrar ni desplegar desde esta tarea.
 
 ## Comentarios
 
-Se retiraron 15 ramas remotas con puntas integradas en `main`. Se conservaron
-las tres ramas restantes (`ajgarciarias10/exit-session-request`,
-`docs/clean-obsolete-branches` y `fix/portfolio-foodex-accuracy`) porque sus
-cambios no están integrados. No se borró ningún worktree ni rama local.
+Se retiraron 15 ramas remotas con puntas integradas en `main`. También se
+retiraron las referencias locales integradas que no estaban activas en un
+worktree: `feature/ipo-academia`, `feature/ipo-examen`,
+`feature/ipo-examen-vf`, `feature/ipo-memorizar`, `feature/ipo-tarjetas` y
+`fix/ipo-test-ux`. Se conservaron las tres ramas remotas restantes
+(`ajgarciarias10/exit-session-request`, `docs/clean-obsolete-branches` y
+`fix/portfolio-foodex-accuracy`) porque sus cambios no están integrados.
+No se borró ningún worktree ni rama local activa.
 
 GitHub no ofrece permisos de escritura por carpeta: dar acceso al repositorio
 del portfolio permitiría modificar cualquier ruta. Para aislar DS hace falta
