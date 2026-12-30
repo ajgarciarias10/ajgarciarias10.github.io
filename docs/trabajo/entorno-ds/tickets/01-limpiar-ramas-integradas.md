@@ -53,7 +53,7 @@ permiso de escritura solo ahí. La invitación está pendiente de aceptación.
 
 TASK: Retirar ramas remotas integradas y documentar el acceso aislado a DS.
 BRANCH: `fix/ds-branch-cleanup`
-COMMIT: `c4408e1`, `5cb0eef`
+COMMIT: `c4408e1`, `5cb0eef`, `3d29340`
 FILES CHANGED: `docs/BACKLOG.md`, `docs/trabajo/entorno-ds/tickets/01-limpiar-ramas-integradas.md`
 TESTS: `node --test tool/agent-guard.test.mjs`; referencias remotas comprobadas contra `main` antes de borrarlas.
 BLOCKERS OR FINDINGS: GitHub no admite permisos de escritura por carpeta; la invitación a `acc00255` en el repositorio aislado está pendiente de aceptación.
